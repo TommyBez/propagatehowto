@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, urlMap } from "@/lib/site";
 
 const nav = [
-  { href: "/guides", label: "Guides" },
-  { href: "/guides/water", label: "Water" },
-  { href: "/guides/leaves", label: "Leaves" },
+  { href: urlMap.hub.path, label: "Propagation" },
+  { href: "/water-propagation", label: "Water" },
+  { href: "/air-layering", label: "Air layering" },
   { href: "/about", label: "About" },
 ];
 

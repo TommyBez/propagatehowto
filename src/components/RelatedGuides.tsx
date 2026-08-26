@@ -4,11 +4,15 @@ import type { Post } from "@/lib/posts";
 export function RelatedGuides({
   posts,
   hub,
+  avocadoOnlyHub = false,
 }: {
   posts: Post[];
   hub?: { href: string; label: string };
+  /** Avocado seed page: hub only — no species/method cross-links. */
+  avocadoOnlyHub?: boolean;
 }) {
-  if (posts.length === 0 && !hub) return null;
+  const list = avocadoOnlyHub ? [] : posts;
+  if (list.length === 0 && !hub) return null;
   return (
     <section className="related" aria-labelledby="related-heading">
       <h2 id="related-heading">Keep reading</h2>
@@ -19,10 +23,12 @@ export function RelatedGuides({
             <Link href={hub.href}>{hub.label}</Link>
           </li>
         ) : null}
-        {posts.map((post) => (
+        {list.map((post) => (
           <li key={post.slug}>
-            <span className="related__cluster">Guide</span>
-            <Link href={`/guides/${post.slug}`}>{post.title}</Link>
+            <span className="related__cluster">
+              {post.section === "method" ? "Method" : "Species"}
+            </span>
+            <Link href={`/${post.slug}`}>{post.title}</Link>
           </li>
         ))}
       </ul>

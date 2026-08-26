@@ -1,23 +1,30 @@
 import Link from "next/link";
-import { clusters, siteConfig } from "@/lib/site";
+import { getMethodPosts, getSpeciesPosts } from "@/lib/posts";
+import { siteConfig, urlMap } from "@/lib/site";
 
 export function SiteFooter() {
+  const methods = getMethodPosts();
+  const species = getSpeciesPosts().slice(0, 6);
+
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div className="footer-brand">
           <p className="footer-brand__name">{siteConfig.name}</p>
           <p className="footer-brand__copy">
-            Indoor houseplant propagation only. Concrete numbers. No outdoor landscaping, no
-            foraging ID, no medical advice.
+            Indoor plant propagation only. Concrete numbers. No outdoor landscaping, no foraging ID,
+            no medical advice.
           </p>
         </div>
         <div>
-          <p className="footer-label">Clusters</p>
+          <p className="footer-label">Map</p>
           <ul className="footer-list">
-            {clusters.map((cluster) => (
-              <li key={cluster.slug}>
-                <Link href={`/guides/${cluster.slug}`}>{cluster.label}</Link>
+            <li>
+              <Link href={urlMap.hub.path}>Plant propagation hub</Link>
+            </li>
+            {methods.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/${post.slug}`}>{post.title}</Link>
               </li>
             ))}
           </ul>
@@ -25,9 +32,11 @@ export function SiteFooter() {
         <div>
           <p className="footer-label">Site</p>
           <ul className="footer-list">
-            <li>
-              <Link href="/guides">All guides</Link>
-            </li>
+            {species.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/${post.slug}`}>{post.title}</Link>
+              </li>
+            ))}
             <li>
               <Link href="/about">About</Link>
             </li>
@@ -44,7 +53,9 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <p>© {new Date().getFullYear()} {siteConfig.name}. English (US).</p>
+        <p>
+          © {new Date().getFullYear()} {siteConfig.name}. English (US).
+        </p>
       </div>
     </footer>
   );

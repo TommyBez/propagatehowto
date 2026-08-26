@@ -1,7 +1,96 @@
 import type { NextConfig } from "next";
 
+/**
+ * Permanent redirects from the old /guides/* map to the Search Counsel URL map.
+ * Forbidden legacy intents collapse onto the absorbing page (never recreated).
+ */
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/guides", destination: "/plant-propagation", permanent: true },
+      { source: "/guides/water", destination: "/water-propagation", permanent: true },
+      { source: "/guides/soil", destination: "/plant-propagation", permanent: true },
+      { source: "/guides/leaves", destination: "/plant-propagation", permanent: true },
+      { source: "/guides/division", destination: "/plant-propagation", permanent: true },
+      { source: "/guides/air-layering", destination: "/air-layering", permanent: true },
+      { source: "/guides/species", destination: "/plant-propagation", permanent: true },
+      {
+        source: "/guides/how-to-propagate-pothos-in-water",
+        destination: "/how-to-propagate-pothos",
+        permanent: true,
+      },
+      {
+        source: "/how-to-propagate-pothos-in-water",
+        destination: "/how-to-propagate-pothos",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-snake-plant",
+        destination: "/how-to-propagate-snake-plant",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-monstera-from-node",
+        destination: "/how-to-propagate-monstera",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-spider-plant-pups",
+        destination: "/how-to-propagate-spider-plant",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-succulents-from-leaves",
+        destination: "/how-to-propagate-succulents",
+        permanent: true,
+      },
+      {
+        source: "/propagate-succulents-from-leaves",
+        destination: "/how-to-propagate-succulents",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-zz-plant",
+        destination: "/how-to-propagate-zz-plant",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-fiddle-leaf-fig",
+        destination: "/how-to-propagate-fiddle-leaf-fig",
+        permanent: true,
+      },
+      {
+        source: "/guides/how-to-propagate-philodendron-cuttings",
+        destination: "/how-to-propagate-philodendron",
+        permanent: true,
+      },
+      {
+        source: "/guides/air-layering-houseplant-step-by-step",
+        destination: "/air-layering",
+        permanent: true,
+      },
+      {
+        source: "/guides/water-vs-soil-propagation",
+        destination: "/water-propagation",
+        permanent: true,
+      },
+      {
+        source: "/water-vs-soil-propagation",
+        destination: "/water-propagation",
+        permanent: true,
+      },
+      {
+        source: "/how-to-propagate-plants",
+        destination: "/plant-propagation",
+        permanent: true,
+      },
+      {
+        source: "/guides/:path*",
+        destination: "/plant-propagation",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
