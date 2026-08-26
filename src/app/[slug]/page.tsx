@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         description: post.description,
         images: [og],
       },
-      robots: robotsForEnvironment(),
+      robots: await robotsForEnvironment(),
     };
   } catch {
     return { title: "Not found" };

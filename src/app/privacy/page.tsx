@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "Privacy policy for Propagate How-To.",
-  alternates: { canonical: absoluteUrl("/privacy") },
-  robots: robotsForEnvironment(),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Privacy",
+    description: "Privacy policy for Propagate How-To.",
+    alternates: { canonical: absoluteUrl("/privacy") },
+    robots: await robotsForEnvironment(),
+  };
+}
 
 export default function PrivacyPage() {
   return (

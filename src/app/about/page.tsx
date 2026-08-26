@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "About Propagate How-To: indoor houseplant propagation field guides with concrete DIY numbers.",
-  alternates: { canonical: absoluteUrl("/about") },
-  robots: robotsForEnvironment(),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "About",
+    description:
+      "About Propagate How-To: indoor houseplant propagation field guides with concrete DIY numbers.",
+    alternates: { canonical: absoluteUrl("/about") },
+    robots: await robotsForEnvironment(),
+  };
+}
 
 export default function AboutPage() {
   return (

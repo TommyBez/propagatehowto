@@ -49,20 +49,68 @@ export function absoluteUrl(path = "/") {
   return `${siteConfig.url}${normalized === "/" ? "" : normalized}`;
 }
 
-export function isPreviewDeployment() {
+export function canonicalHostname() {
+  return new URL(siteConfig.url).hostname.toLowerCase();
+}
+
+function normalizeHost(host: string | null | undefined) {
+  const raw = (host ?? "").toLowerCase().split(",")[0]?.trim() ?? "";
+  return raw.split(":")[0] ?? "";
+}
+
+/**
+ * Factory rule: Vercel preview / *.vercel.app / missing custom domain → noindex
+ * until the real domain (propagatehowto.com) is the request host.
+ *
+ * Canonical URLs always stay on https://propagatehowto.com (see absoluteUrl).
+ */
+export function shouldNoIndexHost(host?: string | null) {
   if (process.env.VERCEL_ENV === "preview") return true;
   if (process.env.NEXT_PUBLIC_SITE_ENV === "preview") return true;
-  if (process.env.VERCEL_ENV === "production") return false;
+
+  const h = normalizeHost(host);
+  const canonical = canonicalHostname();
+
+  if (h === canonical || h === `www.${canonical}`) return false;
+
+  if (h.endsWith(".vercel.app")) return true;
+
+  // Request host unknown (build / edge without Host): treat missing custom
+  // production domain as not yet attached.
+  if (!h) {
+    if (process.env.VERCEL_ENV === "production") {
+      const prod = normalizeHost(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+      if (!prod || prod.endsWith(".vercel.app")) return true;
+      if (prod === canonical || prod === `www.${canonical}`) return false;
+      return true;
+    }
+    if (process.env.NODE_ENV !== "production") return true;
+    return true;
+  }
+
+  // On Vercel but not the attached custom domain.
+  if (process.env.VERCEL === "1") return true;
+
   if (process.env.NODE_ENV !== "production") return true;
   return false;
 }
 
-export function robotsForEnvironment() {
-  if (isPreviewDeployment()) {
+/** @deprecated Prefer shouldNoIndexHost / robotsForEnvironment; kept for sitemap gating. */
+export function isPreviewDeployment() {
+  if (process.env.VERCEL_ENV === "preview") return true;
+  if (process.env.NEXT_PUBLIC_SITE_ENV === "preview") return true;
+  if (process.env.NODE_ENV !== "production" && process.env.VERCEL_ENV !== "production") {
+    return true;
+  }
+  return false;
+}
+
+export function robotsForHost(host?: string | null) {
+  if (shouldNoIndexHost(host)) {
     return {
       index: false,
-      follow: false,
-      googleBot: { index: false, follow: false },
+      follow: true,
+      googleBot: { index: false, follow: true },
     } as const;
   }
   return {
@@ -70,6 +118,18 @@ export function robotsForEnvironment() {
     follow: true,
     googleBot: { index: true, follow: true },
   } as const;
+}
+
+/** HTML robots meta — host-aware when called from generateMetadata with headers(). */
+export async function robotsForEnvironment() {
+  const { headers } = await import("next/headers");
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  return robotsForHost(host);
+}
+
+export function xRobotsTagForHost(host?: string | null) {
+  return shouldNoIndexHost(host) ? "noindex, follow" : null;
 }
 
 export function isAllowedContentSlug(slug: string) {

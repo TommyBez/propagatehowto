@@ -20,40 +20,42 @@ const plex = IBM_Plex_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} — Indoor plant propagation guides`,
-    template: `%s · ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  robots: robotsForEnvironment(),
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [{ url: absoluteUrl("/og.jpg"), width: 1200, height: 630, alt: siteConfig.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [absoluteUrl("/og.jpg")],
-  },
-  alternates: {
-    canonical: siteConfig.url,
-    types: {
-      "application/rss+xml": absoluteUrl("/feed.xml"),
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: `${siteConfig.name} — Indoor plant propagation guides`,
+      template: `%s · ${siteConfig.name}`,
     },
-  },
-};
+    description: siteConfig.description,
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    robots: await robotsForEnvironment(),
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      url: siteConfig.url,
+      siteName: siteConfig.name,
+      title: siteConfig.name,
+      description: siteConfig.description,
+      images: [{ url: absoluteUrl("/og.jpg"), width: 1200, height: 630, alt: siteConfig.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteConfig.name,
+      description: siteConfig.description,
+      images: [absoluteUrl("/og.jpg")],
+    },
+    alternates: {
+      canonical: siteConfig.url,
+      types: {
+        "application/rss+xml": absoluteUrl("/feed.xml"),
+      },
+    },
+  };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

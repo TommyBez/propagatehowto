@@ -12,23 +12,25 @@ const hubImage = {
   alt: "Three glass jars of houseplant cuttings rooting in water on a sunlit windowsill",
 } as const;
 
-export const metadata: Metadata = {
-  title: urlMap.hub.title,
-  description: urlMap.hub.description,
-  alternates: { canonical: absoluteUrl(urlMap.hub.path) },
-  robots: robotsForEnvironment(),
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return {
     title: urlMap.hub.title,
     description: urlMap.hub.description,
-    url: absoluteUrl(urlMap.hub.path),
-    type: "website",
-    images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [absoluteUrl(hubImage.og)],
-  },
-};
+    alternates: { canonical: absoluteUrl(urlMap.hub.path) },
+    robots: await robotsForEnvironment(),
+    openGraph: {
+      title: urlMap.hub.title,
+      description: urlMap.hub.description,
+      url: absoluteUrl(urlMap.hub.path),
+      type: "website",
+      images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [absoluteUrl(hubImage.og)],
+    },
+  };
+}
 
 export default function PlantPropagationHubPage() {
   const species = getSpeciesPosts();

@@ -9,30 +9,32 @@ const homeHero = {
   alt: "Two heart-shaped green cutting leaves rooting in a clear glass vase of water on a bright white surface",
 } as const;
 
-export const metadata: Metadata = {
-  title: `${siteConfig.name} — Indoor plant propagation guides`,
-  description: siteConfig.description,
-  alternates: { canonical: siteConfig.url },
-  robots: robotsForEnvironment(),
-  openGraph: {
-    title: siteConfig.name,
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${siteConfig.name} — Indoor plant propagation guides`,
     description: siteConfig.description,
-    url: siteConfig.url,
-    type: "website",
-    images: [
-      {
-        url: absoluteUrl("/images/home-hero-og.jpg"),
-        width: 1200,
-        height: 630,
-        alt: homeHero.alt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [absoluteUrl("/images/home-hero-og.jpg")],
-  },
-};
+    alternates: { canonical: siteConfig.url },
+    robots: await robotsForEnvironment(),
+    openGraph: {
+      title: siteConfig.name,
+      description: siteConfig.description,
+      url: siteConfig.url,
+      type: "website",
+      images: [
+        {
+          url: absoluteUrl("/images/home-hero-og.jpg"),
+          width: 1200,
+          height: 630,
+          alt: homeHero.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [absoluteUrl("/images/home-hero-og.jpg")],
+    },
+  };
+}
 
 export default function HomePage() {
   const posts = getAllPosts().slice(0, 6);

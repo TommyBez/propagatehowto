@@ -5,6 +5,16 @@ import type { NextConfig } from "next";
  * Forbidden legacy intents collapse onto the absorbing page (never recreated).
  */
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        // Belt-and-suspenders for the known production vercel.app host.
+        source: "/:path*",
+        has: [{ type: "host", value: "propagatehowto.vercel.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/guides", destination: "/plant-propagation", permanent: true },
