@@ -1,6 +1,6 @@
 # Propagate How-To
 
-Indoor houseplant propagation field guides for [propagatehowto.com](https://propagatehowto.com).
+Indoor houseplant propagation field guides for [www.propagatehowto.com](https://www.propagatehowto.com).
 
 ## Stack
 
@@ -37,4 +37,4 @@ npm run build
 npm start
 ```
 
-Canonical URLs, sitemap, robots.txt, and `/feed.xml` assume `https://propagatehowto.com`.
+Canonical URLs, sitemap, robots.txt, and `/feed.xml` assume `https://www.propagatehowto.com`.

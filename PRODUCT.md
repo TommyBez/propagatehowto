@@ -1,7 +1,7 @@
 # Propagate How-To
 
 ## What it is
-An English (US) MDX publishing site for indoor houseplant propagation DIY. Canonical domain: https://propagatehowto.com.
+An English (US) MDX publishing site for indoor houseplant propagation DIY. Canonical domain: https://www.propagatehowto.com.
 
 ## Audience
 Home growers who want concrete steps for cuttings, division, pups, leaf cuttings, node cuttings, and air layering—not landscaping, foraging, or medical plant advice.
