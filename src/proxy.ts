@@ -6,7 +6,7 @@ import { xRobotsTagForHost } from "@/lib/site";
  * Always set X-Robots-Tag on Vercel preview / *.vercel.app / non-canonical hosts.
  * HTML <meta name="robots"> is handled in generateMetadata via robotsForEnvironment().
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const response = NextResponse.next();
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   const tag = xRobotsTagForHost(host);
