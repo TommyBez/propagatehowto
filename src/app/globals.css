@@ -199,7 +199,7 @@ img {
 }
 
 .hero-copy {
-  max-width: 36rem;
+  max-width: 38rem;
 }
 
 .hero-grid {
@@ -207,6 +207,25 @@ img {
   grid-template-columns: 1.2fr 0.8fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: end;
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6.2vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+  margin: 0 0 1rem;
+  max-width: 16ch;
 }
 
 .hero-brand {
@@ -221,12 +240,12 @@ img {
 }
 
 .hero-lead {
-  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  max-width: 28ch;
-  margin: 0 0 0.85rem;
-  text-wrap: balance;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  max-width: 40ch;
+  margin: 0 0 0.75rem;
+  text-wrap: pretty;
 }
 
 .hero-support {
@@ -349,6 +368,16 @@ img {
   margin-bottom: 2rem;
 }
 
+.section-head--stack {
+  grid-template-columns: 1fr;
+  max-width: 46rem;
+}
+
+.section-head--stack p {
+  align-self: start;
+  max-width: 54ch;
+}
+
 .section-head h2 {
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.5vw, 2.6rem);
@@ -364,6 +393,75 @@ img {
   color: var(--ink-soft);
   max-width: 42ch;
   align-self: end;
+  text-wrap: pretty;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  max-width: 46rem;
+}
+
+.step-list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.85rem 1.1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.step-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.step-list__n {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--leaf-deep);
+  line-height: 1.2;
+}
+
+.step-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.step-list p {
+  margin: 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.benefit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 46rem;
+}
+
+.benefit-list li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.benefit-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.section--cta .section-head {
+  margin-bottom: 1.25rem;
 }
 
 .cluster-rail {
@@ -978,7 +1076,8 @@ img {
     gap: 0.75rem 1rem;
   }
 
-  .hero-brand {
+  .hero-brand,
+  .hero-title {
     max-width: none;
   }
 
