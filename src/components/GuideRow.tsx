@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/posts";
 
@@ -13,8 +14,13 @@ export function GuideRow({ post }: { post: Post }) {
   return (
     <article className="guide-row">
       <Link href={`/${post.slug}`} className="guide-row__media" tabIndex={-1} aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={post.image} alt="" width={320} height={220} loading="lazy" />
+        <Image
+          src={post.image}
+          alt=""
+          width={320}
+          height={220}
+          sizes="(max-width: 640px) 40vw, 160px"
+        />
       </Link>
       <div className="guide-row__body">
         <div className="guide-row__meta">

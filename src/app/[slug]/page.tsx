@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
@@ -116,13 +117,13 @@ export default async function ContentPage({ params }: { params: Params }) {
             <p>{post.tldr}</p>
           </div>
           <figure className="guide-hero-figure">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={post.image}
               alt={post.imageAlt}
               width={1600}
               height={1000}
               className="guide-hero-figure__img"
+              sizes="(max-width: 800px) 100vw, 720px"
             />
           </figure>
         </div>
