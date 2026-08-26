@@ -17,8 +17,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Note: ?cluster= stripping is handled in src/proxy.ts (Next redirects preserve query).
-      { source: "/guides", destination: "/plant-propagation", permanent: true },
+      // Exact /guides (incl. ?cluster=) is handled in src/proxy.ts so the query is stripped.
       { source: "/guides/water", destination: "/water-propagation", permanent: true },
       { source: "/guides/soil", destination: "/plant-propagation", permanent: true },
       { source: "/guides/leaves", destination: "/plant-propagation", permanent: true },
