@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [{ url: absoluteUrl("/og.png"), width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: absoluteUrl("/og.jpg"), width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [absoluteUrl("/og.png")],
+    images: [absoluteUrl("/og.jpg")],
   },
   alternates: {
     canonical: siteConfig.url,
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           THESIS: Chlorophyll ledger field guide — refuse SaaS icon-card grids and cream/terracotta plant blogs.
           OWN-WORLD: Cool sage canvas, ink charcoal, one leaf accent; Literata + IBM Plex Sans; hairline rules; short-measure body with margin apparatus for DIY numbers.
           STORY: Reader picks a method or species, gets concrete numbers, follows related guides in the cluster.
-          FIRST VIEWPORT: Brand “Propagate How-To” at hero scale, one headline, one sentence, CTA to /guides, full-bleed leaf-vein panel.
+          FIRST VIEWPORT: Brand “Propagate How-To” at hero scale, one headline, one sentence, CTA to hub, full-bleed real propagation photo.
           FORM: Field-guide greenhouse log (brief-pinned), seed 019b721d, raised with centre-rail reference discipline.
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
         */}

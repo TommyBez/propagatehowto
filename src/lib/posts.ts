@@ -16,6 +16,11 @@ export type PostFrontmatter = {
   /** Method paths this species uses, or species examples for a method page. */
   related: string[];
   plant?: string;
+  /** Local path under /public, e.g. /images/how-to-propagate-pothos.jpg */
+  image: string;
+  imageAlt: string;
+  /** 1200×630 Open Graph crop */
+  ogImage: string;
 };
 
 export type Post = PostFrontmatter & {
@@ -72,6 +77,9 @@ export function getPostBySlug(slug: string): Post {
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     related,
     plant: data.plant ? String(data.plant) : undefined,
+    image: String(data.image),
+    imageAlt: String(data.imageAlt),
+    ogImage: String(data.ogImage ?? data.image),
     content,
     readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
     readingTimeText: stats.text,

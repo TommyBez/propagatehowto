@@ -49,7 +49,7 @@ export function websiteJsonLd() {
   };
 }
 
-export function imageObjectJsonLd(url = absoluteUrl("/og.png"), caption?: string) {
+export function imageObjectJsonLd(url = absoluteUrl("/og.jpg"), caption?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ImageObject",
@@ -62,6 +62,7 @@ export function imageObjectJsonLd(url = absoluteUrl("/og.png"), caption?: string
 
 export function articleJsonLd(post: Post) {
   const pageUrl = absoluteUrl(`/${post.slug}`);
+  const imageUrl = absoluteUrl(post.ogImage || post.image);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -93,9 +94,10 @@ export function articleJsonLd(post: Post) {
     },
     image: {
       "@type": "ImageObject",
-      url: absoluteUrl("/og.png"),
+      url: imageUrl,
       width: 1200,
       height: 630,
+      caption: post.imageAlt,
     },
     keywords: post.keywords.join(", "),
     articleSection: post.section,

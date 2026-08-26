@@ -12,17 +12,23 @@ function formatDate(iso: string) {
 export function GuideRow({ post }: { post: Post }) {
   return (
     <article className="guide-row">
-      <div className="guide-row__meta">
-        <span className="guide-row__cluster">
-          {post.section === "method" ? "Method" : post.section === "seed" ? "Seed" : "Species"}
-        </span>
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-        <span>{post.readingMinutes} min</span>
+      <Link href={`/${post.slug}`} className="guide-row__media" tabIndex={-1} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={post.image} alt="" width={320} height={220} loading="lazy" />
+      </Link>
+      <div className="guide-row__body">
+        <div className="guide-row__meta">
+          <span className="guide-row__cluster">
+            {post.section === "method" ? "Method" : post.section === "seed" ? "Seed" : "Species"}
+          </span>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <span>{post.readingMinutes} min</span>
+        </div>
+        <h3 className="guide-row__title">
+          <Link href={`/${post.slug}`}>{post.title}</Link>
+        </h3>
+        <p className="guide-row__desc">{post.description}</p>
       </div>
-      <h3 className="guide-row__title">
-        <Link href={`/${post.slug}`}>{post.title}</Link>
-      </h3>
-      <p className="guide-row__desc">{post.description}</p>
     </article>
   );
 }

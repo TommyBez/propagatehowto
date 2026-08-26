@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   try {
     const post = getPostBySlug(slug);
     const url = absoluteUrl(`/${post.slug}`);
+    const og = absoluteUrl(post.ogImage);
     return {
       title: post.title,
       description: post.description,
@@ -47,13 +48,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         publishedTime: post.date,
         modifiedTime: post.updated ?? post.date,
         locale: siteConfig.locale,
-        images: [{ url: absoluteUrl("/og.png"), width: 1200, height: 630, alt: post.title }],
+        images: [{ url: og, width: 1200, height: 630, alt: post.imageAlt }],
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
         description: post.description,
-        images: [absoluteUrl("/og.png")],
+        images: [og],
       },
       robots: robotsForEnvironment(),
     };
@@ -86,12 +87,11 @@ export default async function ContentPage({ params }: { params: Params }) {
     ...extractHeadings(post.content),
   ];
   const related = getRelatedPosts(post);
-  const showHubLink = true;
 
   return (
     <>
       <JsonLd data={articleJsonLd(post)} />
-      <JsonLd data={imageObjectJsonLd(absoluteUrl("/og.png"), post.title)} />
+      <JsonLd data={imageObjectJsonLd(absoluteUrl(post.ogImage), post.imageAlt)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -115,17 +115,23 @@ export default async function ContentPage({ params }: { params: Params }) {
             <p className="tldr__label">Quick answer</p>
             <p>{post.tldr}</p>
           </div>
+          <figure className="guide-hero-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image}
+              alt={post.imageAlt}
+              width={1600}
+              height={1000}
+              className="guide-hero-figure__img"
+            />
+          </figure>
         </div>
       </header>
       <div className="shell article-layout">
         <article className="article-body">
           <Mdx source={post.content} />
           <RelatedGuides
-            hub={
-              showHubLink
-                ? { href: urlMap.hub.path, label: "Plant propagation hub" }
-                : undefined
-            }
+            hub={{ href: urlMap.hub.path, label: "Plant propagation hub" }}
             posts={related}
             avocadoOnlyHub={post.section === "seed"}
           />

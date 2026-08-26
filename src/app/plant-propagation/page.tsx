@@ -6,6 +6,12 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { getMethodPosts, getSpeciesPosts } from "@/lib/posts";
 import { absoluteUrl, robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
 
+const hubImage = {
+  src: "/images/hub-plant-propagation.jpg",
+  og: "/images/hub-plant-propagation-og.jpg",
+  alt: "Three glass jars of houseplant cuttings rooting in water on a sunlit windowsill",
+} as const;
+
 export const metadata: Metadata = {
   title: urlMap.hub.title,
   description: urlMap.hub.description,
@@ -16,6 +22,11 @@ export const metadata: Metadata = {
     description: urlMap.hub.description,
     url: absoluteUrl(urlMap.hub.path),
     type: "website",
+    images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [absoluteUrl(hubImage.og)],
   },
 };
 
@@ -43,6 +54,16 @@ export default function PlantPropagationHubPage() {
               primary plant-propagation page—not a second generic “how to propagate plants” URL.
             </p>
           </div>
+          <figure className="guide-hero-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={hubImage.src}
+              alt={hubImage.alt}
+              width={1800}
+              height={1202}
+              className="guide-hero-figure__img"
+            />
+          </figure>
           <p className="filter-note" style={{ marginTop: "1rem" }}>
             By {siteConfig.author.name}
           </p>

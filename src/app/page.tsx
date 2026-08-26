@@ -4,6 +4,11 @@ import { GuideRow } from "@/components/GuideRow";
 import { getAllPosts } from "@/lib/posts";
 import { absoluteUrl, robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
 
+const homeHero = {
+  src: "/images/home-hero.jpg",
+  alt: "Two heart-shaped green cutting leaves rooting in a clear glass vase of water on a bright white surface",
+} as const;
+
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Indoor plant propagation guides`,
   description: siteConfig.description,
@@ -14,6 +19,18 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
     type: "website",
+    images: [
+      {
+        url: absoluteUrl("/images/home-hero-og.jpg"),
+        width: 1200,
+        height: 630,
+        alt: homeHero.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [absoluteUrl("/images/home-hero-og.jpg")],
   },
 };
 
@@ -22,9 +39,14 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--photo">
+        <div className="hero-bleed" aria-hidden="false">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={homeHero.src} alt={homeHero.alt} className="hero-bleed__img" width={1800} height={1226} />
+          <div className="hero-bleed__shade" />
+        </div>
         <div className="shell hero-grid">
-          <div>
+          <div className="hero-copy">
             <h1 className="hero-brand">Propagate How-To</h1>
             <p className="hero-lead">Indoor plant propagation with numbers you can follow at the sink.</p>
             <p className="hero-support">
@@ -40,10 +62,6 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <aside className="hero-panel" aria-hidden="true">
-            <div className="hero-panel__vein" />
-            <p className="hero-panel__caption">Field notes · Indoor only</p>
-          </aside>
         </div>
       </section>
 

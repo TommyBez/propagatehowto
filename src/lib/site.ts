@@ -13,7 +13,7 @@ export const siteConfig = {
   organization: {
     name: "Propagate How-To",
     url: "https://propagatehowto.com",
-    logo: "https://propagatehowto.com/og.png",
+    logo: "https://propagatehowto.com/og.jpg",
     email: "hello@propagatehowto.com",
     sameAs: ["https://github.com/TommyBez/propagatehowto"],
   },

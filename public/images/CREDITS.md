@@ -1,0 +1,22 @@
+# Image credits
+
+All photos are stored in this folder. Free stock is used under the stated license. Generated images were made for Propagate How-To and do not depict real people.
+
+| File | Page / use | Source | Author | License |
+| --- | --- | --- | --- | --- |
+| `home-hero.jpg` (+ `-og.jpg`) | Homepage hero | [Unsplash](https://unsplash.com/photos/x2Tmfd1-SgA) | Sarah Dorweiler ([@sarahdorweiler](https://unsplash.com/@sarahdorweiler)) | [Unsplash License](https://unsplash.com/license) |
+| `hub-plant-propagation.jpg` (+ `-og.jpg`) | `/plant-propagation` | [Unsplash](https://unsplash.com/photos/VlxwXNoL8nY) | Elly M ([@ellyendeavours](https://unsplash.com/@ellyendeavours)) | [Unsplash License](https://unsplash.com/license) |
+| `how-to-propagate-avocado-seed.jpg` (+ `-og.jpg`) | Avocado seed | [Unsplash](https://unsplash.com/photos/bPP_TDKChEc) | Stephanie Klepacki ([@sklepacki](https://unsplash.com/@sklepacki)) | [Unsplash License](https://unsplash.com/license) |
+| `how-to-propagate-pothos.jpg` (+ `-og.jpg`) | Pothos | [Unsplash](https://unsplash.com/photos/7AQopxp_Bmw) | Mahdi Dastmard ([@mahdigp](https://unsplash.com/@mahdigp)) | [Unsplash License](https://unsplash.com/license) |
+| `how-to-propagate-snake-plant.jpg` (+ `-og.jpg`) | Snake plant | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sansevieria_trifasciata_cuttings-bpk.jpg) | Baperookamo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `how-to-propagate-monstera.jpg` (+ `-og.jpg`) | Monstera | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monstera_deliciosa_stammstecklinge_1_6.jpg) | Sönke Kraft (Arnulf zu Linden) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `how-to-propagate-spider-plant.jpg` (+ `-og.jpg`) | Spider plant | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SpiderPlantPlantlets.jpg) | Jamzze | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `how-to-propagate-succulents.jpg` (+ `-og.jpg`) | Succulents | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Echeveria_Black_Knight_from_a_leaf_cutting_(5022991102).jpg) | stephen boisvert | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `how-to-propagate-zz-plant.jpg` (+ `-og.jpg`) | ZZ plant | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Millonaria_(Zamioculcas_zamiifolia).jpg) | Muago | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `how-to-propagate-fiddle-leaf-fig.jpg` (+ `-og.jpg`) | Fiddle leaf fig | [Unsplash](https://unsplash.com/photos/UymKtAnDFxA) | Olivier Amyot ([@user90807060](https://unsplash.com/@user90807060)) | [Unsplash License](https://unsplash.com/license) |
+| `how-to-propagate-philodendron.jpg` (+ `-og.jpg`) | Philodendron | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:P_tortum.jpg) | DocJ94 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `air-layering.jpg` (+ `-og.jpg`) | Air layering | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lychee_air_layer.jpg) | Iacopo Lorenzini | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `water-propagation.jpg` (+ `-og.jpg`) | Water propagation | [Unsplash](https://unsplash.com/photos/WsSWc-zm-Hs) | Virginia Marinova ([@virginiaphotostories](https://unsplash.com/@virginiaphotostories)) | [Unsplash License](https://unsplash.com/license) |
+| `og-default.jpg` / `/og.jpg` | Site default Open Graph | Generated for Propagate How-To | Propagate How-To | Generated (site asset) |
+
+CC BY / CC BY-SA works: retain attribution as listed. Unsplash License photos: free to use; attribution appreciated via this file.
