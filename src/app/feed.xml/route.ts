@@ -16,7 +16,7 @@ export async function GET() {
   const posts = getAllPosts();
   const items = posts
     .map((post) => {
-      const url = absoluteUrl(`/guides/${post.slug}`);
+      const url = absoluteUrl(`/${post.slug}`);
       return `
     <item>
       <title>${escapeXml(post.title)}</title>
@@ -24,7 +24,7 @@ export async function GET() {
       <guid>${url}</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
       <description>${escapeXml(post.description)}</description>
-      <category>${escapeXml(post.cluster)}</category>
+      <category>${escapeXml(post.section)}</category>
     </item>`;
     })
     .join("");

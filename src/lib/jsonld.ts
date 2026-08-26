@@ -34,7 +34,6 @@ export function personJsonLd() {
 }
 
 export function websiteJsonLd() {
-  // No SearchAction — Search Counsel 2026: do not invent site search schema.
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -62,7 +61,7 @@ export function imageObjectJsonLd(url = absoluteUrl("/og.png"), caption?: string
 }
 
 export function articleJsonLd(post: Post) {
-  const imageUrl = absoluteUrl("/og.png");
+  const pageUrl = absoluteUrl(`/${post.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -73,7 +72,7 @@ export function articleJsonLd(post: Post) {
     inLanguage: siteConfig.language,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": absoluteUrl(`/guides/${post.slug}`),
+      "@id": pageUrl,
     },
     author: {
       "@type": "Person",
@@ -94,12 +93,12 @@ export function articleJsonLd(post: Post) {
     },
     image: {
       "@type": "ImageObject",
-      url: imageUrl,
+      url: absoluteUrl("/og.png"),
       width: 1200,
       height: 630,
     },
     keywords: post.keywords.join(", "),
-    articleSection: post.cluster,
+    articleSection: post.section,
   };
 }
 
