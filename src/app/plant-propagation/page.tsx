@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { GuideRow } from "@/components/GuideRow";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,13 +58,13 @@ export default function PlantPropagationHubPage() {
             </p>
           </div>
           <figure className="guide-hero-figure">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={hubImage.src}
               alt={hubImage.alt}
               width={1800}
               height={1202}
               className="guide-hero-figure__img"
+              sizes="(max-width: 800px) 100vw, 720px"
             />
           </figure>
           <p className="filter-note" style={{ marginTop: "1rem" }}>

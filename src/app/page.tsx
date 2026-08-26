@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { GuideRow } from "@/components/GuideRow";
 import { getAllPosts } from "@/lib/posts";
@@ -53,8 +54,14 @@ export default function HomePage() {
     <>
       <section className="hero hero--photo">
         <div className="hero-bleed" aria-hidden="false">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={homeHero.src} alt={homeHero.alt} className="hero-bleed__img" width={1800} height={1226} />
+          <Image
+            src={homeHero.src}
+            alt={homeHero.alt}
+            className="hero-bleed__img"
+            fill
+            priority
+            sizes="100vw"
+          />
           <div className="hero-bleed__shade" />
         </div>
         <div className="shell hero-grid">

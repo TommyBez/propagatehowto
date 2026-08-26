@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -11,6 +12,24 @@ function A(props: ComponentPropsWithoutRef<"a">) {
     return <Link href={href}>{props.children}</Link>;
   }
   return <a {...props} rel={href.startsWith("http") ? "noopener noreferrer" : props.rel} />;
+}
+
+function Img({ src, alt, width, height, className }: ComponentPropsWithoutRef<"img">) {
+  if (!src || typeof src !== "string") return null;
+  const parsedWidth = width != null && width !== "" ? Number(width) : NaN;
+  const parsedHeight = height != null && height !== "" ? Number(height) : NaN;
+  const w = Number.isFinite(parsedWidth) ? parsedWidth : 1600;
+  const h = Number.isFinite(parsedHeight) ? parsedHeight : 1000;
+  return (
+    <Image
+      src={src}
+      alt={alt ?? ""}
+      width={w}
+      height={h}
+      sizes="(max-width: 800px) 100vw, 720px"
+      className={className}
+    />
+  );
 }
 
 function Callout({ children }: { children: React.ReactNode }) {
@@ -55,6 +74,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 const components = {
   a: A,
+  img: Img,
   Callout,
   SourceFact,
   Paa,
