@@ -1,19 +1,22 @@
+/** Public origin — www is canonical; Vercel 308s apex → www. */
+const SITE_URL = "https://www.propagatehowto.com" as const;
+
 export const siteConfig = {
   name: "Propagate How-To",
   shortName: "Propagate How-To",
   description:
     "Indoor plant propagation field guides—species how-tos, water propagation, and air layering with concrete DIY numbers.",
-  url: "https://propagatehowto.com",
+  url: SITE_URL,
   locale: "en_US",
   language: "en-US",
   author: {
     name: "Propagate How-To editors",
-    url: "https://propagatehowto.com/about",
+    url: `${SITE_URL}/about`,
   },
   organization: {
     name: "Propagate How-To",
-    url: "https://propagatehowto.com",
-    logo: "https://propagatehowto.com/og.jpg",
+    url: SITE_URL,
+    logo: `${SITE_URL}/og.jpg`,
     email: "hello@propagatehowto.com",
     sameAs: ["https://github.com/TommyBez/propagatehowto"],
   },
@@ -58,20 +61,26 @@ function normalizeHost(host: string | null | undefined) {
   return raw.split(":")[0] ?? "";
 }
 
+/** Strip leading www. so apex and www match the same production domain. */
+function apexHostname(hostname: string) {
+  return hostname.replace(/^www\./, "");
+}
+
 /**
  * Factory rule: Vercel preview / *.vercel.app / missing custom domain → noindex
- * until the real domain (propagatehowto.com) is the request host.
+ * until the real domain (www.propagatehowto.com) is the request host.
+ * Apex and www both count as production (Vercel 308 apex → www).
  *
- * Canonical URLs always stay on https://propagatehowto.com (see absoluteUrl).
+ * Canonical URLs always stay on https://www.propagatehowto.com (see absoluteUrl).
  */
 export function shouldNoIndexHost(host?: string | null) {
   if (process.env.VERCEL_ENV === "preview") return true;
   if (process.env.NEXT_PUBLIC_SITE_ENV === "preview") return true;
 
   const h = normalizeHost(host);
-  const canonical = canonicalHostname();
+  const canonicalApex = apexHostname(canonicalHostname());
 
-  if (h === canonical || h === `www.${canonical}`) return false;
+  if (h && apexHostname(h) === canonicalApex) return false;
 
   if (h.endsWith(".vercel.app")) return true;
 
@@ -81,7 +90,7 @@ export function shouldNoIndexHost(host?: string | null) {
     if (process.env.VERCEL_ENV === "production") {
       const prod = normalizeHost(process.env.VERCEL_PROJECT_PRODUCTION_URL);
       if (!prod || prod.endsWith(".vercel.app")) return true;
-      if (prod === canonical || prod === `www.${canonical}`) return false;
+      if (apexHostname(prod) === canonicalApex) return false;
       return true;
     }
     if (process.env.NODE_ENV !== "production") return true;
