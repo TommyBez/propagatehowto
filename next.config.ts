@@ -95,7 +95,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/guides/:path*",
+        // :path+ (not *) so exact /guides is handled by proxy and ?cluster= is stripped.
+        source: "/guides/:path+",
         destination: "/plant-propagation",
         permanent: true,
       },
