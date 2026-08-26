@@ -242,10 +242,10 @@ img {
 .hero-panel {
   position: relative;
   min-height: 18rem;
-  border: 1px solid var(--rule);
+  border: 1px solid color-mix(in oklab, var(--leaf) 28%, transparent);
   background:
-    linear-gradient(160deg, color-mix(in oklab, var(--leaf) 22%, transparent), transparent 55%),
-    var(--paper);
+    linear-gradient(160deg, color-mix(in oklab, var(--leaf) 28%, transparent), transparent 58%),
+    linear-gradient(20deg, var(--paper), color-mix(in oklab, var(--canvas-deep) 55%, white));
   overflow: hidden;
   isolation: isolate;
 }
@@ -253,7 +253,7 @@ img {
 .hero-panel__vein {
   position: absolute;
   inset: 8% 10% 12% 8%;
-  border: 1px solid color-mix(in oklab, var(--leaf) 35%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--leaf) 55%, transparent);
   border-radius: 48% 52% 45% 55% / 55% 42% 58% 45%;
   transform: rotate(-8deg);
   animation: breathe 7s var(--ease-out) infinite alternate;
@@ -264,13 +264,13 @@ img {
   content: "";
   position: absolute;
   inset: 12%;
-  border: 1px solid color-mix(in oklab, var(--leaf) 28%, transparent);
+  border: 1px solid color-mix(in oklab, var(--leaf) 40%, transparent);
   border-radius: inherit;
 }
 
 .hero-panel__vein::after {
   inset: 24%;
-  border-color: color-mix(in oklab, var(--leaf) 45%, transparent);
+  border-color: color-mix(in oklab, var(--leaf-deep) 55%, transparent);
 }
 
 .hero-panel__caption {
@@ -341,9 +341,14 @@ img {
   border-top: 2px solid transparent;
 }
 
-.cluster-rail a[data-active="true"],
 .cluster-rail a:hover {
+  border-top-color: color-mix(in oklab, var(--leaf) 55%, transparent);
+}
+
+.cluster-rail a[data-active="true"] {
   border-top-color: var(--leaf);
+  background: color-mix(in oklab, var(--leaf) 8%, transparent);
+  padding-inline: 0.55rem;
 }
 
 .cluster-rail__label {
@@ -803,8 +808,17 @@ img {
 }
 
 @media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 0.75rem;
+    min-height: 0;
+  }
+
   .site-nav {
-    display: none;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.75rem 1rem;
   }
 
   .hero-brand {

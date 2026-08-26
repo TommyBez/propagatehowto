@@ -32,6 +32,17 @@ function assertCluster(value: string): ClusterSlug {
   throw new Error(`Unknown cluster "${value}"`);
 }
 
+function toIsoDate(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.valueOf())) {
+    return value.toISOString().slice(0, 10);
+  }
+  const raw = String(value ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.valueOf())) return parsed.toISOString().slice(0, 10);
+  throw new Error(`Invalid date: ${String(value)}`);
+}
+
 export function getPostSlugs(): string[] {
   if (!fs.existsSync(postsDirectory)) return [];
   return fs
@@ -50,8 +61,8 @@ export function getPostBySlug(slug: string): Post {
     title: String(data.title),
     description: String(data.description),
     slug: String(data.slug ?? slug),
-    date: String(data.date),
-    updated: data.updated ? String(data.updated) : undefined,
+    date: toIsoDate(data.date),
+    updated: data.updated ? toIsoDate(data.updated) : undefined,
     cluster: assertCluster(String(data.cluster)),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     related: Array.isArray(data.related) ? data.related.map(String) : [],
