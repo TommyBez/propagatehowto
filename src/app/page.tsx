@@ -9,15 +9,23 @@ const homeHero = {
   alt: "Two heart-shaped green cutting leaves rooting in a clear glass vase of water on a bright white surface",
 } as const;
 
+const homeMeta = {
+  title: "How to propagate houseplants — Propagate How-To",
+  description:
+    "Root indoor plant cuttings with numbers you can follow. Pothos, snake plant, monstera, water propagation, and air layering. One guide per plant.",
+} as const;
+
+const pothosPath = "/how-to-propagate-pothos";
+
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: `${siteConfig.name} — Indoor plant propagation guides`,
-    description: siteConfig.description,
+    title: { absolute: homeMeta.title },
+    description: homeMeta.description,
     alternates: { canonical: siteConfig.url },
     robots: await robotsForEnvironment(),
     openGraph: {
-      title: siteConfig.name,
-      description: siteConfig.description,
+      title: homeMeta.title,
+      description: homeMeta.description,
       url: siteConfig.url,
       type: "website",
       images: [
@@ -31,6 +39,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      title: homeMeta.title,
+      description: homeMeta.description,
       images: [absoluteUrl("/images/home-hero-og.jpg")],
     },
   };
@@ -49,18 +59,19 @@ export default function HomePage() {
         </div>
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <h1 className="hero-brand">Propagate How-To</h1>
-            <p className="hero-lead">Indoor plant propagation with numbers you can follow at the sink.</p>
-            <p className="hero-support">
-              One URL per intent: a plant-propagation hub, species guides, water propagation, and
-              air layering. No duplicate how-to farms, no invented grow-room stories.
+            <p className="hero-eyebrow">Propagate How-To</p>
+            <h1 className="hero-title">Get a second plant from the one you already own</h1>
+            <p className="hero-lead">
+              Cut a node, set it in water or soil, and follow the numbers. Guides for pothos, snake
+              plant, monstera, and the other houseplants people actually try.
             </p>
+            <p className="hero-support">One page per plant or method. No grow-room stories.</p>
             <div className="hero-actions">
-              <Link href={urlMap.hub.path} className="btn btn--primary">
-                Open plant propagation hub
+              <Link href={pothosPath} className="btn btn--primary">
+                Start with pothos
               </Link>
               <Link href="/water-propagation" className="btn btn--ghost">
-                Water propagation method
+                Root a cutting in water
               </Link>
             </div>
           </div>
@@ -69,39 +80,92 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell">
-          <div className="section-head">
-            <h2>Start here</h2>
-            <p>
-              The canonical map lives at{" "}
-              <Link href={urlMap.hub.path}>/plant-propagation</Link>. Species pages link to the
-              method they use; method pages list example species.
-            </p>
-          </div>
           <div className="numbers-strip" aria-label="Typical DIY ranges">
             <div>
               <strong>2–4</strong>
-              <span>nodes on vine cuttings</span>
+              <span>nodes on a vine cutting</span>
             </div>
             <div>
               <strong>1–2×</strong>
-              <span>water changes per week</span>
+              <span>water changes a week</span>
             </div>
             <div>
               <strong>~1–3&nbsp;in</strong>
-              <span>roots before potting</span>
+              <span>roots before you pot</span>
             </div>
             <div>
               <strong>$8–$25</strong>
-              <span>starter kit range (USD)</span>
+              <span>if you buy a starter kit (USD)</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className="section">
+        <div className="shell section-head section-head--stack">
+          <h2>You snip a cutting. Three weeks later it&apos;s mush.</h2>
+          <p>
+            You drop a pothos in a jar and hope. Or you watch a 20-minute video that never says how
+            many nodes, how often to change the water, or when the roots are long enough to pot. Most
+            propagation pages list 40 plants and guess. That&apos;s why cuttings rot.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="section-head section-head--stack">
+            <h2>Here&apos;s how to do it</h2>
+          </div>
+          <ol className="step-list">
+            <li>
+              <span className="step-list__n" aria-hidden="true">
+                1
+              </span>
+              <div>
+                <strong>Pick the plant on your shelf</strong>
+                <p>Open the guide for that species.</p>
+              </div>
+            </li>
+            <li>
+              <span className="step-list__n" aria-hidden="true">
+                2
+              </span>
+              <div>
+                <strong>Use one method</strong>
+                <p>Water, soil, or air layering. Not all three at once.</p>
+              </div>
+            </li>
+            <li>
+              <span className="step-list__n" aria-hidden="true">
+                3
+              </span>
+              <div>
+                <strong>Wait for the number, then pot</strong>
+                <p>Usually 1–3 inches of root, not &ldquo;when it looks ready.&rdquo;</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="section-head section-head--stack">
+            <h2>What you get from these guides</h2>
+          </div>
+          <ul className="benefit-list">
+            <li>Numbers you can check at the sink, not vibes.</li>
+            <li>One page per question. Pothos is pothos. Water is water.</li>
+            <li>Indoor houseplants only. We skip ponds, foraging, and medical plant advice.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="shell">
           <div className="section-head">
-            <h2>Latest guides</h2>
+            <h2>Pick the plant on your shelf</h2>
             <p>
               Full index on the <Link href={urlMap.hub.path}>plant propagation hub</Link>.
             </p>
@@ -115,13 +179,28 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="shell section-head">
-          <h2>What we cover—and what we skip</h2>
+        <div className="shell section-head section-head--stack">
+          <h2>What we skip on purpose</h2>
           <p>
-            Indoor ornamental propagation only. We skip toxicity-treatment advice, foraging ID,
-            ponds, and outdoor landscaping. Canonicals assume{" "}
-            <a href={absoluteUrl("/")}>{siteConfig.url.replace("https://", "")}</a>.
+            Indoor ornamental propagation only. No toxicity-treatment advice, no foraging ID, no
+            outdoor landscaping. If your plant isn&apos;t on the hub, we haven&apos;t written it yet.
           </p>
+        </div>
+      </section>
+
+      <section className="section section--cta">
+        <div className="shell">
+          <div className="section-head section-head--stack">
+            <h2>Your next plant is already on the one you have.</h2>
+          </div>
+          <div className="hero-actions">
+            <Link href={pothosPath} className="btn btn--primary">
+              Start with pothos
+            </Link>
+            <Link href={urlMap.hub.path} className="btn btn--ghost">
+              See every guide
+            </Link>
+          </div>
         </div>
       </section>
     </>
