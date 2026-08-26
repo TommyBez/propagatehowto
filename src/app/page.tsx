@@ -2,12 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { GuideRow } from "@/components/GuideRow";
 import { getAllPosts } from "@/lib/posts";
-import { absoluteUrl, clusters, siteConfig } from "@/lib/site";
+import { absoluteUrl, clusters, robotsForEnvironment, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Indoor plant propagation guides`,
   description: siteConfig.description,
   alternates: { canonical: siteConfig.url },
+  robots: robotsForEnvironment(),
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.description,
@@ -36,7 +37,7 @@ export default function HomePage() {
               <Link href="/guides" className="btn btn--primary">
                 Browse all guides
               </Link>
-              <Link href="/guides?cluster=water" className="btn btn--ghost">
+              <Link href="/guides/water" className="btn btn--ghost">
                 Start with water cuttings
               </Link>
             </div>
@@ -59,8 +60,8 @@ export default function HomePage() {
           </div>
           <div className="cluster-rail" role="navigation" aria-label="Topic clusters">
             {clusters.map((cluster) => (
-              <Link key={cluster.slug} href={`/guides?cluster=${cluster.slug}`}>
-                <span className="cluster-rail__label">Cluster</span>
+              <Link key={cluster.slug} href={`/guides/${cluster.slug}`}>
+                <span className="cluster-rail__label">Hub</span>
                 <span className="cluster-rail__title">{cluster.label}</span>
               </Link>
             ))}

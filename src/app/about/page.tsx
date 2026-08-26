@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "About Propagate How-To: indoor houseplant propagation field guides with concrete DIY numbers.",
   alternates: { canonical: absoluteUrl("/about") },
+  robots: robotsForEnvironment(),
 };
 
 export default function AboutPage() {
@@ -23,6 +24,12 @@ export default function AboutPage() {
       </header>
       <div className="shell prose-page">
         <div className="measure">
+          <h2>Editorial voice</h2>
+          <p>
+            Guides are written by <strong>Propagate How-To editors</strong>—no invented personal titles,
+            no first-person grow-room memoir, and no fake USDA-zone claims. Dates on each article are
+            real publish and update stamps.
+          </p>
           <h2>What you will find</h2>
           <p>
             Step-by-step guides for water cuttings, soil cuttings, leaf cuttings, division, pups,

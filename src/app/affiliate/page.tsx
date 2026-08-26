@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Affiliate disclosure",
   description: "Affiliate disclosure for Propagate How-To product and tool recommendations.",
   alternates: { canonical: absoluteUrl("/affiliate") },
+  robots: robotsForEnvironment(),
 };
 
 export default function AffiliatePage() {

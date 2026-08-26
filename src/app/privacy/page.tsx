@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "Privacy policy for Propagate How-To.",
   alternates: { canonical: absoluteUrl("/privacy") },
+  robots: robotsForEnvironment(),
 };
 
 export default function PrivacyPage() {

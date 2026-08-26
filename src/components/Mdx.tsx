@@ -17,6 +17,29 @@ function Callout({ children }: { children: React.ReactNode }) {
   return <aside className="callout">{children}</aside>;
 }
 
+function SourceFact({
+  label,
+  children,
+}: {
+  label?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <aside className="source-fact">
+      <p className="source-fact__label">{label ?? "University extension source"}</p>
+      <div>{children}</div>
+    </aside>
+  );
+}
+
+function Paa({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="paa" aria-label="People also ask">
+      {children}
+    </section>
+  );
+}
+
 function StatGrid({ children }: { children: React.ReactNode }) {
   return <dl className="stat-grid">{children}</dl>;
 }
@@ -33,6 +56,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 const components = {
   a: A,
   Callout,
+  SourceFact,
+  Paa,
   StatGrid,
   Stat,
 };

@@ -4,15 +4,19 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 import type { ClusterSlug } from "@/lib/site";
 
+export type PostKind = "how-to" | "comparison" | "troubleshooting";
+
 export type PostFrontmatter = {
   title: string;
   description: string;
+  tldr: string;
   slug: string;
   date: string;
   updated?: string;
   cluster: ClusterSlug;
+  kind: PostKind;
   keywords: string[];
-  related?: string[];
+  related: string[];
   plant?: string;
 };
 
@@ -30,6 +34,11 @@ function assertCluster(value: string): ClusterSlug {
     return value as ClusterSlug;
   }
   throw new Error(`Unknown cluster "${value}"`);
+}
+
+function assertKind(value: string): PostKind {
+  if (value === "how-to" || value === "comparison" || value === "troubleshooting") return value;
+  throw new Error(`Unknown kind "${value}"`);
 }
 
 function toIsoDate(value: unknown): string {
@@ -56,16 +65,22 @@ export function getPostBySlug(slug: string): Post {
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);
   const stats = readingTime(content);
+  const related = Array.isArray(data.related) ? data.related.map(String) : [];
+  if (related.length < 2) {
+    throw new Error(`Post ${slug} needs at least 2 sibling related slugs`);
+  }
 
   return {
     title: String(data.title),
     description: String(data.description),
+    tldr: String(data.tldr ?? data.description),
     slug: String(data.slug ?? slug),
     date: toIsoDate(data.date),
     updated: data.updated ? toIsoDate(data.updated) : undefined,
     cluster: assertCluster(String(data.cluster)),
+    kind: assertKind(String(data.kind ?? "how-to")),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
-    related: Array.isArray(data.related) ? data.related.map(String) : [],
+    related,
     plant: data.plant ? String(data.plant) : undefined,
     content,
     readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
@@ -83,28 +98,19 @@ export function getPostsByCluster(cluster: ClusterSlug): Post[] {
   return getAllPosts().filter((post) => post.cluster === cluster);
 }
 
-export function getRelatedPosts(post: Post, limit = 4): Post[] {
+/** Spoke linking rule: prefer declared siblings (2+), stay in-cluster when filling. */
+export function getSiblingPosts(post: Post, limit = 2): Post[] {
   const bySlug = new Map(getAllPosts().map((p) => [p.slug, p]));
   const picked: Post[] = [];
 
-  for (const slug of post.related ?? []) {
+  for (const slug of post.related) {
     const match = bySlug.get(slug);
     if (match && match.slug !== post.slug) picked.push(match);
+    if (picked.length >= limit) break;
   }
 
   if (picked.length < limit) {
-    for (const candidate of getAllPosts()) {
-      if (candidate.slug === post.slug) continue;
-      if (picked.some((p) => p.slug === candidate.slug)) continue;
-      if (candidate.cluster === post.cluster || candidate.plant === post.plant) {
-        picked.push(candidate);
-      }
-      if (picked.length >= limit) break;
-    }
-  }
-
-  if (picked.length < limit) {
-    for (const candidate of getAllPosts()) {
+    for (const candidate of getPostsByCluster(post.cluster)) {
       if (candidate.slug === post.slug) continue;
       if (picked.some((p) => p.slug === candidate.slug)) continue;
       picked.push(candidate);

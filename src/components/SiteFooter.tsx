@@ -17,7 +17,7 @@ export function SiteFooter() {
           <ul className="footer-list">
             {clusters.map((cluster) => (
               <li key={cluster.slug}>
-                <Link href={`/guides?cluster=${cluster.slug}`}>{cluster.label}</Link>
+                <Link href={`/guides/${cluster.slug}`}>{cluster.label}</Link>
               </li>
             ))}
           </ul>

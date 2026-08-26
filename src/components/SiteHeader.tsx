@@ -3,8 +3,8 @@ import { siteConfig } from "@/lib/site";
 
 const nav = [
   { href: "/guides", label: "Guides" },
-  { href: "/guides?cluster=water", label: "Water" },
-  { href: "/guides?cluster=soil", label: "Soil" },
+  { href: "/guides/water", label: "Water" },
+  { href: "/guides/leaves", label: "Leaves" },
   { href: "/about", label: "About" },
 ];
 

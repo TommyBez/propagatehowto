@@ -533,6 +533,77 @@ img {
   margin: 0;
 }
 
+.byline {
+  color: var(--ink-soft);
+}
+
+.tldr {
+  margin-top: 1.25rem;
+  max-width: 62ch;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.tldr__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 0.45rem;
+}
+
+.tldr p:last-child {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.hub-section-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+  margin: 2rem 0 0.75rem;
+}
+
+.source-fact {
+  border: 1px solid var(--rule);
+  background: var(--leaf-wash);
+  padding: 1rem 1.1rem;
+  margin: 1.35rem 0;
+}
+
+.source-fact__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 0.35rem;
+}
+
+.paa {
+  margin: 2rem 0;
+}
+
+.paa details {
+  border-top: 1px solid var(--rule);
+  padding: 0.85rem 0;
+}
+
+.paa details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.paa summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.paa details p {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+}
+
 .article-body {
   max-width: var(--measure);
 }

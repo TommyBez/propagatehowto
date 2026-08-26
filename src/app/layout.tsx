@@ -3,8 +3,8 @@ import { IBM_Plex_Sans, Literata } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { JsonLd } from "@/components/JsonLd";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { imageObjectJsonLd, organizationJsonLd, personJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const literata = Literata({
@@ -31,14 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
+  robots: robotsForEnvironment(),
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -82,7 +75,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
         */}
         <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={personJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        <JsonLd data={imageObjectJsonLd()} />
         <SiteHeader />
         <main className="site-main">{children}</main>
         <SiteFooter />

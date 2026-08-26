@@ -7,13 +7,34 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.organization.name,
     url: siteConfig.organization.url,
-    logo: siteConfig.organization.logo,
     email: siteConfig.organization.email,
     description: siteConfig.description,
+    logo: {
+      "@type": "ImageObject",
+      url: siteConfig.organization.logo,
+      width: 1200,
+      height: 630,
+    },
+    sameAs: [...siteConfig.organization.sameAs],
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteConfig.author.name,
+    url: siteConfig.author.url,
+    worksFor: {
+      "@type": "Organization",
+      name: siteConfig.organization.name,
+      url: siteConfig.organization.url,
+    },
   };
 }
 
 export function websiteJsonLd() {
+  // No SearchAction — Search Counsel 2026: do not invent site search schema.
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -29,7 +50,19 @@ export function websiteJsonLd() {
   };
 }
 
+export function imageObjectJsonLd(url = absoluteUrl("/og.png"), caption?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    url,
+    width: 1200,
+    height: 630,
+    caption: caption ?? siteConfig.name,
+  };
+}
+
 export function articleJsonLd(post: Post) {
+  const imageUrl = absoluteUrl("/og.png");
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -43,7 +76,7 @@ export function articleJsonLd(post: Post) {
       "@id": absoluteUrl(`/guides/${post.slug}`),
     },
     author: {
-      "@type": "Organization",
+      "@type": "Person",
       name: siteConfig.author.name,
       url: siteConfig.author.url,
     },
@@ -54,11 +87,19 @@ export function articleJsonLd(post: Post) {
       logo: {
         "@type": "ImageObject",
         url: siteConfig.organization.logo,
+        width: 1200,
+        height: 630,
       },
+      sameAs: [...siteConfig.organization.sameAs],
+    },
+    image: {
+      "@type": "ImageObject",
+      url: imageUrl,
+      width: 1200,
+      height: 630,
     },
     keywords: post.keywords.join(", "),
     articleSection: post.cluster,
-    image: [absoluteUrl("/og.png")],
   };
 }
 
