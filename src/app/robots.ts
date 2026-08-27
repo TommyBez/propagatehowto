@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "Googlebot",
         allow: "/",
       },
+      {
+        // Search Counsel: do not block Google-Extended (AI training crawler).
+        userAgent: "Google-Extended",
+        allow: "/",
+      },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

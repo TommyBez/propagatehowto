@@ -52,9 +52,12 @@ export default function PlantPropagationHubPage() {
             <p className="tldr__label">Quick answer</p>
             <p>
               Plant propagation multiplies indoor plants from cuttings, seeds, pups, leaves, or air
-              layers. Start with a method page for water jars or air layering, then open a species
-              guide for pothos, snake plant, monstera, and other common houseplants. This hub is the
-              primary plant-propagation page—not a second generic “how to propagate plants” URL.
+              layers. Start with a method page for water jars or{" "}
+              <Link href="/air-layering">air layering</Link>, then open a species guide—beginners
+              usually start with{" "}
+              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>
+              —then snake plant, monstera, and other common houseplants. This hub is the primary
+              plant-propagation page—not a second generic “how to propagate plants” URL.
             </p>
           </div>
           <figure className="guide-hero-figure">
