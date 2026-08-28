@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { GuideRow } from "@/components/GuideRow";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { PeopleAlsoAsk } from "@/components/PeopleAlsoAsk";
+import { hubFaqs } from "@/lib/faq";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/jsonld";
 import { getMethodPosts, getSpeciesPosts } from "@/lib/posts";
 import { absoluteUrl, robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
 
@@ -36,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function PlantPropagationHubPage() {
   const species = getSpeciesPosts();
   const methods = getMethodPosts();
+  const faqSchema = faqPageJsonLd(hubFaqs);
 
   return (
     <>
@@ -45,6 +48,7 @@ export default function PlantPropagationHubPage() {
           { name: "Plant propagation", path: urlMap.hub.path },
         ])}
       />
+      {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <header className="page-hero">
         <div className="shell">
           <h1>Plant propagation</h1>
@@ -93,69 +97,7 @@ export default function PlantPropagationHubPage() {
         </div>
 
         <h2 className="hub-section-title">People also ask</h2>
-        <section className="paa" aria-label="People also ask">
-          <details>
-            <summary>Can you root cuttings in just water?</summary>
-            <p>
-              Yes—many soft-stem houseplants root in a clean jar of water if a node stays submerged
-              and leaves stay dry. Change the water about once or twice a week, then pot when roots
-              are roughly an inch long. See the full{" "}
-              <Link href="/water-propagation">water propagation</Link> method, or start with{" "}
-              <Link href="/how-to-propagate-pothos">pothos</Link>.
-            </p>
-          </details>
-          <details>
-            <summary>How long do cuttings take to root?</summary>
-            <p>
-              Soft vines like pothos or philodendron often show roots in one to a few weeks; woody
-              stems and leaf cuttings can take a month or more. Warmth, bright indirect light, and
-              clean water or lightly moist mix matter more than rushing. Thick canes that struggle as
-              bare cuttings may do better with{" "}
-              <Link href="/air-layering">air layering</Link>.
-            </p>
-          </details>
-          <details>
-            <summary>Which houseplants are easiest to propagate?</summary>
-            <p>
-              Beginners usually succeed with node cuttings of{" "}
-              <Link href="/how-to-propagate-pothos">pothos</Link> and{" "}
-              <Link href="/how-to-propagate-philodendron">philodendron</Link>, spiderette pups from{" "}
-              <Link href="/how-to-propagate-spider-plant">spider plant</Link>, and division or leaf
-              sections of <Link href="/how-to-propagate-snake-plant">snake plant</Link>.{" "}
-              <Link href="/how-to-propagate-monstera">Monstera</Link> works from a node cutting too,
-              but needs that joint—leaf-only pieces fail.
-            </p>
-          </details>
-          <details>
-            <summary>Do you need rooting hormone?</summary>
-            <p>
-              Optional for most easy houseplant cuttings. A clean cut, a node in contact with water
-              or moist mix, and steady humidity matter more. Hormone can help stubborn or woody
-              stems—especially when you{" "}
-              <Link href="/air-layering">air-layer</Link> a thick cane still attached to the plant.
-            </p>
-          </details>
-          <details>
-            <summary>Do cuttings grow better in water or soil?</summary>
-            <p>
-              Neither wins for every plant. Water makes roots easy to see; soil skips the transplant
-              step and often grows finer roots. Pick based on the species and whether you want a
-              visible jar demo—compare both on the{" "}
-              <Link href="/water-propagation">water propagation</Link> and{" "}
-              <Link href="/soil-propagation">soil propagation</Link> method pages.
-            </p>
-          </details>
-          <details>
-            <summary>Can you put cuttings straight into soil?</summary>
-            <p>
-              Yes. Stick a node into lightly moist mix, keep humidity up, and avoid soggy pots.
-              Water jars are optional demos, not a required first stage. See the full{" "}
-              <Link href="/soil-propagation">soil propagation</Link> guide. For thick woody stems that
-              might rot as leafless sticks, root on the mother plant first with{" "}
-              <Link href="/air-layering">air layering</Link>.
-            </p>
-          </details>
-        </section>
+        <PeopleAlsoAsk faqs={hubFaqs} />
 
         <p className="filter-note" style={{ marginTop: "2rem" }}>
           Looking for kitchen-scrap avocado pits? That lives at{" "}
