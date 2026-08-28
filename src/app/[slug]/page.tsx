@@ -35,15 +35,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const post = getPostBySlug(slug);
     const url = absoluteUrl(`/${post.slug}`);
     const og = absoluteUrl(post.ogImage);
+    // Writer SEO titles use " | Propagate How-To"; absolute avoids the layout " · " template.
+    const documentTitle = post.h1
+      ? { absolute: `${post.title} | ${siteConfig.name}` }
+      : post.title;
+    const socialTitle = post.h1 ? `${post.title} | ${siteConfig.name}` : post.title;
     return {
-      title: post.title,
+      title: documentTitle,
       description: post.description,
       keywords: post.keywords,
       authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
       alternates: { canonical: url },
       openGraph: {
         type: "article",
-        title: post.title,
+        title: socialTitle,
         description: post.description,
         url,
         siteName: siteConfig.name,
@@ -54,7 +59,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       },
       twitter: {
         card: "summary_large_image",
-        title: post.title,
+        title: socialTitle,
         description: post.description,
         images: [og],
       },
@@ -115,7 +120,7 @@ export default async function ContentPage({ params }: { params: Params }) {
             </time>
             <span>{post.readingMinutes} min read</span>
           </div>
-          <h1>{post.title}</h1>
+          <h1>{post.h1 ?? post.title}</h1>
           <div className="tldr" id="answer">
             <p className="tldr__label">Quick answer</p>
             <p>{post.tldr}</p>
