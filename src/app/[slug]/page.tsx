@@ -6,8 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Mdx } from "@/components/Mdx";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { TableOfContents } from "@/components/TableOfContents";
-import { articleJsonLd, breadcrumbJsonLd, imageObjectJsonLd } from "@/lib/jsonld";
+import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, imageObjectJsonLd } from "@/lib/jsonld";
 import {
+  extractFaqs,
   extractHeadings,
   getPostBySlug,
   getPostSlugs,
@@ -88,10 +89,13 @@ export default async function ContentPage({ params }: { params: Params }) {
     ...extractHeadings(post.content),
   ];
   const related = getRelatedPosts(post);
+  const faqs = extractFaqs(post.content);
+  const faqLd = faqPageJsonLd(faqs);
 
   return (
     <>
       <JsonLd data={articleJsonLd(post)} />
+      {faqLd ? <JsonLd data={faqLd} /> : null}
       <JsonLd data={imageObjectJsonLd(absoluteUrl(post.ogImage), post.imageAlt)} />
       <JsonLd
         data={breadcrumbJsonLd([

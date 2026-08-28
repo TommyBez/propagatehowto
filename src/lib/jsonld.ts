@@ -104,6 +104,23 @@ export function articleJsonLd(post: Post) {
   };
 }
 
+/** FAQPage from "## People Also Ask" H3 Q&A pairs in guide MDX. */
+export function faqPageJsonLd(faqs: { question: string; answer: string }[]) {
+  if (faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

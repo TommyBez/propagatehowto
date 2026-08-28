@@ -5,7 +5,7 @@ export const siteConfig = {
   name: "Propagate How-To",
   shortName: "Propagate How-To",
   description:
-    "Indoor plant propagation field guides—species how-tos, water propagation, and air layering with concrete DIY numbers.",
+    "Indoor plant propagation field guides—species how-tos, water and soil propagation, and air layering with concrete DIY numbers.",
   url: SITE_URL,
   locale: "en_US",
   language: "en-US",
@@ -29,7 +29,7 @@ export const urlMap = {
     path: "/plant-propagation",
     title: "Plant Propagation",
     description:
-      "Indoor plant propagation hub: methods (water, air layering) and species indexes for common houseplants.",
+      "Indoor plant propagation hub: methods (water, soil, air layering) and species indexes for common houseplants.",
   },
   species: [
     "how-to-propagate-avocado-seed",
@@ -42,7 +42,7 @@ export const urlMap = {
     "how-to-propagate-fiddle-leaf-fig",
     "how-to-propagate-philodendron",
   ],
-  methods: ["air-layering", "water-propagation"],
+  methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
 
 export type PostSection = "species" | "method" | "seed";

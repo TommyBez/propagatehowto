@@ -17,6 +17,7 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `how-to-propagate-philodendron.jpg` (+ `-og.jpg`) | Philodendron | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:P_tortum.jpg) | DocJ94 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `air-layering.jpg` (+ `-og.jpg`) | Air layering | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lychee_air_layer.jpg) | Iacopo Lorenzini | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `water-propagation.jpg` (+ `-og.jpg`) | Water propagation | [Unsplash](https://unsplash.com/photos/WsSWc-zm-Hs) | Virginia Marinova ([@virginiaphotostories](https://unsplash.com/@virginiaphotostories)) | [Unsplash License](https://unsplash.com/license) |
+| `soil-propagation.jpg` (+ `-og.jpg`) | Soil propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `og-default.jpg` / `/og.jpg` | Site default Open Graph | Generated for Propagate How-To | Propagate How-To | Generated (site asset) |
 
 CC BY / CC BY-SA works: retain attribution as listed. Unsplash License photos: free to use; attribution appreciated via this file.
