@@ -127,3 +127,51 @@ export function extractHeadings(markdown: string): { id: string; text: string; l
   }
   return headings;
 }
+
+/** Strip markdown links/emphasis for FAQPage plain-text answers. */
+function plainTextFromMarkdown(value: string): string {
+  return value
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Parse "## People Also Ask" (or "## People also ask") H3 questions and
+ * following paragraph answers from guide MDX.
+ */
+export function extractFaqs(markdown: string): { question: string; answer: string }[] {
+  const lines = markdown.split("\n");
+  const start = lines.findIndex((line) => /^##\s+People Also Ask\s*$/i.test(line.trim()));
+  if (start < 0) return [];
+
+  const faqs: { question: string; answer: string }[] = [];
+  let question: string | null = null;
+  const answerParts: string[] = [];
+
+  const flush = () => {
+    if (!question) return;
+    const answer = plainTextFromMarkdown(answerParts.join(" "));
+    if (answer) faqs.push({ question, answer });
+    question = null;
+    answerParts.length = 0;
+  };
+
+  for (let i = start + 1; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (/^##\s+/.test(trimmed)) break;
+    const h3 = /^###\s+(.+)$/.exec(trimmed);
+    if (h3) {
+      flush();
+      question = plainTextFromMarkdown(h3[1]);
+      continue;
+    }
+    if (!question) continue;
+    if (!trimmed || trimmed.startsWith("<")) continue;
+    answerParts.push(trimmed);
+  }
+  flush();
+  return faqs;
+}

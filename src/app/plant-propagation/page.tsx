@@ -52,7 +52,9 @@ export default function PlantPropagationHubPage() {
             <p className="tldr__label">Quick answer</p>
             <p>
               Plant propagation multiplies indoor plants from cuttings, seeds, pups, leaves, or air
-              layers. Start with a method page for water jars or{" "}
+              layers. Start with a method page for{" "}
+              <Link href="/water-propagation">water jars</Link>,{" "}
+              <Link href="/soil-propagation">soil cuttings</Link>, or{" "}
               <Link href="/air-layering">air layering</Link>, then open a species guide—beginners
               usually start with{" "}
               <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>
@@ -139,14 +141,16 @@ export default function PlantPropagationHubPage() {
               Neither wins for every plant. Water makes roots easy to see; soil skips the transplant
               step and often grows finer roots. Pick based on the species and whether you want a
               visible jar demo—compare both on the{" "}
-              <Link href="/water-propagation">water propagation</Link> page.
+              <Link href="/water-propagation">water propagation</Link> and{" "}
+              <Link href="/soil-propagation">soil propagation</Link> method pages.
             </p>
           </details>
           <details>
             <summary>Can you put cuttings straight into soil?</summary>
             <p>
               Yes. Stick a node into lightly moist mix, keep humidity up, and avoid soggy pots.
-              Water jars are optional demos, not a required first stage. For thick woody stems that
+              Water jars are optional demos, not a required first stage. See the full{" "}
+              <Link href="/soil-propagation">soil propagation</Link> guide. For thick woody stems that
               might rot as leafless sticks, root on the mother plant first with{" "}
               <Link href="/air-layering">air layering</Link>.
             </p>
