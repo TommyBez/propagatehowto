@@ -1,5 +1,7 @@
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import type { FaqItem } from "@/lib/faq";
+import { plainTextFromMarkdown } from "@/lib/faq";
 import type { Post } from "@/lib/posts";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export function organizationJsonLd() {
   return {
@@ -104,23 +106,6 @@ export function articleJsonLd(post: Post) {
   };
 }
 
-/** FAQPage from "## People Also Ask" H3 Q&A pairs in guide MDX. */
-export function faqPageJsonLd(faqs: { question: string; answer: string }[]) {
-  if (faqs.length === 0) return null;
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-}
-
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -131,5 +116,32 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+/** FAQPage from on-page Q&A. Returns null when there are no items (skip empty schema). */
+export function faqPageJsonLd(faqs: FaqItem[] | { question: string; answer: string }[]) {
+  const mainEntity = faqs
+    .map((faq) => {
+      const name = plainTextFromMarkdown(faq.question);
+      const text = plainTextFromMarkdown(faq.answer);
+      if (!name || !text) return null;
+      return {
+        "@type": "Question",
+        name,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text,
+        },
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item != null);
+
+  if (mainEntity.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity,
   };
 }
