@@ -7,6 +7,8 @@ import { isAllowedContentSlug, type PostSection } from "@/lib/site";
 
 export type PostFrontmatter = {
   title: string;
+  /** Visible H1 when it must differ from the SEO title. */
+  h1?: string;
   description: string;
   tldr: string;
   slug: string;
@@ -69,6 +71,7 @@ export function getPostBySlug(slug: string): Post {
 
   return {
     title: String(data.title),
+    h1: data.h1 ? String(data.h1) : undefined,
     description: String(data.description),
     tldr: String(data.tldr ?? data.description),
     slug: String(data.slug ?? slug),
