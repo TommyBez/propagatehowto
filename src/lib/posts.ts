@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import { plainTextFromMarkdown } from "@/lib/faq";
 import { isAllowedContentSlug, type PostSection } from "@/lib/site";
 
 export type PostFrontmatter = {
@@ -126,15 +127,6 @@ export function extractHeadings(markdown: string): { id: string; text: string; l
     headings.push({ id, text, level });
   }
   return headings;
-}
-
-/** Strip markdown links/emphasis for FAQPage plain-text answers. */
-function plainTextFromMarkdown(value: string): string {
-  return value
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_`]+/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 /**
