@@ -16,12 +16,6 @@ const homeMeta = {
     "Root indoor plant cuttings with numbers you can follow. Pothos, snake plant, monstera, water propagation, and air layering. One guide per plant.",
 } as const;
 
-/** Newest guides plus snake + avocado so home in-body links cover every sitemap species URL. */
-const homeGuideExtraSlugs = [
-  "how-to-propagate-snake-plant",
-  "how-to-propagate-avocado-seed",
-] as const;
-
 const pothosPath = "/how-to-propagate-pothos";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,15 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  const allPosts = getAllPosts();
-  const selected = allPosts.slice(0, 6);
-  const selectedSlugs = new Set(selected.map((post) => post.slug));
-  for (const slug of homeGuideExtraSlugs) {
-    if (selectedSlugs.has(slug)) continue;
-    const extra = allPosts.find((post) => post.slug === slug);
-    if (extra) selected.push(extra);
-  }
-  const posts = selected;
+  const posts = getAllPosts().slice(0, 6);
 
   return (
     <>
@@ -188,7 +174,8 @@ export default function HomePage() {
           <div className="section-head">
             <h2>Pick the plant on your shelf</h2>
             <p>
-              Full index on the <Link href={urlMap.hub.path}>plant propagation hub</Link>.
+              Featured guides below. See{" "}
+              <Link href={urlMap.hub.path}>all guides</Link> on the plant propagation hub.
             </p>
           </div>
           <div className="guide-list">
