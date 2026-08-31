@@ -4,7 +4,8 @@ import { siteConfig, urlMap } from "@/lib/site";
 
 export function SiteFooter() {
   const methods = getMethodPosts();
-  const species = getSpeciesPosts().slice(0, 6);
+  // Full species/seed index so crawl spokes (incl. pothos, snake, avocado) stay linked sitewide.
+  const species = getSpeciesPosts();
 
   return (
     <footer className="site-footer">
