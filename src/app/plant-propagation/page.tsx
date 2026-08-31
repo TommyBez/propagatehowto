@@ -15,21 +15,28 @@ const hubImage = {
   alt: "Three glass jars of houseplant cuttings rooting in water on a sunlit windowsill",
 } as const;
 
+const hubMeta = {
+  title: "How to propagate indoor plants: methods and species index | Propagate How-To",
+  description: urlMap.hub.description,
+} as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: urlMap.hub.title,
-    description: urlMap.hub.description,
+    title: { absolute: hubMeta.title },
+    description: hubMeta.description,
     alternates: { canonical: absoluteUrl(urlMap.hub.path) },
     robots: await robotsForEnvironment(),
     openGraph: {
-      title: urlMap.hub.title,
-      description: urlMap.hub.description,
+      title: hubMeta.title,
+      description: hubMeta.description,
       url: absoluteUrl(urlMap.hub.path),
       type: "website",
       images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
     },
     twitter: {
       card: "summary_large_image",
+      title: hubMeta.title,
+      description: hubMeta.description,
       images: [absoluteUrl(hubImage.og)],
     },
   };
