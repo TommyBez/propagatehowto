@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { getMethodPosts, getSpeciesPosts } from "@/lib/posts";
 import { siteConfig, urlMap } from "@/lib/site";
 
-export function SiteFooter() {
-  const methods = getMethodPosts();
-  // Full species/seed index so crawl spokes (incl. pothos, snake, avocado) stay linked sitewide.
-  const species = getSpeciesPosts();
+/** Search Counsel global chrome — hub + methods + legal only. No species spokes. */
+const chromeMap = [
+  { href: "/", label: "Home" },
+  { href: urlMap.hub.path, label: "Plant propagation hub" },
+  { href: "/water-propagation", label: "Water propagation" },
+  { href: "/soil-propagation", label: "Soil propagation" },
+  { href: "/air-layering", label: "Air layering" },
+] as const;
 
+const chromeSite = [
+  { href: "/about", label: "About" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/affiliate", label: "Affiliate" },
+] as const;
+
+export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
@@ -20,12 +30,9 @@ export function SiteFooter() {
         <div>
           <p className="footer-label">Map</p>
           <ul className="footer-list">
-            <li>
-              <Link href={urlMap.hub.path}>Plant propagation hub</Link>
-            </li>
-            {methods.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/${post.slug}`}>{post.title}</Link>
+            {chromeMap.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
           </ul>
@@ -33,23 +40,11 @@ export function SiteFooter() {
         <div>
           <p className="footer-label">Site</p>
           <ul className="footer-list">
-            {species.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/${post.slug}`}>{post.title}</Link>
+            {chromeSite.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
-            <li>
-              <Link href="/about">About</Link>
-            </li>
-            <li>
-              <Link href="/affiliate">Affiliate disclosure</Link>
-            </li>
-            <li>
-              <Link href="/privacy">Privacy</Link>
-            </li>
-            <li>
-              <Link href="/feed.xml">RSS</Link>
-            </li>
           </ul>
         </div>
       </div>

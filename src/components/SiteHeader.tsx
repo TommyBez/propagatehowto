@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { siteConfig, urlMap } from "@/lib/site";
 
+/**
+ * Search Counsel global chrome (nav): Home, hub, three methods, About.
+ * Privacy + Affiliate live in the footer. No species spokes.
+ */
 const nav = [
+  { href: "/", label: "Home" },
   { href: urlMap.hub.path, label: "Propagation" },
   { href: "/water-propagation", label: "Water" },
+  { href: "/soil-propagation", label: "Soil" },
   { href: "/air-layering", label: "Air layering" },
   { href: "/about", label: "About" },
-];
+] as const;
 
 export function SiteHeader() {
   return (
