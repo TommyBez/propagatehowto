@@ -53,6 +53,7 @@ export const urlMap = {
     "how-to-propagate-chinese-money-plant",
     "how-to-propagate-string-of-hearts",
     "how-to-propagate-jade-plant",
+    "how-to-propagate-hoya",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
