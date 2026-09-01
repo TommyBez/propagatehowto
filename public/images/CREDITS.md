@@ -22,6 +22,7 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `how-to-propagate-prayer-plant.jpg` (+ `-og.jpg`) | Prayer plant | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `how-to-propagate-orchid.jpg` (+ `-og.jpg`) | Orchid | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `how-to-propagate-african-violet.jpg` (+ `-og.jpg`) | African violet | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
+| `how-to-propagate-begonia.jpg` (+ `-og.jpg`) | Begonia | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `air-layering.jpg` (+ `-og.jpg`) | Air layering | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lychee_air_layer.jpg) | Iacopo Lorenzini | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `water-propagation.jpg` (+ `-og.jpg`) | Water propagation | [Unsplash](https://unsplash.com/photos/WsSWc-zm-Hs) | Virginia Marinova ([@virginiaphotostories](https://unsplash.com/@virginiaphotostories)) | [Unsplash License](https://unsplash.com/license) |
 | `soil-propagation.jpg` (+ `-og.jpg`) | Soil propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
