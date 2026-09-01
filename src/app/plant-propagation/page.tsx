@@ -66,11 +66,10 @@ export default function PlantPropagationHubPage() {
               layers. Start with a method page for{" "}
               <Link href="/water-propagation">water jars</Link>,{" "}
               <Link href="/soil-propagation">soil cuttings</Link>, or{" "}
-              <Link href="/air-layering">air layering</Link>, then open a species guide—beginners
+              <Link href="/air-layering">air layering</Link>, then open a species guide. Beginners
               usually start with{" "}
-              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>
-              —then snake plant, monstera, and other common houseplants. This hub is the primary
-              plant-propagation page—not a second generic “how to propagate plants” URL.
+              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>, then snake
+              plant, monstera, and other common houseplants.
             </p>
           </div>
           <figure className="guide-hero-figure">
