@@ -19,8 +19,8 @@ export default function AboutPage() {
         <div className="shell">
           <h1>About Propagate How-To</h1>
           <p>
-            A field-guide publishing site for indoor houseplant propagation. We write for people
-            standing at a kitchen sink with scissors, a jar, and a timer—not for landscaping crews.
+            A field-guide publishing site for indoor houseplant propagation. Guides are for indoor
+            houseplant propagation at home.
           </p>
         </div>
       </header>
