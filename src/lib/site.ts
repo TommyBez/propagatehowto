@@ -47,6 +47,7 @@ export const urlMap = {
     "how-to-propagate-rubber-plant",
     "how-to-propagate-prayer-plant",
     "how-to-propagate-orchid",
+    "how-to-propagate-african-violet",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
