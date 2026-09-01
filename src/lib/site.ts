@@ -39,6 +39,7 @@ export const urlMap = {
     "how-to-propagate-spider-plant",
     "how-to-propagate-succulents",
     "how-to-propagate-christmas-cactus",
+    "how-to-propagate-aloe",
     "how-to-propagate-zz-plant",
     "how-to-propagate-fiddle-leaf-fig",
     "how-to-propagate-philodendron",
