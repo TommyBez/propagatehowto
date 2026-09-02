@@ -60,6 +60,7 @@ export const urlMap = {
     "how-to-propagate-dracaena",
     "how-to-propagate-umbrella-plant",
     "how-to-propagate-bird-of-paradise",
+    "how-to-propagate-english-ivy",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
