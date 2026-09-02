@@ -59,7 +59,11 @@ export const urlMap = {
     "how-to-propagate-tradescantia",
     "how-to-propagate-dracaena",
     "how-to-propagate-umbrella-plant",
+<<<<<<< HEAD
     "how-to-propagate-bird-of-paradise",
+=======
+    "how-to-propagate-english-ivy",
+>>>>>>> 0e886e7 (Add how to propagate English ivy (Hedera helix) species page.)
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
