@@ -31,10 +31,7 @@ export default function AboutPage() {
       <div className="shell prose-page">
         <div className="measure">
           <h2>How the guides are written</h2>
-          <p>
-            Propagate How-To editors write them. Each article has a real publish date and, when the
-            page changes, a real update date.
-          </p>
+          <p>Propagate How-To editors write the pages.</p>
           <p>
             A guide names numbers you can use at a sink or a window: how many nodes, how often to
             change the water, how long roots should be before you pot, pot size in inches, mix, how
