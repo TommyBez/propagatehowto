@@ -41,6 +41,7 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `how-to-propagate-ponytail-palm.jpg` (+ `-og.jpg`) | Ponytail palm | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `how-to-propagate-croton.jpg` (+ `-og.jpg`) | Croton (Codiaeum variegatum) | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `how-to-propagate-anthurium.jpg` (+ `-og.jpg`) | Anthurium (flamingo flower) | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
+| `how-to-propagate-chinese-evergreen.jpg` (+ `-og.jpg`) | Chinese evergreen (Aglaonema) | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `air-layering.jpg` (+ `-og.jpg`) | Air layering | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lychee_air_layer.jpg) | Iacopo Lorenzini | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `water-propagation.jpg` (+ `-og.jpg`) | Water propagation | [Unsplash](https://unsplash.com/photos/WsSWc-zm-Hs) | Virginia Marinova ([@virginiaphotostories](https://unsplash.com/@virginiaphotostories)) | [Unsplash License](https://unsplash.com/license) |
 | `soil-propagation.jpg` (+ `-og.jpg`) | Soil propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
