@@ -71,6 +71,7 @@ export const urlMap = {
     "how-to-propagate-syngonium",
     "how-to-propagate-asparagus-fern",
     "how-to-propagate-staghorn-fern",
+    "how-to-propagate-alocasia",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
 } as const;
