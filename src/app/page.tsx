@@ -13,7 +13,7 @@ const homeHero = {
 const homeMeta = {
   title: "Indoor houseplant propagation guides | Propagate How-To",
   description:
-    "Root indoor plant cuttings with numbers you can follow. Pothos, snake plant, monstera, water propagation, and air layering. One guide per plant.",
+    "Root indoor plant cuttings with numbers you can follow at the sink. Guides for pothos, snake plant, monstera, water propagation, and air layering. One page per plant or method.",
 } as const;
 
 const pothosPath = "/how-to-propagate-pothos";
@@ -102,7 +102,7 @@ export default function HomePage() {
             </div>
             <div>
               <strong>$8–$25</strong>
-              <span>if you buy a starter kit (USD)</span>
+              <span>starter kit range (USD)</span>
             </div>
           </div>
         </div>
@@ -110,11 +110,11 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell section-head section-head--stack">
-          <h2>You snip a cutting. Three weeks later it&apos;s mush.</h2>
+          <h2>Cuttings rot when the page skips the numbers</h2>
           <p>
-            You drop a pothos in a jar and hope. Or you watch a 20-minute video that never says how
-            many nodes, how often to change the water, or when the roots are long enough to pot. Most
-            propagation pages list 40 plants and guess. That&apos;s why cuttings rot.
+            You drop a pothos in a jar and hope, or you watch a long video that never says how many
+            nodes to take, how often to change the water, or when roots are long enough to pot. These
+            guides put those numbers next to the steps.
           </p>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default function HomePage() {
               </span>
               <div>
                 <strong>Use one method</strong>
-                <p>Water, soil, or air layering. Not all three at once.</p>
+                <p>Water, soil, or air layering. Pick one path for this cutting.</p>
               </div>
             </li>
             <li>
@@ -149,7 +149,7 @@ export default function HomePage() {
               </span>
               <div>
                 <strong>Wait for the number, then pot</strong>
-                <p>Usually 1–3 inches of root, not &ldquo;when it looks ready.&rdquo;</p>
+                <p>Usually 1–3 inches of root, then move to mix.</p>
               </div>
             </li>
           </ol>
@@ -162,8 +162,8 @@ export default function HomePage() {
             <h2>What you get from these guides</h2>
           </div>
           <ul className="benefit-list">
-            <li>Numbers you can check at the sink, not vibes.</li>
-            <li>One page per question. Pothos is pothos. Water is water.</li>
+            <li>Guides use node counts, water-change cadence, and root length before potting.</li>
+            <li>One page per plant or method, so you open the guide that matches the job.</li>
             <li>Indoor houseplants only. We skip ponds, foraging, and medical plant advice.</li>
           </ul>
         </div>
@@ -199,7 +199,7 @@ export default function HomePage() {
       <section className="section section--cta">
         <div className="shell">
           <div className="section-head section-head--stack">
-            <h2>Your next plant is already on the one you have.</h2>
+            <h2>Start with pothos, or open every guide on the hub</h2>
           </div>
           <div className="hero-actions">
             <Link href={pothosPath} className="btn btn--primary">

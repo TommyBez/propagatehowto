@@ -29,7 +29,7 @@ export const urlMap = {
     path: "/plant-propagation",
     title: "Plant Propagation",
     description:
-      "Indoor plant propagation hub: methods (water, soil, air layering) and species indexes for common houseplants.",
+      "Methods and species guides for indoor plant propagation: water jars, soil cuttings, air layering, and houseplants from pothos to monstera.",
   },
   species: [
     "how-to-propagate-avocado-seed",
