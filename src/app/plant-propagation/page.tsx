@@ -62,14 +62,13 @@ export default function PlantPropagationHubPage() {
           <div className="tldr" id="answer">
             <p className="tldr__label">Quick answer</p>
             <p>
-              Plant propagation multiplies indoor plants from cuttings, seeds, pups, leaves, or air
+              Indoor plant propagation grows new plants from cuttings, seeds, pups, leaves, or air
               layers. Start with a method page for{" "}
               <Link href="/water-propagation">water jars</Link>,{" "}
               <Link href="/soil-propagation">soil cuttings</Link>, or{" "}
-              <Link href="/air-layering">air layering</Link>, then open a species guide. Beginners
-              usually start with{" "}
-              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>, then snake
-              plant, monstera, and other common houseplants.
+              <Link href="/air-layering">air layering</Link>, then open the species guide for the
+              plant on your shelf. Beginners usually start with{" "}
+              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>.
             </p>
           </div>
           <figure className="guide-hero-figure">
@@ -106,9 +105,9 @@ export default function PlantPropagationHubPage() {
         <PeopleAlsoAsk faqs={hubFaqs} />
 
         <p className="filter-note" style={{ marginTop: "2rem" }}>
-          Looking for kitchen-scrap avocado pits? That lives at{" "}
-          <Link href="/how-to-propagate-avocado-seed">How to Propagate an Avocado Seed</Link> and
-          links only back here.
+          Kitchen-scrap avocado pits have their own page:{" "}
+          <Link href="/how-to-propagate-avocado-seed">How to Propagate an Avocado Seed</Link>. That
+          guide links back here only.
         </p>
       </div>
     </>
