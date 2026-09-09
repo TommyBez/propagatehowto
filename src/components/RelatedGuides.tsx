@@ -26,7 +26,7 @@ export function RelatedGuides({
         {list.map((post) => (
           <li key={post.slug}>
             <span className="related__cluster">
-              {post.section === "method" ? "Method" : "Species"}
+              {post.section === "method" ? "Method" : post.section === "guide" ? "Guide" : "Species"}
             </span>
             <Link href={`/${post.slug}`}>{post.title}</Link>
           </li>

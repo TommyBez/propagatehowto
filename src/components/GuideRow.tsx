@@ -25,7 +25,13 @@ export function GuideRow({ post }: { post: Post }) {
       <div className="guide-row__body">
         <div className="guide-row__meta">
           <span className="guide-row__cluster">
-            {post.section === "method" ? "Method" : post.section === "seed" ? "Seed" : "Species"}
+            {post.section === "method"
+              ? "Method"
+              : post.section === "seed"
+                ? "Seed"
+                : post.section === "guide"
+                  ? "Guide"
+                  : "Species"}
           </span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>{post.readingMinutes} min</span>

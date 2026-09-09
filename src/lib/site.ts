@@ -96,9 +96,10 @@ export const urlMap = {
     "how-to-propagate-satin-pothos",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
+  guides: ["best-grow-lights-indoor-propagation"],
 } as const;
 
-export type PostSection = "species" | "method" | "seed";
+export type PostSection = "species" | "method" | "seed" | "guide";
 
 export function absoluteUrl(path = "/") {
   const normalized = path.startsWith("/") ? path : `/${path}`;
@@ -197,6 +198,7 @@ export function xRobotsTagForHost(host?: string | null) {
 export function isAllowedContentSlug(slug: string) {
   return (
     (urlMap.species as readonly string[]).includes(slug) ||
-    (urlMap.methods as readonly string[]).includes(slug)
+    (urlMap.methods as readonly string[]).includes(slug) ||
+    (urlMap.guides as readonly string[]).includes(slug)
   );
 }
