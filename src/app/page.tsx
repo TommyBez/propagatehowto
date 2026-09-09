@@ -48,7 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  const posts = getAllPosts().slice(0, 6);
+  const posts = getAllPosts()
+    .filter((post) => post.section !== "guide")
+    .slice(0, 6);
 
   return (
     <>
@@ -102,7 +104,10 @@ export default function HomePage() {
             </div>
             <div>
               <strong>$8–$25</strong>
-              <span>starter kit range (USD)</span>
+              <span>
+                starter kit range (USD).{" "}
+                <Link href="/best-grow-lights-indoor-propagation">Grow lights</Link>
+              </span>
             </div>
           </div>
         </div>

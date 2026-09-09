@@ -35,7 +35,9 @@ export type Post = PostFrontmatter & {
 const postsDirectory = path.join(process.cwd(), "content/posts");
 
 function assertSection(value: string): PostSection {
-  if (value === "species" || value === "method" || value === "seed") return value;
+  if (value === "species" || value === "method" || value === "seed" || value === "guide") {
+    return value;
+  }
   throw new Error(`Unknown section "${value}"`);
 }
 
