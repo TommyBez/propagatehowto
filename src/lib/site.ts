@@ -97,6 +97,9 @@ export const urlMap = {
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
   guides: ["best-grow-lights-indoor-propagation"],
+  tools: {
+    dli: "/tools/propagation-light-dli",
+  },
 } as const;
 
 export type PostSection = "species" | "method" | "seed" | "guide";
