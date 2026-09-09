@@ -6,9 +6,9 @@ import { DliCalculator } from "./dli-calculator";
 const toolPath = urlMap.tools.dli;
 
 const toolMeta = {
-  title: "Propagation light DLI calculator",
+  title: "Propagation light calculator (DLI)",
   description:
-    "Turn a PPFD reading and lamp-on hours into daily light integral (DLI) for indoor cuttings and seedlings. Formula and bands from Virginia Tech and Iowa State as cited on the grow-lights guide.",
+    "Enter PPFD and lamp-on hours. Get daily light integral (DLI) for indoor cuttings and seedlings, then see how it compares to Virginia Tech and Iowa State ranges.",
 } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,51 +37,51 @@ export default function PropagationLightDliPage() {
     <>
       <header className="page-hero">
         <div className="shell">
-          <h1>Propagation light DLI calculator</h1>
+          <h1>How much light do your cuttings get in a day?</h1>
           <p>
-            Daily light integral is the day’s total photosynthetic light. If you have PPFD at the
-            cutting or seedling—from a meter or a manufacturer chart—and the hours the lamp is on,
-            this page does the arithmetic already cited on the grow-lights guide.
+            Daily light integral (DLI) is the total usable light your cuttings or seedlings get in
+            one day. If you know PPFD at the leaf (from a meter or a manufacturer chart) and how
+            many hours the lamp runs, this tool does the math.
           </p>
         </div>
       </header>
       <div className="shell prose-page">
         <div className="measure">
           <p>
-            DLI = PPFD × hours × 0.0036. PPFD is in µmol·m⁻²·s⁻¹. The result is in mol·m⁻²·d⁻¹.
-            Virginia Tech’s example: 200 µmol·m⁻²·s⁻¹ for 16 hours is about 12 mol·m⁻²·d⁻¹.
+            DLI = PPFD × hours × 0.0036. Enter PPFD in µmol·m⁻²·s⁻¹. The answer is in
+            mol·m⁻²·d⁻¹. Example from Virginia Tech: 200 µmol·m⁻²·s⁻¹ for 16 hours is about 12
+            mol·m⁻²·d⁻¹.
           </p>
 
           <DliCalculator />
 
           <h2>What the number means</h2>
-          <p>
-            The calculator does not invent a single best PPFD for cuttings. It only multiplies the
-            figures you enter and sets them next to attributed DLI bands.
-          </p>
+          <p>Compare your result to these extension ranges:</p>
           <ul>
             <li>
-              Virginia Tech (SPES-720): seedlings about 5 to 10 and cuttings about 5 to 10
-              mol·m⁻²·d⁻¹ among example crop ranges.
+              Virginia Tech (SPES-720): about 5 to 10 mol·m⁻²·d⁻¹ for seedlings and for cuttings.
             </li>
             <li>
-              Iowa State medium band: 6 to 10 mol·m⁻²·d⁻¹ for vegetative cuttings, and starting
-              seedlings on the high side of that band.
+              Iowa State medium: 6 to 10 mol·m⁻²·d⁻¹ for vegetative cuttings (and for starting
+              seedlings on the high side of that band).
+            </li>
+            <li>
+              Iowa State high: 12 to 16 mol·m⁻²·d⁻¹, with some seedling starts on the low side of
+              that band.
             </li>
           </ul>
           <p>
-            Iowa State also lists a high band of 12 to 16 for some seedling starts on the low side of
-            that range. Those are bands, not a precision target for every jar on a shelf.
+            These are published bands for crop examples, not a single perfect number for every jar.
           </p>
 
-          <h2>LED vs fluorescent distance</h2>
+          <h2>How far to hang the light</h2>
           <p>
-            Distance changes how much PPFD reaches the cutting. Iowa State’s fluorescent versus LED
-            distance notes—and the tighter seedling gaps from UMN, Clemson, and Wisconsin—live on{" "}
+            PPFD falls off as you raise the fixture. Fluorescent and LED distance notes from Iowa
+            State, plus tighter seedling gaps from UMN, Clemson, and Wisconsin, are on{" "}
             <Link href="/best-grow-lights-indoor-propagation">
               best grow lights for indoor propagation
             </Link>
-            . This tool does not turn fixture type or inches into a PPFD number.
+            . Use that page for inches. Use this tool once you have a PPFD reading.
           </p>
 
           <h2>Keep reading</h2>

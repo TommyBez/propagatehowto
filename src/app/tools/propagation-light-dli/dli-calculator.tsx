@@ -21,7 +21,7 @@ export function DliCalculator() {
     if (ppfd == null || hours == null) return { kind: "empty" as const };
     if (ppfd < 0) return { kind: "invalid" as const, message: "PPFD cannot be negative." };
     if (hours < 0 || hours > 24) {
-      return { kind: "invalid" as const, message: "Hours per day need to be between 0 and 24." };
+      return { kind: "invalid" as const, message: "Hours per day must be between 0 and 24." };
     }
     const dli = dailyLightIntegral(ppfd, hours);
     return {
@@ -66,7 +66,7 @@ export function DliCalculator() {
             aria-describedby="hours-hint"
           />
           <span id="hours-hint" className="calc-field__hint">
-            Lamp-on hours, not a 24-hour schedule
+            Hours the lamp is on (leave a dark period)
           </span>
         </label>
       </div>
@@ -84,15 +84,15 @@ export function DliCalculator() {
             <p>{dliBandNote(result.dli)}</p>
             {result.hours >= 24 ? (
               <p>
-                University of Minnesota, cited on the grow-lights page, says many plants need a dark
-                period. Do not leave lights on continuously.
+                Many plants need a dark period (University of Minnesota). Do not leave the lights on
+                all day and night.
               </p>
             ) : null}
           </>
         ) : result.kind === "invalid" ? (
           <p>{result.message}</p>
         ) : (
-          <p>Enter PPFD and hours to see DLI. The page does not invent a PPFD from fixture type.</p>
+          <p>Enter PPFD and hours to see your daily light integral.</p>
         )}
       </div>
     </div>
