@@ -17,16 +17,16 @@ export function dliBandNote(dli: number): string {
   const inIowaHighSeedlingLow = dli >= 12 && dli <= 16;
 
   if (inVirginiaTechCuttings && inIowaMediumCuttings) {
-    return "That sits in Virginia Tech’s example range for cuttings and seedlings (about 5 to 10 mol·m⁻²·d⁻¹) and in Iowa State’s medium band (6 to 10), which that page lists for vegetative cuttings.";
+    return "In range for Virginia Tech’s cuttings and seedlings (about 5 to 10) and for Iowa State’s medium band for vegetative cuttings (6 to 10).";
   }
   if (inVirginiaTechCuttings) {
-    return "That sits in Virginia Tech’s example range for cuttings and seedlings (about 5 to 10 mol·m⁻²·d⁻¹). Iowa State’s medium band for vegetative cuttings starts at 6.";
+    return "In range for Virginia Tech’s cuttings and seedlings (about 5 to 10). Iowa State’s medium band for vegetative cuttings starts at 6.";
   }
   if (inIowaHighSeedlingLow) {
-    return "That is above Virginia Tech’s cuttings and seedling examples (about 5 to 10). Iowa State’s high band (12 to 16) includes starting seedlings on the low side of that range—not a tighter cuttings target.";
+    return "Above Virginia Tech’s cuttings and seedling examples (about 5 to 10). Iowa State’s high band (12 to 16) includes some seedling starts on the low side of that range.";
   }
   if (dli < 5) {
-    return "That is below Virginia Tech’s cuttings and seedling examples (about 5 to 10) and below Iowa State’s medium band for vegetative cuttings (6 to 10).";
+    return "Below Virginia Tech’s cuttings and seedling examples (about 5 to 10) and below Iowa State’s medium band for vegetative cuttings (6 to 10). Raise PPFD or add lamp hours, then check again.";
   }
-  return "That is above Virginia Tech’s cuttings and seedling examples (about 5 to 10). Iowa State’s medium band for vegetative cuttings is 6 to 10; its high band for some seedling starts is 12 to 16.";
+  return "Above Virginia Tech’s cuttings and seedling examples (about 5 to 10). Iowa State’s medium band for vegetative cuttings is 6 to 10; its high band for some seedling starts is 12 to 16.";
 }
