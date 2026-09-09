@@ -7,9 +7,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [];
   }
 
-  const staticRoutes = ["", urlMap.hub.path, "/about", "/privacy", "/affiliate"].map((path) => ({
+  const staticRoutes = [
+    "",
+    urlMap.hub.path,
+    "/about",
+    "/privacy",
+    "/affiliate",
+    urlMap.tools.dli,
+  ].map((path) => ({
     url: absoluteUrl(path || "/"),
-    lastModified: new Date("2026-08-26"),
+    lastModified: path === urlMap.tools.dli ? new Date("2026-09-09") : new Date("2026-08-26"),
     changeFrequency: "weekly" as const,
     priority: path === "" || path === urlMap.hub.path ? 1 : 0.6,
   }));
