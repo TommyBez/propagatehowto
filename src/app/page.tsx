@@ -115,6 +115,21 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell section-head section-head--stack">
+          <h2>Tools</h2>
+          <p>
+            If you have a PPFD reading, the{" "}
+            <Link href={urlMap.tools.dli}>propagation light DLI calculator</Link> turns intensity
+            and lamp hours into a daily total. Fixture distance notes live on{" "}
+            <Link href="/best-grow-lights-indoor-propagation">
+              best grow lights for indoor propagation
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell section-head section-head--stack">
           <h2>Cuttings rot when the page skips the numbers</h2>
           <p>
             You drop a pothos in a jar and hope, or you watch a long video that never says how many
