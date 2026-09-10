@@ -87,6 +87,17 @@ export default function PlantPropagationHubPage() {
         </div>
       </header>
       <div className="shell" style={{ padding: "2rem 0 4rem" }}>
+        <h2 className="hub-section-title">Tools</h2>
+        <p>
+          If you have a PPFD reading, the{" "}
+          <Link href={urlMap.tools.dli}>propagation light DLI calculator</Link> turns intensity
+          and lamp hours into a daily total. Fixture distance and indoor setup notes live on{" "}
+          <Link href="/best-grow-lights-indoor-propagation">
+            best grow lights for indoor propagation
+          </Link>
+          .
+        </p>
+
         <h2 className="hub-section-title">Methods</h2>
         <div className="guide-list">
           {methods.map((post) => (
