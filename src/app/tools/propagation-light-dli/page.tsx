@@ -109,8 +109,8 @@ export default function PropagationLightDliPage() {
             </li>
           </ul>
           <p>
-            Not an option on this page: guessing a µmol number from "it is an LED" or "it hangs 12
-            inches up." Fluorescent and LED distance notes from Iowa State, plus tighter seedling
+            Not an option on this page: guessing a µmol number from fixture type or hanging
+            inches. Fluorescent and LED distance notes from Iowa State, plus tighter seedling
             gaps from UMN, Clemson, and Wisconsin, live on{" "}
             <Link href="/best-grow-lights-indoor-propagation">
               best grow lights for indoor propagation
