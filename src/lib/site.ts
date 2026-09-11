@@ -102,6 +102,28 @@ export const urlMap = {
   },
 } as const;
 
+/** Non-post extras editors can list in `relatedTools` or as urlMap-aware `related` refs. */
+export const toolRegistry = {
+  dli: {
+    href: urlMap.tools.dli,
+    label: "Propagation light calculator (DLI)",
+  },
+} as const;
+
+export type ToolKey = keyof typeof toolRegistry;
+
+export function isToolKey(value: string): value is ToolKey {
+  return Object.prototype.hasOwnProperty.call(toolRegistry, value);
+}
+
+/** Resolve a tool key (`dli`) or a tool path (`/tools/propagation-light-dli`). */
+export function resolveToolRef(ref: string) {
+  const trimmed = ref.trim();
+  if (isToolKey(trimmed)) return toolRegistry[trimmed];
+  const href = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return Object.values(toolRegistry).find((tool) => tool.href === href);
+}
+
 export type PostSection = "species" | "method" | "seed" | "guide";
 
 export function absoluteUrl(path = "/") {

@@ -13,6 +13,7 @@ import {
   getPostBySlug,
   getPostSlugs,
   getRelatedPosts,
+  getRelatedTools,
 } from "@/lib/posts";
 import {
   absoluteUrl,
@@ -94,6 +95,7 @@ export default async function ContentPage({ params }: { params: Params }) {
     ...extractHeadings(post.content),
   ];
   const related = getRelatedPosts(post);
+  const relatedTools = getRelatedTools(post);
   const faqs = extractFaqs(post.content);
   const faqLd = faqPageJsonLd(faqs);
 
@@ -143,6 +145,7 @@ export default async function ContentPage({ params }: { params: Params }) {
           <RelatedGuides
             hub={{ href: urlMap.hub.path, label: "Plant propagation hub" }}
             posts={related}
+            tools={relatedTools}
             avocadoOnlyHub={post.section === "seed"}
           />
         </article>
