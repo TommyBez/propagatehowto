@@ -3,7 +3,14 @@ import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 import { plainTextFromMarkdown } from "@/lib/faq";
-import { isAllowedContentSlug, type PostSection } from "@/lib/site";
+import {
+  isAllowedContentSlug,
+  isToolKey,
+  resolveToolRef,
+  toolRegistry,
+  type PostSection,
+  type ToolKey,
+} from "@/lib/site";
 
 export type PostFrontmatter = {
   title: string;
@@ -18,6 +25,8 @@ export type PostFrontmatter = {
   keywords: string[];
   /** Method paths this species uses, or species examples for a method page. */
   related: string[];
+  /** urlMap tool keys (e.g. dli) to surface in Keep reading. */
+  relatedTools?: ToolKey[];
   plant?: string;
   /** Local path under /public, e.g. /images/how-to-propagate-pothos.jpg */
   image: string;
@@ -33,6 +42,22 @@ export type Post = PostFrontmatter & {
 };
 
 const postsDirectory = path.join(process.cwd(), "content/posts");
+
+function assertRelatedTools(value: unknown): ToolKey[] {
+  if (value == null) return [];
+  if (!Array.isArray(value)) {
+    throw new Error("relatedTools must be an array of tool keys");
+  }
+  return value.map((raw) => {
+    const key = String(raw);
+    if (!isToolKey(key)) {
+      throw new Error(
+        `Unknown relatedTools key "${key}". Valid: ${Object.keys(toolRegistry).join(", ")}`,
+      );
+    }
+    return key;
+  });
+}
 
 function assertSection(value: string): PostSection {
   if (value === "species" || value === "method" || value === "seed" || value === "guide") {
@@ -70,6 +95,7 @@ export function getPostBySlug(slug: string): Post {
   const { data, content } = matter(raw);
   const stats = readingTime(content);
   const related = Array.isArray(data.related) ? data.related.map(String) : [];
+  const relatedTools = assertRelatedTools(data.relatedTools);
 
   return {
     title: String(data.title),
@@ -82,6 +108,7 @@ export function getPostBySlug(slug: string): Post {
     section: assertSection(String(data.section)),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     related,
+    relatedTools,
     plant: data.plant ? String(data.plant) : undefined,
     image: String(data.image),
     imageAlt: String(data.imageAlt),
@@ -112,6 +139,29 @@ export function getRelatedPosts(post: Post): Post[] {
   for (const slug of post.related) {
     const match = bySlug.get(slug);
     if (match && match.slug !== post.slug) picked.push(match);
+  }
+  return picked;
+}
+
+export type RelatedToolLink = {
+  href: string;
+  label: string;
+};
+
+/**
+ * Resolve Keep reading extras that are not MDX posts.
+ * Prefers explicit `relatedTools`, then urlMap-aware refs in `related`
+ * (`dli` or `/tools/propagation-light-dli`). Existing post slugs are unchanged.
+ */
+export function getRelatedTools(post: Post): RelatedToolLink[] {
+  const seen = new Set<string>();
+  const picked: RelatedToolLink[] = [];
+  const refs = [...(post.relatedTools ?? []), ...post.related];
+  for (const ref of refs) {
+    const tool = resolveToolRef(ref);
+    if (!tool || seen.has(tool.href)) continue;
+    seen.add(tool.href);
+    picked.push({ href: tool.href, label: tool.label });
   }
   return picked;
 }
