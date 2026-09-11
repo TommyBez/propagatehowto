@@ -27,9 +27,9 @@ export const siteConfig = {
 export const urlMap = {
   hub: {
     path: "/plant-propagation",
-    title: "Plant Propagation",
+    title: "Indoor Plant Propagation",
     description:
-      "Methods and species guides for indoor plant propagation: water jars, soil cuttings, air layering, and houseplants from pothos to monstera.",
+      "Indoor plant propagation methods index: when to open a method page versus a species guide, a short water vs soil vs air-layering chooser, light stall fixes, and starter links for pothos, philodendron, monstera, spider plant, snake plant, ZZ, fiddle leaf fig, and succulents. Overview facts from Iowa State, UNL, Illinois, Clemson, and NCSU Wayne County.",
   },
   species: [
     "how-to-propagate-avocado-seed",

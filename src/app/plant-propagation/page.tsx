@@ -16,26 +16,88 @@ const hubImage = {
 } as const;
 
 const hubMeta = {
-  title: "How to propagate indoor plants: methods and species index | Propagate How-To",
+  title: urlMap.hub.title,
   description: urlMap.hub.description,
 } as const;
 
+const starterPack = [
+  {
+    href: "/how-to-propagate-pothos",
+    label: "How to propagate pothos",
+    note: "soft node cuttings in water or mix; usual first demo.",
+  },
+  {
+    href: "/how-to-propagate-philodendron",
+    label: "How to propagate philodendron",
+    note: "heartleaf and related stems; water or mix.",
+  },
+  {
+    href: "/how-to-propagate-monstera",
+    label: "How to propagate monstera",
+    note: "node stem cuttings; air layering when the cane is thick.",
+  },
+  {
+    href: "/how-to-propagate-spider-plant",
+    label: "How to propagate spider plant",
+    note: "plantlets and runners; water or mix; division.",
+  },
+  {
+    href: "/how-to-propagate-snake-plant",
+    label: "How to propagate snake plant",
+    note: "rhizome division or leaf sections; variegated chimeras need division.",
+  },
+  {
+    href: "/how-to-propagate-zz-plant",
+    label: "How to propagate ZZ plant",
+    note: "rhizome division or leaf cuttings; not a pothos-style jar demo on opened primaries.",
+  },
+  {
+    href: "/how-to-propagate-fiddle-leaf-fig",
+    label: "How to propagate fiddle leaf fig",
+    note: "stem tips and air layering on woody trunks.",
+  },
+  {
+    href: "/how-to-propagate-succulents",
+    label: "How to propagate succulents",
+    note: "leaf and stem cuttings plus offsets; callus before mix on many fleshy types.",
+  },
+] as const;
+
+const keepReading = [
+  { href: "/water-propagation", label: "Water propagation" },
+  { href: "/soil-propagation", label: "Soil propagation" },
+  { href: "/air-layering", label: "Air layering" },
+  { href: "/how-to-propagate-pothos", label: "How to propagate pothos" },
+  { href: "/how-to-propagate-philodendron", label: "How to propagate philodendron" },
+  { href: "/how-to-propagate-monstera", label: "How to propagate monstera" },
+  { href: "/how-to-propagate-spider-plant", label: "How to propagate spider plant" },
+  { href: "/how-to-propagate-snake-plant", label: "How to propagate snake plant" },
+  { href: "/how-to-propagate-zz-plant", label: "How to propagate ZZ plant" },
+  { href: "/how-to-propagate-fiddle-leaf-fig", label: "How to propagate fiddle leaf fig" },
+  { href: "/how-to-propagate-succulents", label: "How to propagate succulents" },
+  { href: urlMap.tools.dli, label: "Propagation light DLI tool" },
+  { href: "/best-grow-lights-indoor-propagation", label: "Best grow lights for indoor propagation" },
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
+  const url = absoluteUrl(urlMap.hub.path);
+  // Writer SEO titles use " | Propagate How-To"; absolute avoids the layout " · " template.
+  const documentTitle = `${hubMeta.title} | ${siteConfig.name}`;
   return {
-    title: { absolute: hubMeta.title },
+    title: { absolute: documentTitle },
     description: hubMeta.description,
-    alternates: { canonical: absoluteUrl(urlMap.hub.path) },
+    alternates: { canonical: url },
     robots: await robotsForEnvironment(),
     openGraph: {
-      title: hubMeta.title,
+      title: documentTitle,
       description: hubMeta.description,
-      url: absoluteUrl(urlMap.hub.path),
+      url,
       type: "website",
       images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: hubMeta.title,
+      title: documentTitle,
       description: hubMeta.description,
       images: [absoluteUrl(hubImage.og)],
     },
@@ -52,25 +114,18 @@ export default function PlantPropagationHubPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Plant propagation", path: urlMap.hub.path },
+          { name: "Indoor plant propagation", path: urlMap.hub.path },
         ])}
       />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <header className="page-hero">
         <div className="shell">
-          <h1>Plant propagation</h1>
-          <div className="tldr" id="answer">
-            <p className="tldr__label">Quick answer</p>
-            <p>
-              Indoor plant propagation grows new plants from cuttings, seeds, pups, leaves, or air
-              layers. Start with a method page for{" "}
-              <Link href="/water-propagation">water jars</Link>,{" "}
-              <Link href="/soil-propagation">soil cuttings</Link>, or{" "}
-              <Link href="/air-layering">air layering</Link>, then open the species guide for the
-              plant on your shelf. Beginners usually start with{" "}
-              <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>.
-            </p>
-          </div>
+          <h1>Indoor plant propagation</h1>
+          <p>
+            Indoor plant propagation grows a new plant from a piece of one already on the shelf: a
+            stem cutting, leaf section, runner or pup, divided clump, or an air layer still attached
+            to the mother plant. Most houseplants are cloned this way rather than grown from seed.
+          </p>
           <figure className="guide-hero-figure">
             <Image
               src={hubImage.src}
@@ -86,23 +141,174 @@ export default function PlantPropagationHubPage() {
           </p>
         </div>
       </header>
-      <div className="shell" style={{ padding: "2rem 0 4rem" }}>
-        <h2 className="hub-section-title">Tools</h2>
-        <p>
-          If you have a PPFD reading, the{" "}
-          <Link href={urlMap.tools.dli}>propagation light DLI calculator</Link> turns intensity
-          and lamp hours into a daily total. Fixture distance and indoor setup notes live on{" "}
-          <Link href="/best-grow-lights-indoor-propagation">
-            best grow lights for indoor propagation
-          </Link>
-          .
-        </p>
+      <div className="shell prose-page">
+        <div className="measure">
+          <p>
+            Illinois Extension: vegetative methods give a plant genetically identical to the parent;
+            not every plant roots from every part, and a leaf that roots may never make a new stem.
+            UNL G1853 and NCSU Wayne County name the same family of home methods: cuttings,
+            division, runners, and air layering, with seed as a slower sexual path when the goal is
+            not a true clone.
+          </p>
+          <p>
+            This page is the indoor methods index. It helps choose a path and open the right next
+            URL. Full jar, stick-in-mix, and moss-wrap recipes stay on the method pages. Species
+            cutting lengths, node rules, and plant-specific warnings stay on the species guides.
+          </p>
+
+          <h2>Method page or species page first</h2>
+          <p>
+            Open a <strong>method</strong> page when the question is how the technique works: jar
+            hygiene, stick-in-mix humidity, or when to sever an air layer.
+          </p>
+          <ul>
+            <li>
+              <Link href="/water-propagation">Water propagation</Link>: clear jar, node underwater,
+              leaves dry, then pot.
+            </li>
+            <li>
+              <Link href="/soil-propagation">Soil propagation</Link>: node into moist drained mix,
+              skip the jar.
+            </li>
+            <li>
+              <Link href="/air-layering">Air layering</Link>: root on the mother plant, cut free
+              only after a dense root mass shows.
+            </li>
+          </ul>
+          <p>
+            Open a <strong>species</strong> page when the plant on the shelf already decides the
+            method: spiderettes for spider plant, leaf sections versus division for snake plant,
+            rhizome division for ZZ, woody trunk rules for fiddle leaf fig. Method pages do not
+            replace those plant-specific steps.
+          </p>
+          <p>
+            Beginners who only want one first win usually start with{" "}
+            <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>, then come back
+            here to branch into other plants or methods.
+          </p>
+
+          <h2>Water vs soil vs air layering</h2>
+          <div className="prose-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Best fit</th>
+                  <th scope="col">Skip when</th>
+                  <th scope="col">Open</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Water</td>
+                  <td>
+                    Soft node cuttings and plantlets when roots should stay visible; UMD and Clemson
+                    name pothos and heartleaf-style vines; Iowa State: many houseplants root in a
+                    jar
+                  </td>
+                  <td>
+                    Woody stems that rot before rooting (Mobot flags many woody plants such as
+                    hibiscus and citrus); growers who want to skip transplant stress
+                  </td>
+                  <td>
+                    <Link href="/water-propagation">Water propagation</Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Soil / mix</td>
+                  <td>
+                    Same soft stems when the goal is fewer moves; UNL: cuttings can root in water,
+                    sand, perlite, or vermiculite, but perlite or vermiculite generally gives more
+                    satisfactory results; Illinois prefers media because water roots are often weak
+                  </td>
+                  <td>
+                    Thick canes that fail as bare sticks; leaf-only pieces on plants that need a
+                    node or a bud
+                  </td>
+                  <td>
+                    <Link href="/soil-propagation">Soil propagation</Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Air layering</td>
+                  <td>
+                    Thick or woody stems that still feed from the mother plant; UNL names rubber
+                    plant and related leggy canes; site method page links monstera and fiddle leaf
+                    fig
+                  </td>
+                  <td>
+                    Soft tip cuttings that root easily in a jar or pot; plantlets already formed on
+                    runners
+                  </td>
+                  <td>
+                    <Link href="/air-layering">Air layering</Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Iowa State stem-tip (January 2025 review): change jar water one to two times each week;
+            transplant near about 1 inch of roots; water-formed roots are coarser and may show
+            transplant stress. Same page for media: most houseplant stem cuttings form roots in 3 to
+            6 weeks; pot when roots are about 1 inch long or more. NCSU Wayne County: many cuttings
+            root in a cup of water; pot as soon as some roots develop; for media, transplant when
+            roots are at least an inch long. Illinois: ivy and philodendron root easily in water,
+            yet that page does not recommend water because those roots adapt less easily to potting
+            mix. Hormone is optional for most easy houseplants (Illinois; NCSU Wayne County:
+            usually not necessary) and more useful on stubborn or woody stems (Iowa State; Illinois
+            harder-to-root note).
+          </p>
+          <p>
+            Recipes, materials lists, and mistake lists live on the three method URLs above. This
+            table is only the chooser.
+          </p>
+        </div>
 
         <h2 className="hub-section-title">Methods</h2>
         <div className="guide-list">
           {methods.map((post) => (
             <GuideRow key={post.slug} post={post} />
           ))}
+        </div>
+
+        <div className="measure">
+          <h2>Why cuttings stall: light</h2>
+          <p>
+            Cuttings without roots cannot drink well. Light that is too dim slows root formation;
+            cuttings may rot or dry before roots appear. Iowa State stem-tip: plants need 4 to 6
+            hours of bright indirect light; too much light can burn foliage, especially under bags
+            or domes; air about 65°F to 75°F helps, with optional media warmth toward about 75°F to
+            80°F. UMD water guidance: bright light, not direct sun; about 70°F. UNL and NCSU Wayne
+            County warn against cooking a plastic cover or jar in direct sun.
+          </p>
+          <p>
+            If a meter gives a PPFD reading, convert intensity and lamp hours with the{" "}
+            <Link href={urlMap.tools.dli}>propagation light DLI tool</Link>. Fixture distance and
+            indoor setup notes live on{" "}
+            <Link href="/best-grow-lights-indoor-propagation">
+              best grow lights for indoor propagation
+            </Link>{" "}
+            when the window cannot hold that bright-indirect band.
+          </p>
+
+          <h2>Species starter pack</h2>
+          <p>
+            Cluster links only. Each guide carries the attributed lengths, weeks, and method
+            choices for that plant.
+          </p>
+          <ul>
+            {starterPack.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>: {item.note}
+              </li>
+            ))}
+          </ul>
+          <p>
+            The full species list on this hub stays in the site index below these starters.
+            Kitchen-scrap avocado pits have a separate seed page and are not part of this indoor
+            cutting cluster.
+          </p>
         </div>
 
         <h2 className="hub-section-title">Species</h2>
@@ -112,14 +318,19 @@ export default function PlantPropagationHubPage() {
           ))}
         </div>
 
-        <h2 className="hub-section-title">People also ask</h2>
-        <PeopleAlsoAsk faqs={hubFaqs} />
+        <div className="measure">
+          <h2>People also ask</h2>
+          <PeopleAlsoAsk faqs={hubFaqs} />
 
-        <p className="filter-note" style={{ marginTop: "2rem" }}>
-          Kitchen-scrap avocado pits have their own page:{" "}
-          <Link href="/how-to-propagate-avocado-seed">How to Propagate an Avocado Seed</Link>. That
-          guide links back here only.
-        </p>
+          <h2>Keep reading</h2>
+          <ul>
+            {keepReading.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </>
   );
