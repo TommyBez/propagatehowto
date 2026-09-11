@@ -673,9 +673,51 @@ img {
   margin: 2.25rem 0 0.75rem;
 }
 
+.prose-page h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin: 1.6rem 0 0.5rem;
+}
+
 .prose-page p,
 .prose-page li {
   color: var(--ink-soft);
+}
+
+.article-body .prose-table-wrap,
+.prose-page .prose-table-wrap {
+  overflow-x: auto;
+  margin: 1.1rem 0 1.4rem;
+}
+
+.article-body table,
+.prose-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 1.1rem 0 1.4rem;
+}
+
+.article-body .prose-table-wrap table,
+.prose-page .prose-table-wrap table {
+  margin: 0;
+}
+
+.article-body th,
+.article-body td,
+.prose-page th,
+.prose-page td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th,
+.prose-page th {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .article-layout {

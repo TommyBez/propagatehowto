@@ -48,7 +48,7 @@ export function DliCalculator() {
             aria-describedby="ppfd-hint"
           />
           <span id="ppfd-hint" className="calc-field__hint">
-            µmol·m⁻²·s⁻¹ at the cutting or seedling
+            µmol·m⁻²·s⁻¹ at the leaf (meter or published chart)
           </span>
         </label>
         <label className="calc-field">
@@ -66,7 +66,7 @@ export function DliCalculator() {
             aria-describedby="hours-hint"
           />
           <span id="hours-hint" className="calc-field__hint">
-            Hours the lamp is on (leave a dark period)
+            Lamp-on hours; leave a dark period
           </span>
         </label>
       </div>

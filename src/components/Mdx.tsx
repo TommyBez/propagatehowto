@@ -72,9 +72,18 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
+function Table(props: ComponentPropsWithoutRef<"table">) {
+  return (
+    <div className="prose-table-wrap">
+      <table {...props} />
+    </div>
+  );
+}
+
 const components = {
   a: A,
   img: Img,
+  table: Table,
   Callout,
   SourceFact,
   Paa,
