@@ -16,7 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     urlMap.tools.dli,
   ].map((path) => ({
     url: absoluteUrl(path || "/"),
-    lastModified: path === urlMap.tools.dli ? new Date("2026-09-11") : new Date("2026-08-26"),
+    lastModified:
+      path === urlMap.tools.dli || path === urlMap.hub.path
+        ? new Date("2026-09-11")
+        : new Date("2026-08-26"),
     changeFrequency: "weekly" as const,
     priority: path === "" || path === urlMap.hub.path ? 1 : 0.6,
   }));
