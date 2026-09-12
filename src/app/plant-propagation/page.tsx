@@ -151,14 +151,17 @@ export default function PlantPropagationHubPage() {
             not a true clone.
           </p>
           <p>
-            This page is the indoor methods index. It helps choose a path and open the right next
-            URL. Full jar, stick-in-mix, and moss-wrap recipes stay on the method pages. Species
-            cutting lengths, node rules, and plant-specific warnings stay on the species guides.
+            Start with{" "}
+            <Link href="/water-propagation">water propagation</Link>,{" "}
+            <Link href="/soil-propagation">soil propagation</Link>, or{" "}
+            <Link href="/air-layering">air layering</Link>, then open a species guide for the plant
+            on the shelf. Jar, stick-in-mix, and moss-wrap recipes live in those method guides.
+            Cutting lengths, node rules, and plant-specific warnings live in the species guides.
           </p>
 
-          <h2>Method page or species page first</h2>
+          <h2>Water, soil, air layering, or a named plant</h2>
           <p>
-            Open a <strong>method</strong> page when the question is how the technique works: jar
+            Open a <strong>method</strong> guide when the question is how the technique works: jar
             hygiene, stick-in-mix humidity, or when to sever an air layer.
           </p>
           <ul>
@@ -176,9 +179,9 @@ export default function PlantPropagationHubPage() {
             </li>
           </ul>
           <p>
-            Open a <strong>species</strong> page when the plant on the shelf already decides the
+            Open a <strong>species</strong> guide when the plant on the shelf already decides the
             method: spiderettes for spider plant, leaf sections versus division for snake plant,
-            rhizome division for ZZ, woody trunk rules for fiddle leaf fig. Method pages do not
+            rhizome division for ZZ, woody trunk rules for fiddle leaf fig. Method guides do not
             replace those plant-specific steps.
           </p>
           <p>
@@ -260,7 +263,7 @@ export default function PlantPropagationHubPage() {
             harder-to-root note).
           </p>
           <p>
-            Recipes, materials lists, and mistake lists live on the three method URLs above. This
+            Recipes, materials lists, and mistake lists live on the three method guides above. This
             table is only the chooser.
           </p>
         </div>
@@ -294,8 +297,7 @@ export default function PlantPropagationHubPage() {
 
           <h2>Species starter pack</h2>
           <p>
-            Cluster links only. Each guide carries the attributed lengths, weeks, and method
-            choices for that plant.
+            Each guide carries the attributed lengths, weeks, and method choices for that plant.
           </p>
           <ul>
             {starterPack.map((item) => (
@@ -305,9 +307,8 @@ export default function PlantPropagationHubPage() {
             ))}
           </ul>
           <p>
-            The full species list on this hub stays in the site index below these starters.
-            Kitchen-scrap avocado pits have a separate seed page and are not part of this indoor
-            cutting cluster.
+            The rest of the species guides are listed below these starters. Kitchen-scrap avocado
+            pits have their own seed guide and are not part of this indoor cutting set.
           </p>
         </div>
 
