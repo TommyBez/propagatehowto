@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" fill="none" role="img" aria-label="Propagate How-To">
+  <rect x="0" y="4" width="64" height="64" rx="12" fill="#E7EFE6"/>
+  <path d="M32 12C24 24 20 36 20 48c0 8 5 12 12 12s12-4 12-12c0-12-4-24-12-36Z" fill="#2F6B4F" fill-opacity="0.28" stroke="#2F6B4F" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M32 20v32" stroke="#1A211C" stroke-opacity="0.4" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M32 32c-4 3-7 7-8.5 12" stroke="#2F6B4F" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M32 38c4 2.5 7 6 8.5 10" stroke="#2F6B4F" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <text x="84" y="34" fill="#1A211C" font-family="Georgia, 'Literata', 'Times New Roman', serif" font-size="26" font-weight="600" letter-spacing="0.2">Propagate</text>
+  <rect x="84" y="42" width="132" height="2" fill="#2F6B4F"/>
+  <text x="84" y="62" fill="#1A211C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="500" letter-spacing="1.6">HOW-TO</text>
+</svg>

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# react-email preview build output
+.react-email
+
 # production
 /build
 
