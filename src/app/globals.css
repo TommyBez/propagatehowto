@@ -594,6 +594,17 @@ img {
   max-width: 60ch;
 }
 
+.tool-spot .section-head {
+  margin-bottom: 1.25rem;
+}
+
+.tool-spot__aside {
+  margin: 0.85rem 0 0;
+  color: var(--ink-mute);
+  font-size: 0.92rem;
+  max-width: 54ch;
+}
+
 .numbers-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

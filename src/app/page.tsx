@@ -114,17 +114,25 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="shell section-head section-head--stack">
-          <h2>Tools</h2>
-          <p>
-            If you have a PPFD reading, the{" "}
-            <Link href={urlMap.tools.dli}>propagation light DLI calculator</Link> turns intensity
-            and lamp hours into a daily total. Fixture distance notes live on{" "}
-            <Link href="/best-grow-lights-indoor-propagation">
-              best grow lights for indoor propagation
-            </Link>
-            .
-          </p>
+        <div className="shell">
+          <article className="tool-spot">
+            <div className="section-head section-head--stack">
+              <h2>Propagation light calculator</h2>
+              <p>Turn a PPFD reading and lamp hours into a daily light total for cuttings.</p>
+            </div>
+            <div className="hero-actions">
+              <Link href={urlMap.tools.dli} className="btn btn--primary">
+                Open the calculator
+              </Link>
+            </div>
+            <p className="tool-spot__aside">
+              Fixture distance notes live on{" "}
+              <Link href="/best-grow-lights-indoor-propagation">
+                best grow lights for indoor propagation
+              </Link>
+              .
+            </p>
+          </article>
         </div>
       </section>
 
