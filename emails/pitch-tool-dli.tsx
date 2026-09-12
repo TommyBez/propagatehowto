@@ -12,11 +12,11 @@ export default function PitchToolDli({
   name = "there",
   creditSite = "Fern & Shelf",
 }: PitchToolDliProps) {
-  const toolUrl = `${SITE_URL}/tools/propagation-light-dli`;
+  const toolUrl = "https://www.propagatehowto.com/tools/propagation-light-dli";
 
   return (
     <PitchLayout preview={subject}>
-      <Text className="mb-4 mt-0 text-base text-ink">Hi {name},</Text>
+      <Text className="mb-4 mt-0 text-base text-ink">{`Hi ${name},`}</Text>
       <Text className="mb-4 mt-0 text-base text-ink">
         We published a free propagation light / DLI calculator for cuttings under windows and
         small LEDs:
@@ -31,9 +31,7 @@ export default function PitchToolDli({
         full tent schedule.
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">
-        If you write about light for rooting, or keep a tools / further-reading list, a resource
-        mention would help that audience. Glad to credit {creditSite} from our grow-lights notes
-        where it fits. Your PPFD/DLI work and this tool cover different jobs.
+        {`If you write about light for rooting, or keep a tools / further-reading list, a resource mention would help that audience. Glad to credit ${creditSite} from our grow-lights notes where it fits. Your PPFD/DLI work and this tool cover different jobs.`}
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">No fee.</Text>
       <Text className="mb-0 mt-0 text-base text-ink">

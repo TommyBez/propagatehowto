@@ -11,7 +11,7 @@ export type PitchGuestPostProps = {
 export default function PitchGuestPost({ name = "there", angleNote }: PitchGuestPostProps) {
   return (
     <PitchLayout preview={subject}>
-      <Text className="mb-4 mt-0 text-base text-ink">Hi {name},</Text>
+      <Text className="mb-4 mt-0 text-base text-ink">{`Hi ${name},`}</Text>
       {angleNote ? <Text className="mb-4 mt-0 text-base text-ink">{angleNote}</Text> : null}
       <Text className="mb-4 mt-0 text-base text-ink">
         Would you take a practical guest post on the mistakes that stall houseplant cuttings (jar
@@ -35,14 +35,14 @@ export default function PitchGuestPost({ name = "there", angleNote }: PitchGuest
       </Text>
       <Text className="mb-2 mt-0 text-base text-ink">
         Sample:{" "}
-        <Link className="text-leaf underline" href={`${SITE_URL}/water-propagation`}>
-          {SITE_URL}/water-propagation
+        <Link className="text-leaf underline" href="https://www.propagatehowto.com/water-propagation">
+          https://www.propagatehowto.com/water-propagation
         </Link>
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">
         ZZ deep-dive (if useful):{" "}
-        <Link className="text-leaf underline" href={`${SITE_URL}/how-to-propagate-zz-plant`}>
-          {SITE_URL}/how-to-propagate-zz-plant
+        <Link className="text-leaf underline" href="https://www.propagatehowto.com/how-to-propagate-zz-plant">
+          https://www.propagatehowto.com/how-to-propagate-zz-plant
         </Link>
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">

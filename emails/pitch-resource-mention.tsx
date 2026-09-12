@@ -14,7 +14,7 @@ export default function PitchResourceMention({
 }: PitchResourceMentionProps) {
   return (
     <PitchLayout preview={subject}>
-      <Text className="mb-4 mt-0 text-base text-ink">Hi {name},</Text>
+      <Text className="mb-4 mt-0 text-base text-ink">{`Hi ${name},`}</Text>
       {leadNote ? <Text className="mb-4 mt-0 text-base text-ink">{leadNote}</Text> : null}
       <Text className="mb-4 mt-0 text-base text-ink">
         I’m Tommaso from Propagate How-To. We write indoor propagation guides with practical
@@ -26,20 +26,20 @@ export default function PitchResourceMention({
       </Text>
       <Text className="mb-2 mt-0 text-base text-ink">
         • Indoor methods index:{" "}
-        <Link className="text-leaf underline" href={`${SITE_URL}/plant-propagation`}>
-          {SITE_URL}/plant-propagation
+        <Link className="text-leaf underline" href="https://www.propagatehowto.com/plant-propagation">
+          https://www.propagatehowto.com/plant-propagation
         </Link>
       </Text>
       <Text className="mb-2 mt-0 text-base text-ink">
         • Water propagation:{" "}
-        <Link className="text-leaf underline" href={`${SITE_URL}/water-propagation`}>
-          {SITE_URL}/water-propagation
+        <Link className="text-leaf underline" href="https://www.propagatehowto.com/water-propagation">
+          https://www.propagatehowto.com/water-propagation
         </Link>
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">
         • Propagation light (DLI) tool:{" "}
-        <Link className="text-leaf underline" href={`${SITE_URL}/tools/propagation-light-dli`}>
-          {SITE_URL}/tools/propagation-light-dli
+        <Link className="text-leaf underline" href="https://www.propagatehowto.com/tools/propagation-light-dli">
+          https://www.propagatehowto.com/tools/propagation-light-dli
         </Link>
       </Text>
       <Text className="mb-4 mt-0 text-base text-ink">

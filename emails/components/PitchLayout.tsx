@@ -41,9 +41,7 @@ export function PitchLayout({
   return (
     <Html lang="en" dir="ltr">
       <Tailwind config={tailwindConfig}>
-        <Head>
-          <title>{preview}</title>
-        </Head>
+        <Head />
         <Body className="bg-canvas font-sans text-ink" lang="en" dir="ltr">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-xl bg-paper p-5" lang="en" dir="ltr">
