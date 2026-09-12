@@ -7,12 +7,12 @@ import { PeopleAlsoAsk } from "@/components/PeopleAlsoAsk";
 import { hubFaqs } from "@/lib/faq";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/jsonld";
 import { getMethodPosts, getSpeciesPosts } from "@/lib/posts";
+import { ogImages } from "@/lib/og";
 import { absoluteUrl, robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
 
 const hubImage = {
   src: "/images/hub-plant-propagation.jpg",
-  og: "/images/hub-plant-propagation-og.jpg",
-  alt: "Three glass jars of houseplant cuttings rooting in water on a sunlit windowsill",
+  alt: ogImages.hub.alt,
 } as const;
 
 const hubMeta = {
@@ -93,13 +93,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description: hubMeta.description,
       url,
       type: "website",
-      images: [{ url: absoluteUrl(hubImage.og), width: 1200, height: 630, alt: hubImage.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: documentTitle,
       description: hubMeta.description,
-      images: [absoluteUrl(hubImage.og)],
     },
   };
 }

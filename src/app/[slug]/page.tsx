@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   try {
     const post = getPostBySlug(slug);
     const url = absoluteUrl(`/${post.slug}`);
-    const og = absoluteUrl(post.ogImage);
     // Writer SEO titles use " | Propagate How-To"; absolute avoids the layout " · " template.
     const documentTitle = post.h1
       ? { absolute: `${post.title} | ${siteConfig.name}` }
@@ -56,13 +55,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         publishedTime: post.date,
         modifiedTime: post.updated ?? post.date,
         locale: siteConfig.locale,
-        images: [{ url: og, width: 1200, height: 630, alt: post.imageAlt }],
       },
       twitter: {
         card: "summary_large_image",
         title: socialTitle,
         description: post.description,
-        images: [og],
       },
       robots: await robotsForEnvironment(),
     };
