@@ -2,12 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { GuideRow } from "@/components/GuideRow";
+import { ogImages } from "@/lib/og";
 import { getAllPosts } from "@/lib/posts";
-import { absoluteUrl, robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
+import { robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
 
 const homeHero = {
   src: "/images/home-hero.jpg",
-  alt: "Two heart-shaped green cutting leaves rooting in a clear glass vase of water on a bright white surface",
+  alt: ogImages.home.alt,
 } as const;
 
 const homeMeta = {
@@ -29,20 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description: homeMeta.description,
       url: siteConfig.url,
       type: "website",
-      images: [
-        {
-          url: absoluteUrl("/images/home-hero-og.jpg"),
-          width: 1200,
-          height: 630,
-          alt: homeHero.alt,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: homeMeta.title,
       description: homeMeta.description,
-      images: [absoluteUrl("/images/home-hero-og.jpg")],
     },
   };
 }
