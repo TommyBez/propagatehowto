@@ -3,9 +3,9 @@ import {
   Body,
   Container,
   Head,
-  Heading,
   Hr,
   Html,
+  Img,
   Link,
   Preview,
   Tailwind,
@@ -45,9 +45,15 @@ export function PitchLayout({
         <Body className="bg-canvas font-sans text-ink" lang="en" dir="ltr">
           <Preview>{preview}</Preview>
           <Container className="mx-auto max-w-xl bg-paper p-5" lang="en" dir="ltr">
-            <Heading as="h1" className="mb-4 mt-0 text-xl font-semibold text-ink">
-              {FROM_BRAND}
-            </Heading>
+            <Link className="mb-4 inline-block no-underline" href={SITE_URL}>
+              <Img
+                src={`${SITE_URL}/brand/logo-lockup.png`}
+                alt={FROM_BRAND}
+                width={210}
+                height={36}
+                className="block"
+              />
+            </Link>
             {children}
             <Hr className="border-solid border-gray-300" />
             <Text className="mb-0 mt-4 text-sm text-ink">
