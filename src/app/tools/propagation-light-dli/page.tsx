@@ -22,7 +22,7 @@ const toolFaqs = [
   {
     question: "How do I measure PPFD without guessing from the fixture?",
     answer:
-      "Measure at the leaf with a quantum or PAR meter, or use a manufacturer PPFD chart for that fixture at a stated height. Iowa State: measure at foliage level; smartphone apps can be adequate for home gardeners if calibrated for the lamp type. This page does not invent a µmol number from fixture type or hanging inches.",
+      "Measure at the leaf with a quantum or PAR meter, or use a manufacturer PPFD chart for that fixture at a stated height. Iowa State: measure at foliage level; smartphone apps can be adequate for home gardeners if calibrated for the lamp type. Use a measured or charted µmol number. Do not guess from fixture type or hanging inches.",
   },
   {
     question: "What DLI should cuttings and seedlings sit in?",
@@ -32,7 +32,7 @@ const toolFaqs = [
   {
     question: "Do water jars and soil pots need different light?",
     answer:
-      "Opened Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD. Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings want 4 to 6 hours of bright indirect light whether you root in media or water. Too little light slows rooting; too much can burn foliage. Method steps live on water propagation and soil propagation.",
+      "Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD. Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings want 4 to 6 hours of bright indirect light whether you root in media or water. Too little light slows rooting; too much can burn foliage. Method steps live on water propagation and soil propagation.",
   },
   {
     question: "How many hours should the lamp run?",
@@ -92,11 +92,12 @@ export default function PropagationLightDliPage() {
         <div className="measure">
           <p>
             If you already have PPFD at the leaf and lamp-on hours, the calculator does the
-            arithmetic. It does not invent a PPFD from fixture type or hanging height.
+            arithmetic. Use a measured or charted PPFD. Do not guess from fixture type or hanging
+            height.
           </p>
 
           <h2>How to measure PPFD</h2>
-          <p>Honest options, from opened Iowa State and Virginia Tech notes:</p>
+          <p>Options from Iowa State and Virginia Tech notes:</p>
           <ul>
             <li>
               A quantum or PAR meter at cutting or seedling height. Iowa State: measure at foliage
@@ -109,8 +110,8 @@ export default function PropagationLightDliPage() {
             </li>
           </ul>
           <p>
-            Not an option on this page: guessing a µmol number from fixture type or hanging
-            inches. Fluorescent and LED distance notes from Iowa State, plus tighter seedling
+            Do not guess a µmol number from fixture type or hanging inches. Fluorescent and LED
+            distance notes from Iowa State, plus tighter seedling
             gaps from UMN, Clemson, and Wisconsin, live on{" "}
             <Link href="/best-grow-lights-indoor-propagation">
               best grow lights for indoor propagation
@@ -171,7 +172,7 @@ export default function PropagationLightDliPage() {
 
           <h2>Water jars and soil pots use the same light math</h2>
           <p>
-            Opened Iowa State and Virginia Tech DLI pages do not print a separate PPFD for a water
+            Iowa State and Virginia Tech DLI pages do not print a separate PPFD for a water
             jar versus a mix pot. Once you have a reading at the leaf, the formula is the same.
             Iowa State stem-tip cuttings: 4 to 6 hours of bright, indirect light; too little light
             slows root formation and cuttings may rot or dry before roots form; too much can burn
@@ -190,7 +191,7 @@ export default function PropagationLightDliPage() {
               best grow lights for indoor propagation
             </Link>{" "}
             for attributed hang height and hours, then come back here with a PPFD reading. Species
-            recipes stay on the <Link href="/plant-propagation">plant propagation</Link> hub.
+            recipes live on <Link href="/plant-propagation">plant propagation</Link>.
           </p>
 
           <h2>People also ask</h2>
@@ -202,7 +203,7 @@ export default function PropagationLightDliPage() {
           <p>{toolFaqs[2].answer}</p>
           <h3>Do water jars and soil pots need different light?</h3>
           <p>
-            Opened Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD.
+            Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD.
             Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings
             want 4 to 6 hours of bright indirect light whether you root in media or water. Too
             little light slows rooting; too much can burn foliage. Method steps live on{" "}

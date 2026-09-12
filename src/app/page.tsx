@@ -13,7 +13,7 @@ const homeHero = {
 const homeMeta = {
   title: "Indoor houseplant propagation guides | Propagate How-To",
   description:
-    "Root indoor plant cuttings with numbers you can follow at the sink. Guides for pothos, snake plant, monstera, water propagation, and air layering. One page per plant or method.",
+    "Root indoor plant cuttings with numbers you can follow at the sink. Guides for pothos, snake plant, monstera, water propagation, and air layering.",
 } as const;
 
 const pothosPath = "/how-to-propagate-pothos";
@@ -74,7 +74,7 @@ export default function HomePage() {
               Cut a node, set it in water or soil, and follow the numbers. Guides for pothos, snake
               plant, monstera, and the other houseplants people actually try.
             </p>
-            <p className="hero-support">One page per plant or method. No grow-room stories.</p>
+            <p className="hero-support">Concrete numbers for home jars and pots. No grow-room stories.</p>
             <div className="hero-actions">
               <Link href={pothosPath} className="btn btn--primary">
                 Start with pothos
@@ -138,7 +138,7 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell section-head section-head--stack">
-          <h2>Cuttings rot when the page skips the numbers</h2>
+          <h2>Cuttings rot when the steps skip the numbers</h2>
           <p>
             You drop a pothos in a jar and hope, or you watch a long video that never says how many
             nodes to take, how often to change the water, or when roots are long enough to pot. These
@@ -150,7 +150,7 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head section-head--stack">
-            <h2>Here&apos;s how to do it</h2>
+            <h2>How to start</h2>
           </div>
           <ol className="step-list">
             <li>
@@ -191,7 +191,7 @@ export default function HomePage() {
           </div>
           <ul className="benefit-list">
             <li>Guides use node counts, water-change cadence, and root length before potting.</li>
-            <li>One page per plant or method, so you open the guide that matches the job.</li>
+            <li>Each guide is for one plant or one method, so you open the one that matches the job.</li>
             <li>Indoor houseplants only. We skip ponds, foraging, and medical plant advice.</li>
           </ul>
         </div>
@@ -203,7 +203,7 @@ export default function HomePage() {
             <h2>Pick the plant on your shelf</h2>
             <p>
               Featured guides below. See{" "}
-              <Link href={urlMap.hub.path}>all guides</Link> on the plant propagation hub.
+              <Link href={urlMap.hub.path}>all guides</Link> for every plant and method.
             </p>
           </div>
           <div className="guide-list">
@@ -216,10 +216,11 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell section-head section-head--stack">
-          <h2>What we skip on purpose</h2>
+          <h2>What these guides leave out</h2>
           <p>
             Indoor ornamental propagation only. No toxicity-treatment advice, no foraging ID, no
-            outdoor landscaping. If your plant isn&apos;t on the hub, we haven&apos;t written it yet.
+            outdoor landscaping. If your plant is not in the guides yet, start from a close relative
+            or the water, soil, or air-layering method that fits the cutting.
           </p>
         </div>
       </section>
@@ -227,7 +228,7 @@ export default function HomePage() {
       <section className="section section--cta">
         <div className="shell">
           <div className="section-head section-head--stack">
-            <h2>Start with pothos, or open every guide on the hub</h2>
+            <h2>Start with pothos, or browse every guide</h2>
           </div>
           <div className="hero-actions">
             <Link href={pothosPath} className="btn btn--primary">

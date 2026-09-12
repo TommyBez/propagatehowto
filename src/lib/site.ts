@@ -5,7 +5,7 @@ export const siteConfig = {
   name: "Propagate How-To",
   shortName: "Propagate How-To",
   description:
-    "Indoor plant propagation field guides—species how-tos, water and soil propagation, and air layering with concrete DIY numbers.",
+    "Indoor plant propagation guides: species how-tos, water and soil propagation, and air layering with concrete DIY numbers.",
   url: SITE_URL,
   locale: "en_US",
   language: "en-US",
@@ -29,7 +29,7 @@ export const urlMap = {
     path: "/plant-propagation",
     title: "Indoor Plant Propagation",
     description:
-      "Indoor plant propagation methods index: when to open a method page versus a species guide, a short water vs soil vs air-layering chooser, light stall fixes, and starter links for pothos, philodendron, monstera, spider plant, snake plant, ZZ, fiddle leaf fig, and succulents. Overview facts from Iowa State, UNL, Illinois, Clemson, and NCSU Wayne County.",
+      "Indoor plant propagation methods and species guides: when to start with water, soil, or air layering versus a named plant, a short water vs soil vs air-layering chooser, light stall fixes, and starter links for pothos, philodendron, monstera, spider plant, snake plant, ZZ, fiddle leaf fig, and succulents. Overview facts from Iowa State, UNL, Illinois, Clemson, and NCSU Wayne County.",
   },
   species: [
     "how-to-propagate-avocado-seed",
