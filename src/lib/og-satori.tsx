@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
 import {
   ogImageSize,
@@ -15,15 +16,20 @@ const leaf = "#2F6B4F";
 const TTF_USER_AGENT =
   "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1";
 
+type OgFontWeight = 400 | 600;
+
 type OgFont = {
   name: string;
   data: ArrayBuffer;
-  weight: number;
+  weight: OgFontWeight;
   style: "normal";
 };
 
 /** Same families as next/font in the app. TTF so Satori can parse them. */
-async function loadGoogleFontFile(family: string, weight: number): Promise<ArrayBuffer | null> {
+async function loadGoogleFontFile(
+  family: string,
+  weight: OgFontWeight,
+): Promise<ArrayBuffer | null> {
   try {
     const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weight}`;
     const cssRes = await fetch(cssUrl, { headers: { "User-Agent": TTF_USER_AGENT } });
@@ -96,6 +102,36 @@ function LeafMark() {
 
 type SatoriCardInput = SatoriOgImage & { cue?: string };
 
+/** Satori drops U+0020 in flex text; word spans restore readable spacing. */
+function Words({
+  text,
+  style,
+  gapEm = 0.28,
+}: {
+  text: string;
+  style: CSSProperties;
+  gapEm?: number;
+}) {
+  const fontSize = typeof style.fontSize === "number" ? style.fontSize : 28;
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <div
+      style={{
+        flexWrap: "wrap",
+        alignItems: "baseline",
+        columnGap: Math.round(fontSize * gapEm),
+        rowGap: Math.round(fontSize * 0.22),
+        ...style,
+        display: "flex",
+      }}
+    >
+      {words.map((word, index) => (
+        <span key={`${index}-${word}`}>{word}</span>
+      ))}
+    </div>
+  );
+}
+
 function OgCard({ title, subtitle, cue }: SatoriCardInput) {
   return (
     <div
@@ -134,7 +170,8 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
               justifyContent: "center",
             }}
           >
-            <div
+            <Words
+              text="Propagate How-To"
               style={{
                 fontFamily: "Literata",
                 fontSize: 28,
@@ -142,11 +179,10 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
                 letterSpacing: "-0.03em",
                 lineHeight: 1,
               }}
-            >
-              Propagate How-To
-            </div>
+            />
             <div
               style={{
+                display: "flex",
                 marginTop: 10,
                 width: 72,
                 height: 1,
@@ -158,6 +194,7 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
 
         <div
           style={{
+            display: "flex",
             marginTop: 36,
             width: "100%",
             height: 1,
@@ -174,7 +211,8 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
             paddingRight: cue ? 80 : 0,
           }}
         >
-          <div
+          <Words
+            text={title}
             style={{
               fontFamily: "Literata",
               fontSize: 64,
@@ -183,11 +221,10 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
               lineHeight: 1.12,
               maxWidth: 920,
             }}
-          >
-            {title}
-          </div>
+          />
           {subtitle ? (
-            <div
+            <Words
+              text={subtitle}
               style={{
                 marginTop: 22,
                 fontFamily: "IBM Plex Sans",
@@ -196,16 +233,15 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
                 color: `${ink}B8`,
                 maxWidth: 820,
               }}
-            >
-              {subtitle}
-            </div>
+            />
           ) : null}
         </div>
 
         {cue ? (
-          <div
+          <Words
+            text={cue}
+            gapEm={0.45}
             style={{
-              display: "flex",
               justifyContent: "flex-end",
               fontFamily: "IBM Plex Sans",
               fontSize: 22,
@@ -213,9 +249,7 @@ function OgCard({ title, subtitle, cue }: SatoriCardInput) {
               textTransform: "uppercase",
               color: leaf,
             }}
-          >
-            {cue}
-          </div>
+          />
         ) : null}
       </div>
     </div>
