@@ -115,36 +115,24 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell">
-          <div className="section-head section-head--stack">
-            <h2>Tools</h2>
-          </div>
-          <div className="guide-list">
-            <article className="guide-row guide-row--plain">
-              <div className="guide-row__body">
-                <div className="guide-row__meta">
-                  <span className="guide-row__cluster">Calculator</span>
-                </div>
-                <h3 className="guide-row__title">
-                  <Link href={urlMap.tools.dli}>Propagation light DLI calculator</Link>
-                </h3>
-                <p className="guide-row__desc">
-                  Turn a PPFD reading and lamp hours into a daily light total for cuttings.
-                </p>
-                <div className="hero-actions guide-row__actions">
-                  <Link href={urlMap.tools.dli} className="btn btn--primary">
-                    Open the calculator
-                  </Link>
-                </div>
-                <p className="guide-row__aside">
-                  Fixture distance notes live on{" "}
-                  <Link href="/best-grow-lights-indoor-propagation">
-                    best grow lights for indoor propagation
-                  </Link>
-                  .
-                </p>
-              </div>
-            </article>
-          </div>
+          <article className="tool-spot">
+            <div className="section-head section-head--stack">
+              <h2>Propagation light calculator</h2>
+              <p>Turn a PPFD reading and lamp hours into a daily light total for cuttings.</p>
+            </div>
+            <div className="hero-actions">
+              <Link href={urlMap.tools.dli} className="btn btn--primary">
+                Open the calculator
+              </Link>
+            </div>
+            <p className="tool-spot__aside">
+              Fixture distance notes live on{" "}
+              <Link href="/best-grow-lights-indoor-propagation">
+                best grow lights for indoor propagation
+              </Link>
+              .
+            </p>
+          </article>
         </div>
       </section>
 

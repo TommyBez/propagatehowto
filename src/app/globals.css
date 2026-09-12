@@ -594,19 +594,15 @@ img {
   max-width: 60ch;
 }
 
-.guide-row--plain {
-  grid-template-columns: minmax(0, 1fr);
+.tool-spot .section-head {
+  margin-bottom: 1.25rem;
 }
 
-.guide-row__actions {
-  margin-top: 0.9rem;
-}
-
-.guide-row__aside {
-  margin: 0.75rem 0 0;
+.tool-spot__aside {
+  margin: 0.85rem 0 0;
   color: var(--ink-mute);
   font-size: 0.92rem;
-  max-width: 60ch;
+  max-width: 54ch;
 }
 
 .numbers-strip {
