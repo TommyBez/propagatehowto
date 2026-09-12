@@ -594,6 +594,21 @@ img {
   max-width: 60ch;
 }
 
+.guide-row--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guide-row__actions {
+  margin-top: 0.9rem;
+}
+
+.guide-row__aside {
+  margin: 0.75rem 0 0;
+  color: var(--ink-mute);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+
 .numbers-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
