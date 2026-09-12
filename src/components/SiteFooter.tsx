@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { siteConfig, urlMap } from "@/lib/site";
 
-/** Search Counsel global chrome — hub + methods + legal only. No species spokes. */
+/** Search Counsel footer Map — hub + methods only. Tools live in chromeTools. No species spokes. */
 const chromeMap = [
   { href: "/", label: "Home" },
   { href: urlMap.hub.path, label: "Plant propagation hub" },
   { href: "/water-propagation", label: "Water propagation" },
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
+] as const;
+
+const chromeTools = [
+  { href: urlMap.tools.dli, label: "Light calculator" },
+  { href: "/best-grow-lights-indoor-propagation", label: "Grow lights" },
 ] as const;
 
 const chromeSite = [
@@ -31,6 +36,16 @@ export function SiteFooter() {
           <p className="footer-label">Map</p>
           <ul className="footer-list">
             {chromeMap.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="footer-label">Tools</p>
+          <ul className="footer-list">
+            {chromeTools.map((item) => (
               <li key={item.href}>
                 <Link href={item.href}>{item.label}</Link>
               </li>

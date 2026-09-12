@@ -237,6 +237,9 @@ export default function PropagationLightDliPage() {
             <li>
               <Link href="/soil-propagation">Soil propagation</Link>
             </li>
+            <li>
+              <Link href="/air-layering">Air layering</Link>
+            </li>
           </ul>
         </div>
       </div>
