@@ -23,11 +23,19 @@ export function WaterChangeCalculator() {
     const lookPicked = isWaterLook(lookRaw);
     if (days === null && !lookPicked) return { kind: "empty" as const };
     if (days === "invalid") {
-      return { kind: "invalid" as const, message: "Days must be between 0 and 30." };
+      return {
+        kind: "invalid" as const,
+        field: "days" as const,
+        message: "Days must be between 0 and 30.",
+      };
     }
     if (days === null) return { kind: "empty" as const };
     if (!lookPicked) {
-      return { kind: "invalid" as const, message: "Pick how the water looks." };
+      return {
+        kind: "invalid" as const,
+        field: "look" as const,
+        message: "Pick how the water looks.",
+      };
     }
     const look = lookRaw as WaterLook;
     const key = evaluateWaterChange({
@@ -39,10 +47,13 @@ export function WaterChangeCalculator() {
     return { kind: "ok" as const, result: waterChangeResult(key, days) };
   }, [daysRaw, lookRaw, leavesInWater, mushyStem]);
 
+  const daysInvalid = result.kind === "invalid" && result.field === "days";
+  const lookInvalid = result.kind === "invalid" && result.field === "look";
+
   return (
     <div className="calc">
       <div className="calc-fields">
-        <label className="calc-field">
+        <label className="calc-field calc-field--span">
           <span className="calc-field__label">Days since last full water change</span>
           <input
             type="number"
@@ -54,31 +65,47 @@ export function WaterChangeCalculator() {
             value={daysRaw}
             onChange={(event) => setDaysRaw(event.target.value)}
             placeholder="e.g. 3"
-            aria-describedby="days-hint"
+            aria-describedby={daysInvalid ? "days-error days-hint" : "days-hint"}
+            aria-invalid={daysInvalid}
           />
           <span id="days-hint" className="calc-field__hint">
             Whole days since you emptied and refilled (0–30)
           </span>
+          {daysInvalid ? (
+            <span id="days-error" className="calc-field__error">
+              {result.message}
+            </span>
+          ) : null}
         </label>
-        <label className="calc-field">
-          <span className="calc-field__label">Water look</span>
-          <select
-            name="water-look"
-            value={lookRaw}
-            onChange={(event) => setLookRaw(event.target.value)}
-            aria-describedby="look-hint"
-          >
-            <option value=""></option>
+        <fieldset
+          className="calc-field calc-field--span"
+          aria-invalid={lookInvalid}
+          aria-describedby={lookInvalid ? "look-error look-hint" : "look-hint"}
+        >
+          <legend className="calc-field__label">Water look</legend>
+          <div className="calc-radios">
             {WATER_LOOK_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
+              <label key={option.value} className="calc-radio">
+                <input
+                  type="radio"
+                  name="water-look"
+                  value={option.value}
+                  checked={lookRaw === option.value}
+                  onChange={() => setLookRaw(option.value)}
+                />
+                <span>{option.label}</span>
+              </label>
             ))}
-          </select>
+          </div>
           <span id="look-hint" className="calc-field__hint">
             Match what you see through the glass
           </span>
-        </label>
+          {lookInvalid ? (
+            <span id="look-error" className="calc-field__error">
+              {result.message}
+            </span>
+          ) : null}
+        </fieldset>
         <label className="calc-field calc-field--span calc-check">
           <input
             type="checkbox"
