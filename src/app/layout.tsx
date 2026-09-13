@@ -74,12 +74,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           FORM: Field-guide greenhouse log (brief-pinned), seed 019b721d, raised with centre-rail reference discipline.
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
         */}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={personJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={imageObjectJsonLd()} />
         <SiteHeader />
-        <main className="site-main">{children}</main>
+        <main id="main" className="site-main" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

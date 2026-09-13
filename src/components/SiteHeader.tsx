@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteNav } from "@/components/SiteNav";
 import { siteConfig, urlMap } from "@/lib/site";
 
 /**
@@ -23,13 +24,7 @@ export function SiteHeader() {
           <span className="brand-mark__rule" aria-hidden="true" />
           <span className="brand-mark__sub">How-To</span>
         </Link>
-        <nav className="site-nav" aria-label="Primary">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="site-nav__link">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNav items={nav} />
       </div>
     </header>
   );

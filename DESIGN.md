@@ -14,14 +14,14 @@ Chlorophyll ledger: cool sage canvas, ink charcoal, one leaf-green accent. Field
 - Hierarchy via opacity on ink, not extra hues
 
 ## Layout
-- Sticky brand header
-- Hero: brand-first, one headline, one sentence, CTA, leaf-vein panel
-- Cluster rail filters (not equal icon cards)
-- Guide rows with meta rail + title
-- Article: short measure + sticky TOC margin
+- Sticky brand header; primary nav marks the current page; on narrow screens the nav is one scrollable row
+- Hero: brand-first, one headline, one sentence, CTA, full-bleed propagation photo under a canvas shade
+- Guide rows with meta rail + title (no hover zoom on thumbnails)
+- Article: short measure + sticky TOC margin; on narrow screens the TOC collapses above the article
+- Lists in prose keep their markers (Tailwind preflight strips them; `.article-body` / `.prose-page .measure` restore)
+- Skip link to `#main`; fixed z-index scale (`--z-header`, `--z-skip`)
 
 ## Motion
-- One authored moment: hero vein “breathe”
 - Button active scale only
 - Respect `prefers-reduced-motion`
 

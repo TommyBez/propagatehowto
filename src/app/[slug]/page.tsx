@@ -132,6 +132,7 @@ export default async function ContentPage({ params }: { params: Params }) {
               height={1000}
               className="guide-hero-figure__img"
               sizes="(max-width: 800px) 100vw, 720px"
+              priority
             />
           </figure>
         </div>

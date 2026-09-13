@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import type { ComponentPropsWithoutRef } from "react";
+import rehypeUnwrapBlockParagraphs from "@/lib/rehype-unwrap-block-paragraphs";
 
 function A(props: ComponentPropsWithoutRef<"a">) {
   const href = props.href ?? "";
@@ -100,6 +101,7 @@ export function Mdx({ source }: { source: string }) {
         mdxOptions: {
           remarkPlugins: [remarkGfm],
           rehypePlugins: [
+            rehypeUnwrapBlockParagraphs,
             rehypeSlug,
             [
               rehypeAutolinkHeadings,
