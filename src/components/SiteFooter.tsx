@@ -1,20 +1,26 @@
 import Link from "next/link";
-import { siteConfig, urlMap } from "@/lib/site";
+import { siteConfig, toolRegistry, urlMap, type ToolKey } from "@/lib/site";
 
-/** Search Counsel footer Map — hub + methods only. Tools live in chromeTools. No species spokes. */
+/** Search Counsel footer Map — hub + methods + grow lights. Tools come from toolRegistry. No species spokes. */
 const chromeMap = [
   { href: "/", label: "Home" },
   { href: urlMap.hub.path, label: "Plant propagation hub" },
   { href: "/water-propagation", label: "Water propagation" },
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
-] as const;
-
-const chromeTools = [
-  { href: urlMap.tools.dli, label: "Light calculator" },
-  { href: urlMap.tools.water, label: "Water calculator" },
   { href: "/best-grow-lights-indoor-propagation", label: "Grow lights" },
 ] as const;
+
+/** Short chrome labels; hrefs stay on toolRegistry / urlMap.tools. */
+const chromeToolLabels: Record<ToolKey, string> = {
+  dli: "Light calculator",
+  water: "Water calculator",
+};
+
+const chromeTools = (Object.keys(toolRegistry) as ToolKey[]).map((key) => ({
+  href: toolRegistry[key].href,
+  label: chromeToolLabels[key],
+}));
 
 const chromeSite = [
   { href: "/about", label: "About" },
