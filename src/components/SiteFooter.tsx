@@ -12,6 +12,7 @@ const chromeMap = [
 
 const chromeTools = [
   { href: urlMap.tools.dli, label: "Light calculator" },
+  { href: urlMap.tools.water, label: "Water calculator" },
   { href: "/best-grow-lights-indoor-propagation", label: "Grow lights" },
 ] as const;
 

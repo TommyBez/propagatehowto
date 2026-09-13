@@ -76,6 +76,7 @@ const keepReading = [
   { href: "/how-to-propagate-fiddle-leaf-fig", label: "How to propagate fiddle leaf fig" },
   { href: "/how-to-propagate-succulents", label: "How to propagate succulents" },
   { href: urlMap.tools.dli, label: "Propagation light DLI tool" },
+  { href: urlMap.tools.water, label: "Propagation water change calculator" },
   { href: "/best-grow-lights-indoor-propagation", label: "Best grow lights for indoor propagation" },
 ] as const;
 

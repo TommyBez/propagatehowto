@@ -61,6 +61,11 @@ export const ogImages = {
     "Propagation light DLI calculator — daily light for indoor cuttings",
     "Daily light integral for cuttings under windows and small LEDs",
   ),
+  toolWater: satori(
+    "Propagation water change calculator",
+    "Propagation water change calculator — when to change the jar",
+    "Iowa State, UMD, Illinois, and UMN notes for indoor cuttings",
+  ),
 } as const satisfies Record<string, DeclaredOgImage>;
 
 function publicFilePath(publicPath: string) {
