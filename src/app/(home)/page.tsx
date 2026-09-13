@@ -1,10 +1,17 @@
-import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { GuideRow } from "@/components/GuideRow";
 import { ogImages } from "@/lib/og";
 import { getAllPosts } from "@/lib/posts";
-import { robotsForEnvironment, siteConfig, urlMap } from "@/lib/site";
+import {
+  robotsForEnvironment,
+  siteConfig,
+  toolRegistry,
+  urlMap,
+  type ToolKey,
+} from "@/lib/site";
 
 const homeHero = {
   src: "/images/home-hero.jpg",
@@ -18,6 +25,40 @@ const homeMeta = {
 } as const;
 
 const pothosPath = "/how-to-propagate-pothos";
+const growLightsPath = "/best-grow-lights-indoor-propagation";
+
+const homeToolCopy: Record<
+  ToolKey,
+  { title: string; line: string; cta: string; aside?: ReactNode }
+> = {
+  dli: {
+    title: "Propagation light calculator",
+    line: "Turn a PPFD reading and lamp hours into a daily light total for cuttings.",
+    cta: "Open the light calculator",
+    aside: (
+      <>
+        Fixture distance notes live on{" "}
+        <Link href={growLightsPath}>best grow lights for indoor propagation</Link>.
+      </>
+    ),
+  },
+  water: {
+    title: "Propagation water change calculator",
+    line: "Enter days since the last jar change and how the water looks. Get Change now, Change today, or On track.",
+    cta: "Open the water calculator",
+    aside: (
+      <>
+        Full jar steps live on <Link href="/water-propagation">water propagation</Link>.
+      </>
+    ),
+  },
+};
+
+const homeTools = (Object.keys(toolRegistry) as ToolKey[]).map((key) => ({
+  key,
+  href: toolRegistry[key].href,
+  ...homeToolCopy[key],
+}));
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -88,7 +129,9 @@ export default function HomePage() {
             </div>
             <div>
               <strong>1–2×</strong>
-              <span>water changes a week</span>
+              <span>
+                <Link href={urlMap.tools.water}>water changes a week</Link>
+              </span>
             </div>
             <div>
               <strong>~1–3&nbsp;in</strong>
@@ -98,7 +141,7 @@ export default function HomePage() {
               <strong>$8–$25</strong>
               <span>
                 starter kit range (USD).{" "}
-                <Link href="/best-grow-lights-indoor-propagation">Grow lights</Link>
+                <Link href={growLightsPath}>Grow lights</Link>
               </span>
             </div>
           </div>
@@ -107,24 +150,24 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell">
-          <article className="tool-spot">
-            <div className="section-head section-head--stack">
-              <h2>Propagation light calculator</h2>
-              <p>Turn a PPFD reading and lamp hours into a daily light total for cuttings.</p>
-            </div>
-            <div className="hero-actions">
-              <Link href={urlMap.tools.dli} className="btn btn--primary">
-                Open the calculator
-              </Link>
-            </div>
-            <p className="tool-spot__aside">
-              Fixture distance notes live on{" "}
-              <Link href="/best-grow-lights-indoor-propagation">
-                best grow lights for indoor propagation
-              </Link>
-              .
-            </p>
-          </article>
+          <div className="section-head section-head--stack">
+            <h2>Tools</h2>
+            <p>Calculators for light on the leaf and water in the jar.</p>
+          </div>
+          <div className="tool-grid">
+            {homeTools.map((tool) => (
+              <article key={tool.key} className="tool-spot">
+                <h3>{tool.title}</h3>
+                <p className="tool-spot__line">{tool.line}</p>
+                <div className="hero-actions">
+                  <Link href={tool.href} className="btn btn--primary">
+                    {tool.cta}
+                  </Link>
+                </div>
+                {tool.aside ? <p className="tool-spot__aside">{tool.aside}</p> : null}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
