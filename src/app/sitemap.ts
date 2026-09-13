@@ -14,12 +14,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/affiliate",
     urlMap.tools.dli,
+    urlMap.tools.water,
   ].map((path) => ({
     url: absoluteUrl(path || "/"),
     lastModified:
-      path === urlMap.tools.dli || path === urlMap.hub.path
-        ? new Date("2026-09-11")
-        : new Date("2026-08-26"),
+      path === urlMap.tools.water
+        ? new Date("2026-09-13")
+        : path === urlMap.tools.dli || path === urlMap.hub.path
+          ? new Date("2026-09-11")
+          : new Date("2026-08-26"),
     changeFrequency: "weekly" as const,
     priority: path === "" || path === urlMap.hub.path ? 1 : 0.6,
   }));

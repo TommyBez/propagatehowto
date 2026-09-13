@@ -151,7 +151,7 @@ export type RelatedToolLink = {
 /**
  * Resolve Keep reading extras that are not MDX posts.
  * Prefers explicit `relatedTools`, then urlMap-aware refs in `related`
- * (`dli` or `/tools/propagation-light-dli`). Existing post slugs are unchanged.
+ * (`dli`, `water`, or `/tools/propagation-light-dli`). Existing post slugs are unchanged.
  */
 export function getRelatedTools(post: Post): RelatedToolLink[] {
   const seen = new Set<string>();
