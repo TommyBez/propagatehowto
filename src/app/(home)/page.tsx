@@ -88,7 +88,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero hero--photo">
-        <div className="hero-bleed" aria-hidden="false">
+        <div className="hero-bleed">
           <Image
             src={homeHero.src}
             alt={homeHero.alt}

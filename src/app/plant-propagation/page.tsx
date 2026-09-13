@@ -133,11 +133,10 @@ export default function PlantPropagationHubPage() {
               height={1202}
               className="guide-hero-figure__img"
               sizes="(max-width: 800px) 100vw, 720px"
+              priority
             />
           </figure>
-          <p className="filter-note" style={{ marginTop: "1rem" }}>
-            By {siteConfig.author.name}
-          </p>
+          <p className="page-hero__byline">By {siteConfig.author.name}</p>
         </div>
       </header>
       <div className="shell prose-page">
