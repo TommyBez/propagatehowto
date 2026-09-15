@@ -8,6 +8,7 @@ const chromeMap = [
   { href: "/water-propagation", label: "Water propagation" },
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
+  { href: "/how-to-divide-houseplants", label: "Divide houseplants" },
   { href: "/best-grow-lights-indoor-propagation", label: "Grow lights" },
   { href: "/easiest-plants-to-propagate", label: "Easiest plants to propagate" },
 ] as const;

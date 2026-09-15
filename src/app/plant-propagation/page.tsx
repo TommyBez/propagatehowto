@@ -67,6 +67,7 @@ const keepReading = [
   { href: "/water-propagation", label: "Water propagation" },
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
+  { href: "/how-to-divide-houseplants", label: "How to divide houseplants" },
   { href: "/how-to-propagate-pothos", label: "How to propagate pothos" },
   { href: "/how-to-propagate-philodendron", label: "How to propagate philodendron" },
   { href: "/how-to-propagate-monstera", label: "How to propagate monstera" },
@@ -154,8 +155,10 @@ export default function PlantPropagationHubPage() {
             <Link href="/water-propagation">water propagation</Link>,{" "}
             <Link href="/soil-propagation">soil propagation</Link>, or{" "}
             <Link href="/air-layering">air layering</Link>, then open a species guide for the plant
-            on the shelf. Jar, stick-in-mix, and moss-wrap recipes live in those method guides.
-            Cutting lengths, node rules, and plant-specific warnings live in the species guides.
+            on the shelf. Crowded clumps that already have leaves and roots go to{" "}
+            <Link href="/how-to-divide-houseplants">how to divide houseplants</Link>. Jar,
+            stick-in-mix, and moss-wrap recipes live in those method guides. Cutting lengths, node
+            rules, and plant-specific warnings live in the species guides.
           </p>
 
           <h2>Water, soil, air layering, or a named plant</h2>
@@ -175,6 +178,10 @@ export default function PlantPropagationHubPage() {
             <li>
               <Link href="/air-layering">Air layering</Link>: root on the mother plant, cut free
               only after a dense root mass shows.
+            </li>
+            <li>
+              <Link href="/how-to-divide-houseplants">How to divide houseplants</Link>: split a
+              crowded clump that already has leaves and roots.
             </li>
           </ul>
           <p>
