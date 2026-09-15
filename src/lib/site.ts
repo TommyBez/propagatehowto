@@ -95,7 +95,12 @@ export const urlMap = {
     "how-to-propagate-areca-palm",
     "how-to-propagate-satin-pothos",
   ],
-  methods: ["air-layering", "soil-propagation", "water-propagation"],
+  methods: [
+    "air-layering",
+    "how-to-divide-houseplants",
+    "soil-propagation",
+    "water-propagation",
+  ],
   guides: ["best-grow-lights-indoor-propagation", "easiest-plants-to-propagate"],
   tools: {
     dli: "/tools/propagation-light-dli",
