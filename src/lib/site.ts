@@ -96,7 +96,7 @@ export const urlMap = {
     "how-to-propagate-satin-pothos",
   ],
   methods: ["air-layering", "soil-propagation", "water-propagation"],
-  guides: ["best-grow-lights-indoor-propagation"],
+  guides: ["best-grow-lights-indoor-propagation", "easiest-plants-to-propagate"],
   tools: {
     dli: "/tools/propagation-light-dli",
     water: "/tools/propagation-water",

@@ -72,6 +72,7 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `water-propagation.jpg` (+ `-og.jpg`) | Water propagation | [Unsplash](https://unsplash.com/photos/WsSWc-zm-Hs) | Virginia Marinova ([@virginiaphotostories](https://unsplash.com/@virginiaphotostories)) | [Unsplash License](https://unsplash.com/license) |
 | `soil-propagation.jpg` (+ `-og.jpg`) | Soil propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `best-grow-lights-indoor-propagation.jpg` (+ `-og.jpg`) | Grow lights for indoor propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; educational tray/light shot, not a product ranking) |
+| `easiest-plants-to-propagate.jpg` (+ `-og.jpg`) | Easiest indoor plants to propagate | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; educational windowsill cuttings/plantlets, not a product ranking) |
 | `og-default.jpg` / `/og.jpg` | Site default Open Graph | Generated for Propagate How-To | Propagate How-To | Generated (site asset) |
 
 CC BY / CC BY-SA works: retain attribution as listed. Unsplash License photos: free to use; attribution appreciated via this file.
