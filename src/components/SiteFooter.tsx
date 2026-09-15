@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig, toolRegistry, urlMap, type ToolKey } from "@/lib/site";
 
-/** Search Counsel footer Map — hub + methods + grow lights. Tools come from toolRegistry. No species spokes. */
+/** Search Counsel footer Map — hub + methods + commercial guides. Tools come from toolRegistry. No species spokes. */
 const chromeMap = [
   { href: "/", label: "Home" },
   { href: urlMap.hub.path, label: "Plant propagation hub" },
@@ -9,6 +9,7 @@ const chromeMap = [
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
   { href: "/best-grow-lights-indoor-propagation", label: "Grow lights" },
+  { href: "/easiest-plants-to-propagate", label: "Easiest plants to propagate" },
 ] as const;
 
 /** Short chrome labels; hrefs stay on toolRegistry / urlMap.tools. */

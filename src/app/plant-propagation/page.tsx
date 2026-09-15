@@ -78,6 +78,7 @@ const keepReading = [
   { href: urlMap.tools.dli, label: "Propagation light DLI tool" },
   { href: urlMap.tools.water, label: "Propagation water change calculator" },
   { href: "/best-grow-lights-indoor-propagation", label: "Best grow lights for indoor propagation" },
+  { href: "/easiest-plants-to-propagate", label: "Easiest plants to propagate" },
 ] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -184,8 +185,9 @@ export default function PlantPropagationHubPage() {
           </p>
           <p>
             Beginners who only want one first win usually start with{" "}
-            <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>, then come back
-            here to branch into other plants or methods.
+            <Link href="/how-to-propagate-pothos">how to propagate pothos</Link>. A short indoor
+            chooser for easy first plants lives on{" "}
+            <Link href="/easiest-plants-to-propagate">easiest plants to propagate</Link>.
           </p>
 
           <h2>Water vs soil vs air layering</h2>
