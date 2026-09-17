@@ -45,12 +45,27 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/how-to-propagate-monstera-from-node",
+        destination: "/how-to-propagate-monstera",
+        permanent: true,
+      },
+      {
         source: "/guides/how-to-propagate-spider-plant-pups",
         destination: "/how-to-propagate-spider-plant",
         permanent: true,
       },
       {
+        source: "/how-to-propagate-spider-plant-pups",
+        destination: "/how-to-propagate-spider-plant",
+        permanent: true,
+      },
+      {
         source: "/guides/how-to-propagate-succulents-from-leaves",
+        destination: "/how-to-propagate-succulents",
+        permanent: true,
+      },
+      {
+        source: "/how-to-propagate-succulents-from-leaves",
         destination: "/how-to-propagate-succulents",
         permanent: true,
       },
@@ -75,7 +90,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/how-to-propagate-philodendron-cuttings",
+        destination: "/how-to-propagate-philodendron",
+        permanent: true,
+      },
+      {
         source: "/guides/air-layering-houseplant-step-by-step",
+        destination: "/air-layering",
+        permanent: true,
+      },
+      {
+        source: "/air-layering-houseplant-step-by-step",
         destination: "/air-layering",
         permanent: true,
       },
@@ -92,6 +117,16 @@ const nextConfig: NextConfig = {
       {
         source: "/how-to-propagate-plants",
         destination: "/plant-propagation",
+        permanent: true,
+      },
+      {
+        source: "/how-to-propagate-scindapsus",
+        destination: "/how-to-propagate-satin-pothos",
+        permanent: true,
+      },
+      {
+        source: "/favicon.ico",
+        destination: "/favicon.svg",
         permanent: true,
       },
       {
