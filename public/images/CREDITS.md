@@ -74,6 +74,9 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `soil-propagation.jpg` (+ `-og.jpg`) | Soil propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted) |
 | `best-grow-lights-indoor-propagation.jpg` (+ `-og.jpg`) | Grow lights for indoor propagation | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; educational tray/light shot, not a product ranking) |
 | `easiest-plants-to-propagate.jpg` (+ `-og.jpg`) | Easiest indoor plants to propagate | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; educational windowsill cuttings/plantlets, not a product ranking) |
+| `rooting-hormone.jpg` (+ `-og.jpg`) | Rooting hormone | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; no brand or product shown) |
+| `what-is-a-node-on-a-plant.jpg` (+ `-og.jpg`, `-diagram.svg`) | What is a node on a plant | Generated for Propagate How-To (vector diagram) | Propagate How-To | Generated (site asset; original labeled diagram; terms per NCSU EGH Botany and Oregon State EM 9904) |
+| `leaf-cuttings.jpg` (+ `-og.jpg`) | Leaf cuttings | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; no brand or product shown) |
 | `og-default.jpg` / `/og.jpg` | Site default Open Graph | Generated for Propagate How-To | Propagate How-To | Generated (site asset) |
 
 CC BY / CC BY-SA works: retain attribution as listed. Unsplash License photos: free to use; attribution appreciated via this file.

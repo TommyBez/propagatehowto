@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">What is a node on a plant: labeled stem diagram</title>
+  <desc id="d">A houseplant stem with three nodes. Labels show the node where a leaf attaches, the internode between nodes, the petiole, the leaf blade, the axillary bud in the leaf axil, the terminal bud at the tip, a leaf scar at an older node, and an aerial root. A dashed line just below a node marks where to cut a cutting; a dashed line just above a lower node marks where to trim the parent plant.</desc>
+  <rect width="1600" height="1000" fill="#f7f5ef"/>
+  <text x="80" y="92" font-family="Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f3326">Parts of a stem: node and internode</text>
+  <text x="80" y="138" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#4a5a4f">A node is where a leaf attaches, or once did.</text>
+
+  <!-- stem -->
+  <path d="M700 930 L700 250 Q700 205 712 185" stroke="#4f8a3c" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <!-- terminal bud -->
+  <path d="M700 205 Q722 170 716 140 Q740 175 726 205 Z" fill="#7cb85f" stroke="#3d6e2e" stroke-width="3"/>
+
+  <!-- node bands -->
+  <ellipse cx="700" cy="330" rx="24" ry="10" fill="#2f5e25"/>
+  <ellipse cx="700" cy="560" rx="24" ry="10" fill="#2f5e25"/>
+  <ellipse cx="700" cy="800" rx="24" ry="10" fill="#2f5e25"/>
+
+  <!-- upper leaf (node 3, left) -->
+  <path d="M688 328 Q630 300 575 285" stroke="#4f8a3c" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M580 287 Q470 190 300 225 Q420 330 580 287 Z" fill="#6fae52" stroke="#3d6e2e" stroke-width="3"/>
+  <path d="M580 287 Q450 245 320 228" stroke="#3d6e2e" stroke-width="2.5" fill="none"/>
+
+  <!-- middle leaf (node 2, right) -->
+  <path d="M712 556 Q790 520 870 470" stroke="#4f8a3c" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M866 472 Q990 350 1180 385 Q1060 520 866 472 Z" fill="#6fae52" stroke="#3d6e2e" stroke-width="3"/>
+  <path d="M866 472 Q1010 420 1165 390" stroke="#3d6e2e" stroke-width="2.5" fill="none"/>
+  <!-- axillary bud -->
+  <path d="M716 548 Q722 520 738 506 Q744 530 728 550 Z" fill="#9ccf7c" stroke="#3d6e2e" stroke-width="3"/>
+
+  <!-- leaf scar (node 1, right) -->
+  <path d="M713 792 Q728 800 713 810" stroke="#8a6a3c" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- aerial root (node 1, left) -->
+  <path d="M688 806 Q640 830 620 880 Q610 910 585 935" stroke="#a88a5a" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- cut lines -->
+  <line x1="650" y1="590" x2="750" y2="590" stroke="#c0392b" stroke-width="5" stroke-dasharray="12 8"/>
+  <line x1="650" y1="770" x2="750" y2="770" stroke="#c0392b" stroke-width="5" stroke-dasharray="12 8"/>
+
+  <!-- internode bracket -->
+  <path d="M640 572 L625 572 L625 788 L640 788" stroke="#1f3326" stroke-width="3" fill="none"/>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" fill="#1f3326">
+    <!-- right side labels -->
+    <line x1="728" y1="160" x2="900" y2="190" stroke="#1f3326" stroke-width="2"/>
+    <text x="910" y="200">Terminal bud (stem tip)</text>
+
+    <line x1="1120" y1="400" x2="1230" y2="330" stroke="#1f3326" stroke-width="2"/>
+    <text x="1240" y="330">Leaf blade</text>
+
+    <line x1="800" y1="518" x2="860" y2="590" stroke="#1f3326" stroke-width="2"/>
+    <text x="870" y="610">Petiole (leaf stalk)</text>
+
+    <line x1="738" y1="520" x2="860" y2="660" stroke="#1f3326" stroke-width="2"/>
+    <text x="870" y="672">Axillary bud, in the leaf axil</text>
+
+    <line x1="752" y1="590" x2="860" y2="730" stroke="#c0392b" stroke-width="2"/>
+    <text x="870" y="738" fill="#c0392b" font-weight="700">Taking a cutting: cut just below a node</text>
+
+    <line x1="752" y1="770" x2="860" y2="800" stroke="#c0392b" stroke-width="2"/>
+    <text x="870" y="808" fill="#c0392b" font-weight="700">Trimming the parent: cut just above a node</text>
+
+    <line x1="722" y1="802" x2="860" y2="870" stroke="#1f3326" stroke-width="2"/>
+    <text x="870" y="880">Leaf scar: an old node, still a node</text>
+
+    <!-- left side labels -->
+    <line x1="676" y1="560" x2="520" y2="520" stroke="#1f3326" stroke-width="2"/>
+    <text x="505" y="528" text-anchor="end" font-weight="700" font-size="36">Node</text>
+
+    <line x1="676" y1="330" x2="520" y2="380" stroke="#1f3326" stroke-width="2"/>
+    <text x="505" y="392" text-anchor="end" font-weight="700" font-size="36">Node</text>
+
+    <text x="605" y="690" text-anchor="end">Internode</text>
+    <text x="605" y="726" text-anchor="end" font-size="24" fill="#4a5a4f">(stem between nodes)</text>
+
+    <line x1="600" y1="915" x2="520" y2="930" stroke="#1f3326" stroke-width="2"/>
+    <text x="505" y="940" text-anchor="end">Aerial root</text>
+  </g>
+
+  <text x="80" y="982" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#6b7a70">Propagate How-To. Terms per NC State Extension Gardener Handbook (Botany) and Oregon State Extension EM 9904.</text>
+</svg>
