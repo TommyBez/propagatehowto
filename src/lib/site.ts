@@ -101,7 +101,13 @@ export const urlMap = {
     "soil-propagation",
     "water-propagation",
   ],
-  guides: ["best-grow-lights-indoor-propagation", "easiest-plants-to-propagate"],
+  guides: [
+    "best-grow-lights-indoor-propagation",
+    "easiest-plants-to-propagate",
+    "rooting-hormone",
+    "what-is-a-node-on-a-plant",
+    "leaf-cuttings",
+  ],
   tools: {
     dli: "/tools/propagation-light-dli",
     water: "/tools/propagation-water",
