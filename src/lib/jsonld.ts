@@ -21,20 +21,6 @@ export function organizationJsonLd() {
   };
 }
 
-export function personJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.author.name,
-    url: siteConfig.author.url,
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.organization.name,
-      url: siteConfig.organization.url,
-    },
-  };
-}
-
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -78,9 +64,9 @@ export function articleJsonLd(post: Post) {
       "@id": pageUrl,
     },
     author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: siteConfig.author.url,
+      "@type": "Organization",
+      name: siteConfig.organization.name,
+      url: siteConfig.organization.url,
     },
     publisher: {
       "@type": "Organization",

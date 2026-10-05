@@ -3,7 +3,7 @@ import { IBM_Plex_Sans, Literata } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { JsonLd } from "@/components/JsonLd";
-import { imageObjectJsonLd, organizationJsonLd, personJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { imageObjectJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { absoluteUrl, robotsForEnvironment, siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -78,7 +78,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <JsonLd data={organizationJsonLd()} />
-        <JsonLd data={personJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={imageObjectJsonLd()} />
         <SiteHeader />
