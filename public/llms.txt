@@ -1,0 +1,49 @@
+# Propagate How To
+> Practical houseplant propagation guides: cuttings, division, water and soil methods, and species-specific how-tos. No fake author claims — content is published by Propagate How To.
+
+Canonical host: https://www.propagatehowto.com (apex redirects here).
+
+## Start here
+- [Home](https://www.propagatehowto.com/): Overview of propagation methods and plant guides
+- [Plant propagation](https://www.propagatehowto.com/plant-propagation): Hub for how plants multiply and which method fits
+- [Easiest plants to propagate](https://www.propagatehowto.com/easiest-plants-to-propagate): Beginner-friendly plants and methods
+- [How to divide houseplants](https://www.propagatehowto.com/how-to-divide-houseplants): Division for clumping houseplants
+
+## Method hubs
+- [Water propagation](https://www.propagatehowto.com/water-propagation): Root cuttings in water, when to pot up
+- [Soil propagation](https://www.propagatehowto.com/soil-propagation): Root cuttings directly in mix
+- [Leaf cuttings](https://www.propagatehowto.com/leaf-cuttings): Which plants root from leaves and how
+- [What is a node on a plant](https://www.propagatehowto.com/what-is-a-node-on-a-plant): Nodes, internodes, and why cuttings need them
+- [Rooting hormone](https://www.propagatehowto.com/rooting-hormone): When hormone helps and how long rooting takes
+- [Air layering](https://www.propagatehowto.com/air-layering): Root a stem while it stays on the plant
+- [Best grow lights for indoor propagation](https://www.propagatehowto.com/best-grow-lights-indoor-propagation): Light for cuttings and seedlings
+
+## Tools
+- [Propagation light (DLI) calculator](https://www.propagatehowto.com/tools/propagation-light-dli): Estimate daily light for cuttings
+- [Propagation water calculator](https://www.propagatehowto.com/tools/propagation-water): Water volume guidance for cuttings
+
+## Strong species guides
+- [ZZ plant](https://www.propagatehowto.com/how-to-propagate-zz-plant)
+- [Fiddle leaf fig](https://www.propagatehowto.com/how-to-propagate-fiddle-leaf-fig)
+- [Monstera](https://www.propagatehowto.com/how-to-propagate-monstera)
+- [Philodendron](https://www.propagatehowto.com/how-to-propagate-philodendron)
+- [Spider plant](https://www.propagatehowto.com/how-to-propagate-spider-plant)
+- [Pothos](https://www.propagatehowto.com/how-to-propagate-pothos)
+- [Snake plant](https://www.propagatehowto.com/how-to-propagate-snake-plant)
+- [Succulents](https://www.propagatehowto.com/how-to-propagate-succulents)
+- [Money tree](https://www.propagatehowto.com/how-to-propagate-money-tree)
+- [Chinese money plant](https://www.propagatehowto.com/how-to-propagate-chinese-money-plant)
+- [Dracaena (corn plant)](https://www.propagatehowto.com/how-to-propagate-dracaena)
+- [Geranium](https://www.propagatehowto.com/how-to-propagate-geranium)
+- [Hoya](https://www.propagatehowto.com/how-to-propagate-hoya)
+- [Rubber plant](https://www.propagatehowto.com/how-to-propagate-rubber-plant)
+- [Peace lily](https://www.propagatehowto.com/how-to-propagate-peace-lily)
+- [Christmas cactus](https://www.propagatehowto.com/how-to-propagate-christmas-cactus)
+- [String of hearts](https://www.propagatehowto.com/how-to-propagate-string-of-hearts)
+- [Aloe](https://www.propagatehowto.com/how-to-propagate-aloe)
+- [Tradescantia](https://www.propagatehowto.com/how-to-propagate-tradescantia)
+- [Jade plant](https://www.propagatehowto.com/how-to-propagate-jade-plant)
+
+## More
+Full plant list and sitemap: https://www.propagatehowto.com/sitemap.xml
+About: https://www.propagatehowto.com/about
