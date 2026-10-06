@@ -15,6 +15,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      // beforeFiles so /:slug.md is not swallowed by the [slug] HTML page.
+      beforeFiles: [
+        {
+          source: "/:slug.md",
+          destination: "/md/:slug",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       // Exact /guides (incl. ?cluster=) is handled in src/proxy.ts so the query is stripped.

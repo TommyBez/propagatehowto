@@ -7,6 +7,7 @@ import { Mdx } from "@/components/Mdx";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { TableOfContents } from "@/components/TableOfContents";
 import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, imageObjectJsonLd } from "@/lib/jsonld";
+import { markdownTwinUrl } from "@/lib/markdown-twin";
 import {
   extractFaqs,
   extractHeadings,
@@ -45,7 +46,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description: post.description,
       keywords: post.keywords,
       authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
-      alternates: { canonical: url },
+      alternates: {
+        canonical: url,
+        types: {
+          "text/markdown": markdownTwinUrl(post.slug),
+        },
+      },
       openGraph: {
         type: "article",
         title: socialTitle,
