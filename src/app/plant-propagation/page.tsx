@@ -242,8 +242,8 @@ export default function PlantPropagationHubPage() {
                 <tr>
                   <td>Air layering</td>
                   <td>
-                    Thick or woody stems that still feed from the mother plant; UNL names rubber
-                    plant and related leggy canes; site method page links monstera and fiddle leaf
+                    Thick or woody stems that still feed from the mother plant; UNL names{" "}
+                    <Link href="/how-to-propagate-rubber-plant">rubber plant</Link> and related leggy canes; site method page links monstera and fiddle leaf
                     fig
                   </td>
                   <td>
