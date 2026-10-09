@@ -10,7 +10,7 @@ const toolPath = urlMap.tools.water;
 const toolMeta = {
   title: "Propagation water change calculator",
   description:
-    "Enter days since the last jar change and how the water looks. Get Change now, Change today, or On track for indoor cuttings, with Iowa State, UMD, Illinois, and UMN notes left attributed.",
+    "Enter days since the last jar change and how the water looks. Get Change now, Change today, or On track for indoor cuttings. Cloudy water means change it now.",
 } as const;
 
 const toolFaqs = [
