@@ -10,7 +10,7 @@ const toolPath = urlMap.tools.dli;
 const toolMeta = {
   title: "Propagation light calculator (DLI)",
   description:
-    "Enter PPFD and lamp-on hours. Get daily light integral (DLI) for indoor cuttings and seedlings, then see how it compares to Virginia Tech and Iowa State ranges.",
+    "Enter PPFD and lamp-on hours to get the daily light integral (DLI) for indoor cuttings and seedlings, then compare it with published ranges.",
 } as const;
 
 const toolFaqs = [
