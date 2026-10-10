@@ -1,12 +1,16 @@
 name: meta-lint
 
-# Fails only on internal-note words or 'Source:' prefixes in meta descriptions.
-# Length and multi-source findings are printed as warnings and never fail.
+# Step 1 fails only on internal-note words or 'Source:' prefixes in meta descriptions.
+#   Length and multi-source findings are printed as warnings and never fail.
+# Step 2 (body mode, --strict) fails on STRONG editor-voice hits in visible text
+#   (MDX body, tldr, SourceFact boxes, tool page strings). WEAK hits are printed only.
 on:
   pull_request:
     paths:
       - "content/posts/**"
       - "src/app/**"
+      - "src/lib/dli.ts"
+      - "src/lib/water-change.ts"
       - "src/lib/site.ts"
       - "scripts/meta-lint.py"
       - ".github/workflows/meta-lint.yml"
@@ -23,3 +27,5 @@ jobs:
           python-version: "3.12"
       - name: Lint meta descriptions
         run: python3 scripts/meta-lint.py .
+      - name: Lint visible body text (STRONG editor-voice fails)
+        run: python3 scripts/meta-lint.py . --body --strict --strong-only

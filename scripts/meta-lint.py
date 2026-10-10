@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""meta-lint v3 (v2 meta mode is the default; --body adds visible-text scan): catch internal-note / editor-voice leaks in meta descriptions.
+"""meta-lint v3.3 (v2 meta mode is the default; --body adds visible-text scan): catch internal-note / editor-voice leaks in meta descriptions.
 
 Scans every `description:` meta string in:
   - content/posts/*.mdx      (frontmatter)
@@ -41,6 +41,24 @@ BODY MODE (--body, v3): scan VISIBLE text instead of meta descriptions.
     from, clocks, flagged, left un-, brief) are reported as WEAK; everything else as
     STRONG. PREFIX ("Iowa: ...") is reported in body mode too, but always as WEAK
     (citation-dump voice, not a hard leak).
+  v3.1 (10 Oct 2026) false-positive fixes, body mode only: "lists it as/under/for" (reader
+    prose: "RHS lists it as Curio peregrinus") and "gives no benefit" (reader prose) no longer
+    match; new STRONG body phrases: CTA ("Soft CTA"), "Keep this section short", "Honest gap",
+    "Keep each ... with its source", "opened ... pages/sources/sheets"; BODY_ALLOW holds exact quoted-source lines (ponytail-palm SourceFact "Writer states").
+  v3.2 (10 Oct 2026, Writer batch-1 flag e): more STRONG body phrases — Attribute/attributing,
+    invent/inventing (any form; "do not invent" already STRONG), "Preferred sources", "Label the wait /
+    Label Iowa / label it as", "keep them/those/both labeled", "keep (those|both) labels", "Keep both
+    stances", "on the sources used here", "license to", "Soft jar", "named clock", "may appear in related
+    tools", "<clocks|bands|ranges|figures|names|lengths|weeks|media names> stay separate/labeled", "stay labeled".
+  v3.3 (10 Oct 2026, FOLLOWUP-v33.md after batches 2-6): STRONG body phrases — "we cite", "cited here",
+    "named sources", "labeled bands", "<wording|those|them|it> as labeled", "Soft link", "stay separate",
+    "Do not blend", "blend or average", "Keep the names", "with its own source", "on the sources",
+    "- Averaging…" / "- Collapsing…" mistake bullets, "Do not delete", "belong on the", "Label the clock",
+    "preferred primar…", "site water tool", "Keep each page/outcome/method", "Keep both:/./names…",
+    "Skip blog", "table-level naming", "Not a home recipe here", "H1-H4" (heading jargon), "Skip numbers those
+    sources". WEAK: "prefer the X path".
+    BODY_ALLOW adds dracaena "Follow the source you are using; do not blend them…" (reader advice) and
+    goldfish-plant "- Collapsing *Columnea microcalyx*…" (reader plant-name mistake).
   Body mode is REPORT-ONLY: exit 0 even with hits, unless --strict (then exit 1 on
   any STRONG hit; WEAK never fails).
 
@@ -134,16 +152,58 @@ BODY_EXTRA = [
     (r"\bopened extension pages\b", re.I), (r"\bdo not print\b", re.I),
     (r"\bpages do not\b", re.I), (r"\bWriter\b", 0), (r"\bbrief\b", re.I),
     (r"SourceFact", 0),
+    # v3.1: editor-voice phrases found in the 10 Oct sweep that v3 missed
+    (r"\bCTA\b", 0), (r"\bKeep this section short\b", re.I), (r"\bHonest gap\b", re.I),
+    (r"\bKeep each [^.]{0,60}\bwith its source\b", re.I),
+    (r"\bopened\b(?=[^.]{0,30}\b(?:pages|sources|sheets)\b)", re.I),
+    # v3.2: Writer batch-1 flag (e) — editor voice the v3.1 list missed
+    (r"(?<!Strategy )\battribut(?:e|es|ing)\b", re.I), (r"\binvent(?:s|ing)?\b(?! roots)", re.I),
+    (r"\bpreferred sources?\b", re.I),
+    (r"\blabel (?:the wait|iowa|it as|them as)\b", re.I),
+    (r"\bkeep (?:them|those|both|each|its|the sources) label(?:l)?ed\b", re.I),
+    (r"\bkeep (?:those|both|the) labels\b", re.I), (r"\bkeep both stances\b", re.I),
+    (r"\bon the sources used here\b", re.I), (r"\blicense to\b", re.I), (r"\bsoft jar\b", re.I),
+    (r"\bnamed clock\b", re.I), (r"\bmay appear in related tools\b", re.I),
+    (r"\b(?:clocks?|bands?|ranges?|figures?|names?|lengths?|weeks?) stay (?:separate|label(?:l)?ed)\b", re.I),
+    (r"\bstays? label(?:l)?ed\b", re.I),
+    # v3.3: FOLLOWUP-v33.md (Writer flags batches 2-6) — source-voice / editor instructions v3.2 missed
+    (r"\bwe cite\b", re.I), (r"\bcited here\b", re.I), (r"\bnamed sources\b", re.I),
+    (r"\blabel(?:l)?ed bands?\b", re.I), (r"\b(?:wording|those|them|it|figures?) as label(?:l)?ed\b", re.I),
+    (r"\bsoft link\b", re.I), (r"\bstay separate\b", re.I),
+    (r"\bdo not blend\b", re.I), (r"\bblend or average\b", re.I),
+    (r"\bkeep the names\b", re.I), (r"\bwith its own source\b", re.I),
+    (r"\bon the sources\b", re.I),
+    (r"^[-*]\s+(?:Averaging|Collapsing)\b", 0),
+    (r"\bdo not delete\b", re.I), (r"\bbelong on the\b", re.I),
+    (r"\blabel the clock\b", re.I), (r"\bpreferred primar", re.I), (r"\bsite water tool\b", re.I),
+    (r"\bkeep each (?:page|outcome|method)\b", re.I), (r"\bkeep both(?=[:.]| (?:names|figures|numbers|sources)\b)", re.I),
+    (r"\bprefer the \w+ path\b", re.I), (r"\bskip blog\b", re.I), (r"\btable-level naming\b", re.I),
+    (r"\bnot a home recipe here\b", re.I),
+    (r"\bH[1-4]s?\b", 0), (r"\bskip numbers those sources\b", re.I),  # v3.3 review: heading jargon in copy
 ]
 WEAK_SRC = {r"\bstays\b(?! attached)", r"\bstay (?:as|a|an)\b", r"\bdistinct from\b",
-            r"\bclocks?\b", r"\bflagged\b", r"\bleft un-?\w*", r"\bbrief\b"}
+            r"\bclocks?\b", r"\bflagged\b", r"\bleft un-?\w*", r"\bbrief\b",
+            r"\bprefer the \w+ path\b"}  # v3.3: reader tip as often as editor voice
+# v3.1: body-mode-only narrowing of patterns that also occur as ordinary reader prose.
+BODY_OVERRIDE = {r"\blists it\b": r"\blists it\b(?! (?:as|under|for)\b)",
+                 r"\bgives no\b": r"\bgives no\b(?! benefit)"}
+# v3.1: exact visible lines that quote a source verbatim (file suffix, regex on the chunk).
+BODY_ALLOW = [("content/posts/how-to-propagate-ponytail-palm.mdx", r"\bWriter states they had never propagated\b"),
+              # v3.3: reader advice (pick one source's cut), not an editor note
+              ("content/posts/how-to-propagate-dracaena.mdx", r"\bFollow the source you are using; do not blend them into a vague\b"),
+              # v3.3: reader mistake (plant-name confusion), not a source-merging note
+              ("content/posts/how-to-propagate-goldfish-plant.mdx", r"^- Collapsing \*Columnea microcalyx\*")]
 _seen = set()
 BODY_RULES = []
 for _p, _f in NOTE_PATTERNS + BODY_EXTRA:
     if _p in _seen:
         continue
     _seen.add(_p)
-    BODY_RULES.append((re.compile(_p, _f), "WEAK" if _p in WEAK_SRC else "STRONG"))
+    BODY_RULES.append((re.compile(BODY_OVERRIDE.get(_p, _p), _f), "WEAK" if _p in WEAK_SRC else "STRONG"))
+
+
+def _allowed(rel, text):
+    return any(rel.endswith(f) and re.search(rx, text) for f, rx in BODY_ALLOW)
 
 TEXT_ATTRS = ("label", "title", "alt", "question", "answer", "caption", "summary")
 TOOL_LIB = ["src/lib/dli.ts", "src/lib/water-change.ts"]
@@ -247,6 +307,8 @@ def body_main(a, R, excludes):
             continue
         for line, zone, text in fn(f):
             scanned += 1
+            if _allowed(rel, text):
+                continue
             found = []
             for rx, sev in BODY_RULES:
                 for m in rx.finditer(text):
@@ -269,7 +331,7 @@ def body_main(a, R, excludes):
         for h in hits:
             d = per.setdefault(h["file"], [0, 0])
             d[0 if h["severity"] == "STRONG" else 1] += 1
-        print(f"meta-lint v3 --body: {scanned} visible-text chunks scanned in {len(targets)} files; "
+        print(f"meta-lint v3.3 --body: {scanned} visible-text chunks scanned in {len(targets)} files; "
               f"{len(hits)} chunks with hits ({nstrong} STRONG, {nweak} WEAK-only) in {len(per)} files"
               f"{' [report-only]' if not a.strict else ' [--strict]'}")
         print("\nPer file (STRONG / WEAK-only):")
