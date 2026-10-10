@@ -36,10 +36,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const post = getPostBySlug(slug);
     const url = absoluteUrl(`/${post.slug}`);
     // Writer SEO titles use " | Propagate How-To"; absolute avoids the layout " · " template.
+    // seoTitle (optional) changes only <title> + og/twitter title; H1, breadcrumb, headline, RSS and anchors keep title.
+    const seoTitle = post.seoTitle ?? post.title;
     const documentTitle = post.h1
-      ? { absolute: `${post.title} | ${siteConfig.name}` }
-      : post.title;
-    const socialTitle = post.h1 ? `${post.title} | ${siteConfig.name}` : post.title;
+      ? { absolute: `${seoTitle} | ${siteConfig.name}` }
+      : seoTitle;
+    const socialTitle = post.h1 ? `${seoTitle} | ${siteConfig.name}` : seoTitle;
     return {
       title: documentTitle,
       description: post.description,

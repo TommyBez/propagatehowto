@@ -14,6 +14,8 @@ import {
 
 export type PostFrontmatter = {
   title: string;
+  /** Optional document <title> (and og/twitter title) only; falls back to title. */
+  seoTitle?: string;
   /** Visible H1 when it must differ from the SEO title. */
   h1?: string;
   description: string;
@@ -99,6 +101,7 @@ export function getPostBySlug(slug: string): Post {
 
   return {
     title: String(data.title),
+    seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
     h1: data.h1 ? String(data.h1) : undefined,
     description: String(data.description),
     tldr: String(data.tldr ?? data.description),
