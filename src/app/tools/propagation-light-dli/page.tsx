@@ -32,7 +32,7 @@ const toolFaqs = [
   {
     question: "Do water jars and soil pots need different light?",
     answer:
-      "Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD. Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings want 4 to 6 hours of bright indirect light whether you root in media or water. Too little light slows rooting; too much can burn foliage. Method steps live on water propagation and soil propagation.",
+      "Neither Iowa State nor Virginia Tech gives a separate PPFD for water jars. Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings want 4 to 6 hours of bright indirect light whether you root in media or water. Too little light slows rooting; too much can burn foliage. Method steps live on water propagation and soil propagation.",
   },
   {
     question: "How many hours should the lamp run?",
@@ -90,12 +90,6 @@ export default function PropagationLightDliPage() {
       </header>
       <div className="shell prose-page">
         <div className="measure">
-          <p>
-            If you already have PPFD at the leaf and lamp-on hours, the calculator does the
-            arithmetic. Use a measured or charted PPFD. Do not guess from fixture type or hanging
-            height.
-          </p>
-
           <h2>How to measure PPFD</h2>
           <p>Options from Iowa State and Virginia Tech notes:</p>
           <ul>
@@ -119,12 +113,45 @@ export default function PropagationLightDliPage() {
             . Use that page for inches. Type a measured or charted PPFD here.
           </p>
 
-          <h2>The formula</h2>
+          <h2>How the calculation works</h2>
           <p>
-            DLI = PPFD × hours × 0.0036. Enter PPFD in µmol·m⁻²·s⁻¹. The answer is in
-            mol·m⁻²·d⁻¹. Example from Virginia Tech: 200 µmol·m⁻²·s⁻¹ for 16 hours is about 12
-            mol·m⁻²·d⁻¹. Iowa State prints the same formula.
+            Daily light integral (DLI) is the total usable light your cuttings or seedlings get in
+            one day. DLI = PPFD × hours × 0.0036. Enter PPFD in µmol·m⁻²·s⁻¹. The answer is in
+            mol·m⁻²·d⁻¹.
           </p>
+          <p>
+            PPFD is a rate per second. Virginia Tech’s DLI guide multiplies by 3,600 to turn
+            seconds into hours, and a mole is 1,000,000 micromoles, so the two steps together give
+            the 0.0036 factor. Iowa State Extension prints the same formula.
+          </p>
+          <p>
+            The reading has to come from where the leaves are: the top of the canopy in Virginia
+            Tech’s words, the foliage level in Iowa State’s. In Virginia Tech’s example, 200
+            µmol·m⁻²·s⁻¹ for 16 hours gives a DLI of about 12 mol·m⁻²·d⁻¹.
+          </p>
+          <p>
+            The formula also runs backward. If you know the DLI you want and how long the lamp
+            runs, Iowa State’s version gives the PPFD to aim for: PPFD = DLI ÷ (hours × 0.0036).
+            This calculator only goes forward, so do that division by hand.
+          </p>
+
+          <h2>How to use this calculator</h2>
+          <ol>
+            <li>
+              Measure PPFD at leaf height with a quantum or PAR meter, a smartphone app calibrated
+              for your lamp type, or the fixture’s PPFD chart at your hanging height.
+            </li>
+            <li>Enter that PPFD and the hours the lamp is on each day.</li>
+            <li>
+              Read your DLI and the note under it, which compares the number with the cutting and
+              seedling ranges below.
+            </li>
+            <li>
+              If the number is low, move the light closer and measure again, or add lamp hours.
+              Iowa State’s home range runs from as little as 10 to no more than 16 hours a day.
+              Keep a dark period each night, as University of Minnesota Extension advises.
+            </li>
+          </ol>
 
           <DliCalculator />
 
@@ -172,8 +199,9 @@ export default function PropagationLightDliPage() {
 
           <h2>Water jars and soil pots use the same light math</h2>
           <p>
-            Iowa State and Virginia Tech DLI pages do not print a separate PPFD for a water
-            jar versus a mix pot. Once you have a reading at the leaf, the formula is the same.
+            A water jar and a pot of mix use the same formula. Neither Iowa State nor Virginia Tech
+            gives a separate PPFD for jars, so once you have a reading at the leaf, the math is
+            identical.
             Iowa State stem-tip cuttings: 4 to 6 hours of bright, indirect light; too little light
             slows root formation and cuttings may rot or dry before roots form; too much can burn
             foliage, especially under a bag or dome. Air about 65°F to 75°F on that page.
@@ -181,7 +209,8 @@ export default function PropagationLightDliPage() {
           <p>
             Jar steps live on <Link href="/water-propagation">water propagation</Link>. Stick-in-mix
             steps live on <Link href="/soil-propagation">soil propagation</Link>. This tool only
-            converts the light you measured.
+            converts the light you measured. If the jar water itself looks wrong, check it with the{" "}
+            <Link href="/tools/propagation-water">water change calculator</Link>.
           </p>
 
           <h2>When a window is not enough</h2>
@@ -190,7 +219,7 @@ export default function PropagationLightDliPage() {
             <Link href="/best-grow-lights-indoor-propagation">
               best grow lights for indoor propagation
             </Link>{" "}
-            for attributed hang height and hours, then come back here with a PPFD reading. Species
+            for hang height and hours from university sources, then come back here with a PPFD reading. Species
             recipes live on <Link href="/plant-propagation">plant propagation</Link>.
           </p>
 
@@ -203,7 +232,7 @@ export default function PropagationLightDliPage() {
           <p>{toolFaqs[2].answer}</p>
           <h3>Do water jars and soil pots need different light?</h3>
           <p>
-            Iowa State and Virginia Tech DLI pages do not print a separate water-jar PPFD.
+            Neither Iowa State nor Virginia Tech gives a separate PPFD for water jars.
             Use the same formula once you have a reading at the leaf. Iowa State stem-tip cuttings
             want 4 to 6 hours of bright indirect light whether you root in media or water. Too
             little light slows rooting; too much can burn foliage. Method steps live on{" "}
@@ -220,6 +249,40 @@ export default function PropagationLightDliPage() {
             </Link>
             .
           </p>
+
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://pubs.ext.vt.edu/SPES/spes-720/spes-720.html" rel="noopener noreferrer">Calculating and Using Daily Light Integral (DLI): An Introductory Guide</a>
+              , Virginia Cooperative Extension SPES-720 (Stallknecht, 2025)
+            </li>
+            <li>
+              <a href="https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants" rel="noopener noreferrer">Important Considerations for Providing Supplemental Light to Indoor Plants</a>
+              , Iowa State University Extension
+            </li>
+            <li>
+              <a href="https://yardandgarden.extension.iastate.edu/how-to/how-determine-how-much-supplemental-light-provide-indoor-plants" rel="noopener noreferrer">How to Determine How Much Supplemental Light to Provide for Indoor Plants</a>
+              , Iowa State University Extension
+            </li>
+            <li>
+              <a href="https://yardandgarden.extension.iastate.edu/how-to/how-propagate-houseplants-stem-tip-cuttings" rel="noopener noreferrer">How to Propagate Houseplants by Stem Tip Cuttings</a>
+              , Iowa State University Extension
+            </li>
+            <li>
+              <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors" rel="noopener noreferrer">Starting seeds indoors</a>
+              , University of Minnesota Extension
+            </li>
+          </ul>
+
+          <h2>Cite this tool</h2>
+          <p>
+            Propagate How-To. “Propagation light calculator (DLI).”
+            https://www.propagatehowto.com/tools/propagation-light-dli. Formula and ranges from
+            Virginia Tech (SPES-720) and Iowa State University Extension.
+          </p>
+          <pre>
+            <code>{`<a href="https://www.propagatehowto.com/tools/propagation-light-dli">Propagation light calculator (DLI)</a>`}</code>
+          </pre>
 
           <h2>Keep reading</h2>
           <ul>
