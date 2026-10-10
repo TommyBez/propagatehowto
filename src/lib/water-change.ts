@@ -98,7 +98,7 @@ export function waterChangeResult(
       return {
         key,
         title: "Change now",
-        body: "Leaves sitting in the water rot and foul the jar. UMD, Mobot, and Montana State: keep foliage above the waterline. Strip submerged leaves, empty the jar, and refill with clean water so only the node (and roots) stay wet.",
+        body: "Leaves below the waterline can rot. Montana State says to remove lower leaves so they do not rot in the water, and UMD and Mobot say no leaves should sit under the water. Strip the submerged leaves, then empty the jar and refill with clean water, keeping at least one node under water.",
         links: [JAR_CADENCE],
         showLightAddon: false,
       };
