@@ -27,7 +27,7 @@ const toolFaqs = [
   {
     question: "Can cuttings live in water forever?",
     answer:
-      "Missouri Botanical Garden’s water guide notes many rooted cuttings can sit in water for extended periods. Iowa State, UMD, and NCSU Wayne County treat water mainly as a rooting step, then potting (Iowa State: pot near about 1 inch of roots; NCSU: pot once some roots form so water roots do not sit until they rot). Those pages do not print a fertilized forever-jar care recipe.",
+      "Missouri Botanical Garden’s water guide notes many rooted cuttings can sit in water for extended periods. Iowa State, UMD, and NCSU Wayne County treat water mainly as a rooting step, then potting (Iowa State: pot near about 1 inch of roots; NCSU: pot once some roots form so water roots do not sit until they rot). None of them gives a long-term feeding routine for a jar.",
   },
   {
     question: "When should I pot a water cutting?",
@@ -108,11 +108,40 @@ export default function PropagationWaterPage() {
             </li>
           </ol>
           <p>
-            This tool does not measure bacteria, smell, or slime. Opened extension pages use cloudy
-            water and calendar cadence as the practical triggers.
+            This tool does not measure bacteria, smell, or slime. It works from the two signals
+            extension pages give: how the water looks and how many days have passed since the last
+            change.
           </p>
 
           <WaterChangeCalculator />
+
+          <h2>How the calculator decides</h2>
+          <p>It checks these in order and stops at the first one that is true:</p>
+          <ol>
+            <li>
+              A soft or mushy stem: Change now, and take that cutting out. Illinois Extension says
+              to remove cuttings that have begun to rot, and University of Minnesota Extension notes
+              that a cutting with root rot may not survive.
+            </li>
+            <li>
+              Leaves under the waterline: Change now, and strip them. Missouri Botanical Garden and
+              Montana State Extension both keep leaves out of the water.
+            </li>
+            <li>
+              Clearly cloudy water: Change now. University of Maryland Extension links bacterial
+              growth in the water to rotting.
+            </li>
+            <li>7 or more days since a full change: Change now.</li>
+            <li>Water starting to cloud: Change today.</li>
+            <li>4 to 6 days since a full change: Change today.</li>
+            <li>Anything else: On track.</li>
+          </ol>
+          <p>
+            The 4- and 7-day cut-offs are our rule of thumb, based on Iowa State’s advice to change
+            the water one to two times each week and Maryland’s at least twice a week. Those day
+            counts are ours, not theirs. Cloudy water always beats the calendar: a jar that clouds
+            on day 2 still gets changed.
+          </p>
 
           <h2>Published water-change notes</h2>
           <div className="prose-table-wrap">
@@ -186,6 +215,48 @@ export default function PropagationWaterPage() {
             <Link href="/tools/propagation-light-dli">DLI calculator</Link> and{" "}
             <Link href="/best-grow-lights-indoor-propagation">grow lights</Link> for light.
           </p>
+
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://yardandgarden.extension.iastate.edu/how-to/how-propagate-houseplants-stem-tip-cuttings" rel="noopener noreferrer">How to Propagate Houseplants by Stem Tip Cuttings</a>
+              , Iowa State University Extension
+            </li>
+            <li>
+              <a href="https://marylandgrows.umd.edu/2017/11/20/make-more-plants-from-cuttings-5-plants-that-root-easily-in-water/" rel="noopener noreferrer">Make More Plants From Cuttings: 5 Plants That Root Easily in Water</a>
+              , University of Maryland Extension, Maryland Grows (2017)
+            </li>
+            <li>
+              <a href="https://extension.illinois.edu/blogs/good-growing/2025-02-21-winter-gardening-propagating-houseplants-beat-winter-blues" rel="noopener noreferrer">Winter gardening: propagating houseplants to beat the winter blues</a>
+              , University of Illinois Extension, Good Growing (2025)
+            </li>
+            <li>
+              <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/propagating-monstera-deliciosa" rel="noopener noreferrer">Propagating Monstera deliciosa</a>
+              , University of Minnesota Extension
+            </li>
+            <li>
+              <a href="https://web1.msu.montana.edu/extension/lila_extn/winter2026/cloningathome.html" rel="noopener noreferrer">Cloning at Home: A practical guide to propagating plants from stem cuttings</a>
+              , Montana State University Extension (Winter 2026)
+            </li>
+            <li>
+              <a href="https://www.missouribotanicalgarden.org/gardens-gardening/your-garden/help-for-the-home-gardener/advice-tips-resources/visual-guides/rooting-cuttings-in-water" rel="noopener noreferrer">Rooting Cuttings in Water</a>
+              , Missouri Botanical Garden
+            </li>
+            <li>
+              <a href="https://wayne.ces.ncsu.edu/news/propagating-houseplants/" rel="noopener noreferrer">Propagating Houseplants</a>
+              , N.C. Cooperative Extension, Wayne County Center
+            </li>
+          </ul>
+
+          <h2>Cite this tool</h2>
+          <p>
+            Propagate How-To. “Propagation water change calculator.”
+            https://www.propagatehowto.com/tools/propagation-water. Cadences from Iowa State,
+            University of Maryland, University of Illinois and University of Minnesota Extension.
+          </p>
+          <pre>
+            <code>{`<a href="https://www.propagatehowto.com/tools/propagation-water">Propagation water change calculator</a>`}</code>
+          </pre>
 
           <h2>Keep reading</h2>
           <ul>

@@ -132,8 +132,7 @@ export function WaterChangeCalculator() {
           <span className="calc-check__text">
             <span className="calc-field__label">Stem feels soft, mushy, or collapsing</span>
             <span id="mushy-hint" className="calc-field__hint">
-              Failed cuttings should come out of the jar (Illinois / UMN). Do not invent a scrub or
-              recut checklist.
+              Failed cuttings should come out of the jar (Illinois, UMN).
             </span>
           </span>
         </label>
