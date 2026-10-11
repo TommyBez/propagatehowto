@@ -106,7 +106,7 @@ export function waterChangeResult(
       return {
         key,
         title: "Change now",
-        body: "A soft, mushy, or collapsing stem is a failed cutting. Illinois Good Growing: remove cuttings that have begun to rot. UMN: a cutting with root rot may need a new cutting. Take that piece out of the jar so it does not foul the rest. Start a fresh cutting from the mother plant with a clean cut just below a node if you still want a water start.",
+        body: "A soft, mushy, or collapsing stem is a failed cutting. Illinois Good Growing: remove cuttings that have begun to rot. UMN: a cutting with root rot may need a new cutting. Take that piece out of the jar. Start a fresh cutting from the mother plant with a clean cut just below a node if you still want a water start.",
         links: [WATER_PROP, PLANT_PROP],
         showLightAddon: false,
       };
