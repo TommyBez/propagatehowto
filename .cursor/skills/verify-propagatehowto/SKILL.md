@@ -25,7 +25,7 @@ Ready means `preview-url` returns a URL and `doctor` passes. Previews were publi
 
 ## Doctor
 
-`node $C doctor <base>` is read-only. It checks that `/`, `/sitemap.xml` and `/robots.txt` return 200, that the sitemap has `<loc>` entries, and that an `x-vercel-id` header is present. If it fails, stop and report.
+`node $C doctor <base>` is read-only. It checks that `/`, `/sitemap.xml` and `/robots.txt` return 200, that the sitemap has `<loc>` entries on production and is empty on a preview, and that an `x-vercel-id` header is present. If it fails, stop and report.
 
 ## Drive
 
@@ -34,6 +34,8 @@ Ready means `preview-url` returns a URL and `doctor` passes. Previews were publi
 - `type <base> <path> 'selector=value' ...`: fills inputs in order (a value of `!click` clicks that selector), waits for the page to settle, returns the `[aria-live]` text and before/after screenshots.
 - `click <base> <path> <selector>`: same, for a click.
 - `compare <preview> <path>`: snapshots preview and production and lists the fields that differ.
+
+Previews are noindex by design (`src/lib/site.ts`, `src/app/sitemap.ts`): every page carries `noindex, follow` and the sitemap is empty. `compare` leaves `robots` out of the diff and reports `previewRobotsOk` instead.
 
 Selectors come from this repo: `input[name=ppfd]`, `input[name=hours]`, `input[name=days]`, `input[name=water-look]`, `input[name=leaves-in-water]`, `input[name=mushy-stem]`.
 

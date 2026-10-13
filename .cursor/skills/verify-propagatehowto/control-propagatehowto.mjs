@@ -11,12 +11,12 @@ Usage: node control-propagatehowto.mjs <command> [args] [--dry-run] [--help]
 Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
   preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh)
-  doctor <base>                 read-only: / sitemap.xml robots.txt 200, sitemap has <loc>, x-vercel-id header
+  doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
   snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
-  compare <preview> <path>      snapshot on preview and production, JSON diff (host stripped from canonical)
+  compare <preview> <path>      snapshot on preview and production, JSON diff (host stripped from canonical; robots excluded and checked as noindex on the preview)
   cleanup                       remove /tmp/pv-harness (evidence in /tmp/pv-evidence is kept)
 
 Options:
@@ -143,8 +143,10 @@ const commands = {
     const home = await fetch(join(base, "/"));
     const locs = ((await (await fetch(join(base, "/sitemap.xml"))).text()).match(/<loc>/g) || []).length;
     const vercel = home.headers.has("x-vercel-id");
-    const ok = Object.values(checks).every((c) => c === 200) && locs > 0 && vercel;
-    return { ok, base, checks, sitemapLocs: locs, vercel, fix: ok ? undefined : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
+    const preview = !new URL(base).hostname.endsWith("propagatehowto.com");
+    const sitemapOk = preview ? locs === 0 : locs > 0;
+    const ok = Object.values(checks).every((c) => c === 200) && sitemapOk && vercel;
+    return { ok, base, preview, checks, sitemapLocs: locs, sitemapOk, vercel, fix: ok ? undefined : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
   },
   async snapshot(base, p) {
     if (!base || !p) fail("missing args", "usage: snapshot <base> <path>");
@@ -175,13 +177,14 @@ const commands = {
   },
   async compare(preview, p) {
     if (!preview || !p) fail("missing args", "usage: compare <preview> <path>");
-    const norm = ({ url, status, consoleErrors, evidence, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
+    const norm = ({ url, status, consoleErrors, evidence, robots, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
     const a = norm(await snapshot(preview, p, `${outDir}/preview`));
     const b = norm(await snapshot(PROD, p, `${outDir}/prod`));
     const diff = Object.keys({ ...a, ...b })
       .filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]))
       .map((k) => ({ field: k, preview: a[k], prod: b[k] }));
-    return { ok: true, path: p, same: diff.length === 0, diff, evidence: outDir };
+    const robots = JSON.parse(fs.readFileSync(`${outDir}/preview/snapshot.json`, "utf8")).robots;
+    return { ok: true, path: p, same: diff.length === 0, diff, previewRobots: robots, previewRobotsOk: robots === "noindex, follow", evidence: outDir };
   },
   async cleanup() {
     if (dryRun) return { ok: true, dryRun: true, would: `rm -rf ${HARNESS}`, keeps: "/tmp/pv-evidence" };
