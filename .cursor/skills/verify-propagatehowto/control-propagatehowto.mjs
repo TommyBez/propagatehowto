@@ -2,7 +2,9 @@
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import path from "node:path";
+import { createHash } from "node:crypto";
+
+const sha = (t) => createHash("sha256").update(t).digest("hex");
 
 const HELP = `control-propagatehowto: drive propagatehowto.com (preview or production) in headless Chrome. All output is JSON on stdout.
 
@@ -12,7 +14,7 @@ Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
   preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh)
   doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
-  snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
@@ -89,14 +91,18 @@ const readMeta = (page) =>
       h2: texts("h2"),
       jsonLdTypes: types,
       internalLinks: document.querySelectorAll('a[href^="/"]').length,
+      linkTargets: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
+      bodyText: (document.querySelector("main") || document.body).innerText,
     };
   });
 
 async function snapshot(base, p, dir) {
   return withPage(base, p, async (page, res, consoleErrors) => {
-    const meta = { url: page.url(), status: res?.status(), ...(await readMeta(page)), consoleErrors };
+    const { bodyText, linkTargets, ...head } = await readMeta(page);
+    const meta = { url: page.url(), status: res?.status(), ...head, consoleErrors, bodySha256: sha(bodyText), linksSha256: sha(linkTargets.join("\n")) };
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(`${dir}/snapshot.json`, JSON.stringify(meta, null, 2));
+    fs.writeFileSync(`${dir}/body.txt`, bodyText);
     return { ...meta, evidence: `${dir}/snapshot.json` };
   });
 }
@@ -177,7 +183,7 @@ const commands = {
   },
   async compare(preview, p) {
     if (!preview || !p) fail("missing args", "usage: compare <preview> <path>");
-    const norm = ({ url, status, consoleErrors, evidence, robots, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
+    const norm = ({ url, evidence, robots, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
     const a = norm(await snapshot(preview, p, `${outDir}/preview`));
     const b = norm(await snapshot(PROD, p, `${outDir}/prod`));
     const diff = Object.keys({ ...a, ...b })
