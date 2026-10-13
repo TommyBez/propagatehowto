@@ -12,7 +12,7 @@ Usage: node control-propagatehowto.mjs <command> [args] [--dry-run] [--help]
 
 Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
-  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh)
+  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
   doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
   snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
@@ -133,14 +133,49 @@ const commands = {
   },
   async "preview-url"(pr) {
     if (!pr) fail("missing PR number", "usage: preview-url <pr>");
-    const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" }).trim();
     const repo = "TommyBez/propagatehowto";
-    const sha = gh("pr", "view", pr, "-R", repo, "--json", "headRefOid", "-q", ".headRefOid");
-    const id = gh("api", `repos/${repo}/deployments?sha=${sha}&environment=Preview`, "-q", ".[0].id");
-    if (!id) fail(`no preview deployment for ${sha}`, `wait: gh pr checks ${pr} -R ${repo} --watch`);
-    const url = gh("api", `repos/${repo}/deployments/${id}/statuses`, "-q", '[.[]|select(.state=="success")][0].environment_url');
-    if (!url) fail(`preview for ${sha} not ready`, `wait: gh pr checks ${pr} -R ${repo} --watch`);
-    return { ok: true, pr, sha, url };
+    const gh = (...a) => {
+      try {
+        return { out: execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim() };
+      } catch (e) {
+        return { err: `${e.stderr || ""}${e.message}`.trim() };
+      }
+    };
+    const denied = (err) => /403|Resource not accessible by integration/i.test(err || "");
+    const view = gh("pr", "view", pr, "-R", repo, "--json", "headRefOid,headRefName", "-q", '.headRefOid + " " + .headRefName');
+    if (view.err) fail(`gh pr view failed: ${view.err}`, denied(view.err) ? "the gh token cannot read this repo's PRs; use a token with pull-requests:read" : "check gh auth status and the PR number");
+    const [sha, branch] = view.out.split(" ");
+    const notes = [];
+
+    const deps = gh("api", `repos/${repo}/deployments?sha=${sha}&environment=Preview`, "-q", ".[0].id");
+    if (deps.err) notes.push(denied(deps.err) ? "deployments API returned 403 Resource not accessible by integration (token lacks deployments:read)" : `deployments API failed: ${deps.err}`);
+    else if (deps.out) {
+      const st = gh("api", `repos/${repo}/deployments/${deps.out}/statuses`, "-q", '[.[]|select(.state=="success")][0].environment_url');
+      if (st.err) notes.push(denied(st.err) ? "deployment statuses API returned 403 Resource not accessible by integration" : `deployment statuses API failed: ${st.err}`);
+      else if (st.out) return { ok: true, pr, sha, branch, url: st.out, source: "deployments-api" };
+      else notes.push(`deployment for ${sha} has no successful status yet`);
+    } else notes.push(`no preview deployment for ${sha} yet`);
+
+    const head = async (u) => {
+      try {
+        return (await fetch(u, { method: "HEAD" })).status === 200;
+      } catch {
+        return false;
+      }
+    };
+    const comments = gh("pr", "view", pr, "-R", repo, "--json", "comments", "-q", '.comments[]|select(.author.login=="vercel")|.body');
+    const fromComment = comments.out?.match(/https:\/\/propagatehowto-[a-z0-9-]+\.vercel\.app/)?.[0];
+    if (comments.err) notes.push(`reading the Vercel bot comment failed: ${comments.err}`);
+    if (fromComment && (await head(fromComment))) return { ok: true, pr, sha, branch, url: fromComment, source: "vercel-comment", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
+    const slug = branch.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    const alias = `https://propagatehowto-git-${slug}-tommasos-projects-bb9d6551.vercel.app`;
+    if (await head(alias)) return { ok: true, pr, sha, branch, url: alias, source: "branch-alias", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
+    notes.push(`branch alias ${alias} did not answer HEAD 200`);
+
+    const perm = notes.some((n) => n.includes("403"));
+    fail(notes.join("; "), perm
+      ? "permissions error, not a pending build: give the gh token deployments:read, or pass a preview URL from the Vercel dashboard directly to doctor/compare"
+      : `the build may still be running: gh pr checks ${pr} -R ${repo} --watch, then retry`);
   },
   async doctor(base) {
     if (!base) fail("missing base url", "usage: doctor <base>");

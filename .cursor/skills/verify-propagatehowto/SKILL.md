@@ -18,8 +18,16 @@ Vercel builds every PR, so nothing runs locally.
 
 ```bash
 node $C setup                 # playwright-core into /tmp/pv-harness, uses system Chrome ($CHROME to override)
-node $C preview-url <pr>      # {"url": ..., "sha": ...}; errors with a wait command if the build is not done
+node $C preview-url <pr>      # {"ok": true, "url", "sha", "branch", "source"} or {"ok": false, "error", "fix"}
 ```
+
+`preview-url` always prints JSON, also when `gh` fails. It tries three sources in order and reports which one it used in `source`:
+
+1. `deployments-api`: the GitHub deployments API for the head sha. Cloud agents' integration tokens can get `403 Resource not accessible by integration` here. The error is recorded in `notes` and the CLI moves on.
+2. `vercel-comment`: the preview URL in the Vercel bot's comment on the PR, if it answers a HEAD request with 200.
+3. `branch-alias`: `https://propagatehowto-git-<branch>-tommasos-projects-bb9d6551.vercel.app`, if it answers HEAD 200.
+
+Sources 2 and 3 are branch aliases. They follow the latest push on the branch, so check that the Vercel check on the head sha is green (`gh pr checks <pr>`) before trusting them. If every source fails, `fix` says whether it is a permissions problem (give the token deployments:read, or pass a preview URL from the Vercel dashboard straight to `doctor`/`compare`) or a build still running (`gh pr checks <pr> --watch`).
 
 Ready means `preview-url` returns a URL and `doctor` passes. Previews were public on 13 Oct 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
 
