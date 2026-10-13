@@ -1,0 +1,202 @@
+#!/usr/bin/env node
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const HELP = `control-propagatehowto: drive propagatehowto.com (preview or production) in headless Chrome. All output is JSON on stdout.
+
+Usage: node control-propagatehowto.mjs <command> [args] [--dry-run] [--help]
+
+Commands:
+  setup                         install playwright-core into /tmp/pv-harness (outside the repo)
+  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh)
+  doctor <base>                 read-only: / sitemap.xml robots.txt 200, sitemap has <loc>, x-vercel-id header
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors
+  screenshot <base> <path>      full-page PNG into the evidence dir
+  type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
+  click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
+  compare <preview> <path>      snapshot on preview and production, JSON diff (host stripped from canonical)
+  cleanup                       remove /tmp/pv-harness (evidence in /tmp/pv-evidence is kept)
+
+Options:
+  --out DIR     evidence dir (default /tmp/pv-evidence/<timestamp>)
+  --dry-run     print what would run, touch nothing (cleanup and setup honour it)
+
+Examples:
+  node control-propagatehowto.mjs doctor https://www.propagatehowto.com
+  node control-propagatehowto.mjs type https://www.propagatehowto.com /tools/propagation-light-dli 'input[name=ppfd]=200' 'input[name=hours]=16'
+  node control-propagatehowto.mjs compare "$(node control-propagatehowto.mjs preview-url 177 | jq -r .url)" /water-propagation
+`;
+
+const HARNESS = "/tmp/pv-harness";
+const PROD = "https://www.propagatehowto.com";
+const argv = process.argv.slice(2);
+const dryRun = argv.includes("--dry-run");
+const outIdx = argv.indexOf("--out");
+const outDir = outIdx >= 0 ? argv[outIdx + 1] : `/tmp/pv-evidence/${Date.now()}`;
+const args = argv.filter((a, i) => !a.startsWith("--") && !(outIdx >= 0 && i === outIdx + 1));
+const [cmd, ...rest] = args;
+
+const print = (o) => console.log(JSON.stringify(o, null, 2));
+const fail = (error, fix) => {
+  print({ ok: false, error, fix });
+  process.exit(1);
+};
+const join = (base, p = "/") => base.replace(/\/$/, "") + p;
+
+function chrome() {
+  const exe = process.env.CHROME || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(fs.existsSync);
+  if (!exe) fail("no Chrome found", "set CHROME=/path/to/chrome or install google-chrome");
+  return exe;
+}
+
+async function withPage(base, p, fn) {
+  if (!fs.existsSync(`${HARNESS}/node_modules/playwright-core`)) fail("harness not installed", "run: node control-propagatehowto.mjs setup");
+  const { chromium } = createRequire(`${HARNESS}/`)("playwright-core");
+  const browser = await chromium.launch({ executablePath: chrome(), headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const consoleErrors = [];
+    page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
+    const res = await page.goto(join(base, p), { waitUntil: "networkidle" });
+    return await fn(page, res, consoleErrors);
+  } finally {
+    await browser.close();
+  }
+}
+
+const readMeta = (page) =>
+  page.evaluate(() => {
+    const attr = (s, a = "content") => document.querySelector(s)?.getAttribute(a) ?? null;
+    const texts = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
+    const types = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      try {
+        const j = JSON.parse(s.textContent);
+        return (j["@graph"] || [j]).map((x) => x["@type"]);
+      } catch {
+        return ["PARSE_ERROR"];
+      }
+    });
+    return {
+      title: document.title,
+      description: attr('meta[name="description"]'),
+      canonical: attr('link[rel="canonical"]', "href"),
+      robots: attr('meta[name="robots"]'),
+      ogTitle: attr('meta[property="og:title"]'),
+      twitterTitle: attr('meta[name="twitter:title"]'),
+      h1: texts("h1"),
+      h2: texts("h2"),
+      jsonLdTypes: types,
+      internalLinks: document.querySelectorAll('a[href^="/"]').length,
+    };
+  });
+
+async function snapshot(base, p, dir) {
+  return withPage(base, p, async (page, res, consoleErrors) => {
+    const meta = { url: page.url(), status: res?.status(), ...(await readMeta(page)), consoleErrors };
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(`${dir}/snapshot.json`, JSON.stringify(meta, null, 2));
+    return { ...meta, evidence: `${dir}/snapshot.json` };
+  });
+}
+
+async function act(base, p, action) {
+  return withPage(base, p, async (page) => {
+    fs.mkdirSync(outDir, { recursive: true });
+    await page.screenshot({ path: `${outDir}/before.png`, fullPage: true });
+    await action(page);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${outDir}/after.png`, fullPage: true });
+    const live = page.locator("[aria-live]");
+    const result = (await live.count()) ? (await live.first().textContent()).trim() : null;
+    return { ok: true, url: page.url(), result, evidence: [`${outDir}/before.png`, `${outDir}/after.png`] };
+  });
+}
+
+const commands = {
+  async setup() {
+    if (dryRun) return { ok: true, dryRun: true, would: `npm i playwright-core@1 in ${HARNESS}` };
+    fs.mkdirSync(HARNESS, { recursive: true });
+    if (!fs.existsSync(`${HARNESS}/node_modules/playwright-core`)) {
+      execFileSync("npm", ["init", "-y"], { cwd: HARNESS, stdio: "ignore" });
+      execFileSync("npm", ["i", "--silent", "playwright-core@1"], { cwd: HARNESS, stdio: "ignore" });
+    }
+    return { ok: true, harness: HARNESS, chrome: chrome() };
+  },
+  async "preview-url"(pr) {
+    if (!pr) fail("missing PR number", "usage: preview-url <pr>");
+    const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" }).trim();
+    const repo = "TommyBez/propagatehowto";
+    const sha = gh("pr", "view", pr, "-R", repo, "--json", "headRefOid", "-q", ".headRefOid");
+    const id = gh("api", `repos/${repo}/deployments?sha=${sha}&environment=Preview`, "-q", ".[0].id");
+    if (!id) fail(`no preview deployment for ${sha}`, `wait: gh pr checks ${pr} -R ${repo} --watch`);
+    const url = gh("api", `repos/${repo}/deployments/${id}/statuses`, "-q", '[.[]|select(.state=="success")][0].environment_url');
+    if (!url) fail(`preview for ${sha} not ready`, `wait: gh pr checks ${pr} -R ${repo} --watch`);
+    return { ok: true, pr, sha, url };
+  },
+  async doctor(base) {
+    if (!base) fail("missing base url", "usage: doctor <base>");
+    const checks = {};
+    for (const p of ["/", "/sitemap.xml", "/robots.txt"]) checks[p] = (await fetch(join(base, p))).status;
+    const home = await fetch(join(base, "/"));
+    const locs = ((await (await fetch(join(base, "/sitemap.xml"))).text()).match(/<loc>/g) || []).length;
+    const vercel = home.headers.has("x-vercel-id");
+    const ok = Object.values(checks).every((c) => c === 200) && locs > 0 && vercel;
+    return { ok, base, checks, sitemapLocs: locs, vercel, fix: ok ? undefined : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
+  },
+  async snapshot(base, p) {
+    if (!base || !p) fail("missing args", "usage: snapshot <base> <path>");
+    return { ok: true, ...(await snapshot(base, p, outDir)) };
+  },
+  async screenshot(base, p) {
+    if (!base || !p) fail("missing args", "usage: screenshot <base> <path>");
+    return withPage(base, p, async (page, res) => {
+      fs.mkdirSync(outDir, { recursive: true });
+      await page.screenshot({ path: `${outDir}/page.png`, fullPage: true });
+      return { ok: true, status: res?.status(), evidence: `${outDir}/page.png` };
+    });
+  },
+  async type(base, p, ...pairs) {
+    if (!pairs.length) fail("nothing to type", "usage: type <base> <path> 'selector=value' ...");
+    return act(base, p, async (page) => {
+      for (const pair of pairs) {
+        const i = pair.lastIndexOf("=");
+        const [sel, val] = [pair.slice(0, i), pair.slice(i + 1)];
+        if (val === "!click") await page.click(sel);
+        else await page.fill(sel, val);
+      }
+    });
+  },
+  async click(base, p, selector) {
+    if (!selector) fail("missing selector", "usage: click <base> <path> <selector>");
+    return act(base, p, (page) => page.click(selector));
+  },
+  async compare(preview, p) {
+    if (!preview || !p) fail("missing args", "usage: compare <preview> <path>");
+    const norm = ({ url, status, consoleErrors, evidence, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
+    const a = norm(await snapshot(preview, p, `${outDir}/preview`));
+    const b = norm(await snapshot(PROD, p, `${outDir}/prod`));
+    const diff = Object.keys({ ...a, ...b })
+      .filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]))
+      .map((k) => ({ field: k, preview: a[k], prod: b[k] }));
+    return { ok: true, path: p, same: diff.length === 0, diff, evidence: outDir };
+  },
+  async cleanup() {
+    if (dryRun) return { ok: true, dryRun: true, would: `rm -rf ${HARNESS}`, keeps: "/tmp/pv-evidence" };
+    fs.rmSync(HARNESS, { recursive: true, force: true });
+    return { ok: true, removed: HARNESS, kept: "/tmp/pv-evidence" };
+  },
+};
+
+if (!cmd || argv.includes("--help") || !commands[cmd]) {
+  if (cmd && !commands[cmd] && !argv.includes("--help")) fail(`unknown command: ${cmd}`, "run with --help");
+  console.log(HELP);
+  process.exit(0);
+}
+if (dryRun && !["setup", "cleanup"].includes(cmd)) {
+  print({ ok: true, dryRun: true, command: cmd, args: rest, note: "read-only command; nothing to skip" });
+  process.exit(0);
+}
+print(await commands[cmd](...rest));
