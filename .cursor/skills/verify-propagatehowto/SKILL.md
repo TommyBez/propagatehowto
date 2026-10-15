@@ -6,11 +6,13 @@ disable-model-invocation: true
 
 # Verify propagatehowto
 
-The site is public and has no auth, database, or API. Users read MDX guides (`content/posts/*.mdx`, rendered by `src/app/[slug]/page.tsx`), browse `/plant-propagation`, and use two calculators under `/tools/`. SEO output (title, description, canonical, JSON-LD, sitemap, robots) counts as a feature.
+The site is public and has no auth, database, or API. Users read MDX guides (`content/posts/*.mdx`, rendered by `src/app/[slug]/page.tsx`), browse `/plant-propagation`, open `/about`, and use two calculators under `/tools/`. SEO output (title, description, canonical, JSON-LD, sitemap, robots, OG images) counts as a feature.
 
 Verify on the PR's Vercel preview. Production (`https://www.propagatehowto.com`) is a read-only baseline. The agent that wrote a change does not verify it, and a green build is not proof.
 
-All commands go through one CLI that prints JSON: `node .cursor/skills/verify-propagatehowto/control-propagatehowto.mjs --help`. Below, `C` means that path.
+Do not run the app locally. `next build` is broken here: IBM Plex is fetched from Google Fonts at module init in `src/lib/og-satori.tsx` (and via `next/font` in `src/app/layout.tsx`), and `[slug]/opengraph-image.ts` plus `[slug]/page.tsx` both export `generateStaticParams` (`twitter-image.ts` re-exports the OG one). Vercel production and PR previews still build. The check surface is a Vercel URL, never localhost.
+
+All commands go through one CLI. Commands print JSON on stdout; `--help` (and a missing command) print usage text, not JSON. `node .cursor/skills/verify-propagatehowto/control-propagatehowto.mjs --help`. Below, `C` means that path.
 
 ## Launch
 
@@ -29,7 +31,9 @@ node $C preview-url <pr>      # {"ok": true, "url", "sha", "branch", "source"} o
 
 Sources 2 and 3 are branch aliases. They follow the latest push on the branch, so check that the Vercel check on the head sha is green (`gh pr checks <pr>`) before trusting them. If every source fails, `fix` says whether it is a permissions problem (give the token deployments:read, or pass a preview URL from the Vercel dashboard straight to `doctor`/`compare`) or a build still running (`gh pr checks <pr> --watch`).
 
-Ready means `preview-url` returns a URL and `doctor` passes. Previews were public on 13 Oct 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
+When there is no PR, or `preview-url` cannot yield a URL that `doctor` accepts, drive production `https://www.propagatehowto.com`. The `git-main` alias (`https://propagatehowto-git-main-tommasos-projects-bb9d6551.vercel.app`) answers HEAD 200 but fails `doctor`: it is a production deployment (full sitemap) on a `*.vercel.app` host, which `doctor` treats as a preview that must have an empty sitemap. Unique production deployment URLs fail the same way. Do not pass those to `doctor`. Use www for production and a PR preview deployment for previews.
+
+Ready means `preview-url` returns a URL and `doctor` passes, or you are on production www and `doctor` passes. Previews were public on 13 Oct 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
 
 ## Doctor
 
