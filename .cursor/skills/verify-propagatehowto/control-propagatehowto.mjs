@@ -14,11 +14,11 @@ Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
   preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
   doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
-  snapshot <base> <path>        status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
-  compare <preview> <path>      snapshot on preview and production, JSON diff (host stripped from canonical; robots excluded and checked as noindex on the preview)
+  compare <preview> <path>      snapshot on preview and production, JSON diff (host stripped from canonical and og/twitter image URLs; robots excluded and checked as noindex on the preview)
   cleanup                       remove /tmp/pv-harness (evidence in /tmp/pv-evidence is kept)
 
 Options:
@@ -87,6 +87,8 @@ const readMeta = (page) =>
       robots: attr('meta[name="robots"]'),
       ogTitle: attr('meta[property="og:title"]'),
       twitterTitle: attr('meta[name="twitter:title"]'),
+      ogImage: attr('meta[property="og:image"]'),
+      twitterImage: attr('meta[name="twitter:image"]'),
       h1: texts("h1"),
       h2: texts("h2"),
       jsonLdTypes: types,
@@ -218,7 +220,13 @@ const commands = {
   },
   async compare(preview, p) {
     if (!preview || !p) fail("missing args", "usage: compare <preview> <path>");
-    const norm = ({ url, evidence, robots, ...m }) => ({ ...m, canonical: m.canonical?.replace(/^https:\/\/[^/]+/, "") });
+    const stripHost = (u) => u?.replace(/^https:\/\/[^/]+/, "");
+    const norm = ({ url, evidence, robots, ...m }) => ({
+      ...m,
+      canonical: stripHost(m.canonical),
+      ogImage: stripHost(m.ogImage),
+      twitterImage: stripHost(m.twitterImage),
+    });
     const a = norm(await snapshot(preview, p, `${outDir}/preview`));
     const b = norm(await snapshot(PROD, p, `${outDir}/prod`));
     const diff = Object.keys({ ...a, ...b })
