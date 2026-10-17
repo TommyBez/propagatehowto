@@ -41,11 +41,11 @@ Ready means `preview-url` returns a URL and `doctor` passes, or you are on produ
 
 ## Drive
 
-- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, H1, H2, JSON-LD types, internal link count, console errors, and sha256 hashes of the `<main>` text and of all link targets (text saved to `body.txt`).
+- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, console errors, and sha256 hashes of the `<main>` text and of all link targets (text saved to `body.txt`).
 - `screenshot <base> <path>`: full-page PNG.
 - `type <base> <path> 'selector=value' ...`: fills inputs in order (a value of `!click` clicks that selector), waits for the page to settle, returns the `[aria-live]` text and before/after screenshots.
 - `click <base> <path> <selector>`: same, for a click.
-- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, body text hash and link hash.
+- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, body text hash, link hash, and og/twitter image URLs. Host is stripped from canonical and from those image URLs.
 
 Previews are noindex by design (`src/lib/site.ts`, `src/app/sitemap.ts`): every page carries `noindex, follow` and the sitemap is empty. `compare` leaves `robots` out of the diff and reports `previewRobotsOk` instead.
 
