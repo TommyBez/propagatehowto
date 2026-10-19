@@ -1,7 +1,7 @@
 # DLI calculator
 
 ## Sub-features
-PPFD and hours inputs, live DLI result (`src/lib/dli.ts`).
+PPFD and hours inputs and the live result in `src/app/tools/propagation-light-dli/dli-calculator.tsx`. Math in `src/lib/dli.ts`.
 
 ## How to get to it (user POV)
 `/tools/propagation-light-dli`, type values.
