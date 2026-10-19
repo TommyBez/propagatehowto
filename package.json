@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "email": "email dev --dir emails --port 3333"
+    "email": "email dev --dir emails --port 3333",
+    "lint:meta": "python3 scripts/meta-lint.py .",
+    "lint:body": "python3 scripts/meta-lint.py . --body --strict --strong-only"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
