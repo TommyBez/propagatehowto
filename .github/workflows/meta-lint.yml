@@ -4,16 +4,11 @@ name: meta-lint
 #   Length and multi-source findings are printed as warnings and never fail.
 # Step 2 (body mode, --strict) fails on STRONG editor-voice hits in visible text
 #   (MDX body, tldr, SourceFact boxes, tool page strings). WEAK hits are printed only.
+# No paths filter: this check is meant to be a required status check, and a
+# path-filtered required check never reports on PRs outside the filter, which
+# would leave those PRs blocked. The lint runs in a few seconds.
 on:
   pull_request:
-    paths:
-      - "content/posts/**"
-      - "src/app/**"
-      - "src/lib/dli.ts"
-      - "src/lib/water-change.ts"
-      - "src/lib/site.ts"
-      - "scripts/meta-lint.py"
-      - ".github/workflows/meta-lint.yml"
   push:
     branches: [main]
 
