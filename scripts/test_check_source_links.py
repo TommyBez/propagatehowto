@@ -73,6 +73,18 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(len(cites), 1)
         self.assertEqual(cites[0].kind, "sourcefact")
 
+    def test_http_scheme_kept(self):
+        text = (
+            "<SourceFact label=\"x\">"
+            "<a href=\"http://www.hort.cornell.edu/4hplants/Flowers/BostonFern.html\">x</a>"
+            "</SourceFact>"
+        )
+        cites = MOD.extract_citations(text, "content/posts/x.mdx")
+        self.assertEqual(
+            cites[0].href,
+            "http://www.hort.cornell.edu/4hplants/Flowers/BostonFern.html",
+        )
+
 
 class ClassifyTests(unittest.TestCase):
     def test_ok_html(self):

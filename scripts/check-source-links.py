@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""check-source-links: warn-only dead/redirected SourceFact and source hrefs.
+"""Warn-only SourceFact and body source href check. Python 3, stdlib only.
 
-Extracts external http(s) citations from content/posts/*.mdx:
-  - href= inside <SourceFact> (kind=sourcefact)
-  - remaining href= and markdown [text](https://...) (kind=body)
-
-Checks each unique URL with HEAD, then GET. Never follows redirects.
-Live check exits 0. Usage / not-a-repo exits 2. Python 3, stdlib only.
+Extracts external http(s) citations from content/posts/*.mdx.
+Live check exits 0. Usage or a missing content/posts tree exits 2.
 """
 from __future__ import annotations
 
@@ -231,25 +227,34 @@ def default_fetch(url: str, method: str) -> RawResponse:
         return RawResponse(e.code, e.headers.get("Location") if e.headers else None, body, ctype)
 
 
+def _status_from_raw(url: str, raw: RawResponse) -> UrlStatus:
+    loc = urljoin(url, raw.location) if raw.location else None
+    return classify_response(raw.status, loc, raw.body_prefix, raw.content_type)
+
+
+def _head_is_final(raw: RawResponse) -> bool:
+    if raw.status in REDIRECTS:
+        return True
+    return 400 <= raw.status <= 599 and raw.status not in HEAD_FALLBACK
+
+
+def _probe(url: str, fetch) -> RawResponse:
+    try:
+        head = fetch(url, "HEAD")
+    except Exception:
+        return fetch(url, "GET")
+    if _head_is_final(head):
+        return head
+    return fetch(url, "GET")
+
+
 def check_url(url: str, fetch=default_fetch) -> UrlStatus:
     last_err = "no attempt"
     for attempt in range(RETRIES + 1):
         try:
-            try:
-                head = fetch(url, "HEAD")
-            except Exception as e:
-                last_err = f"HEAD {type(e).__name__}: {e}"
-                head = None
-            if head is not None:
-                loc = urljoin(url, head.location) if head.location else None
-                if head.status in REDIRECTS:
-                    return classify_response(head.status, loc, None, head.content_type)
-                if 400 <= head.status <= 599 and head.status not in HEAD_FALLBACK:
-                    return classify_response(head.status, loc, head.body_prefix, head.content_type)
-            got = fetch(url, "GET")
-            loc = urljoin(url, got.location) if got.location else None
-            st = classify_response(got.status, loc, got.body_prefix, got.content_type)
-            if isinstance(st, CheckError) and got.status in TRANSIENT and attempt < RETRIES:
+            raw = _probe(url, fetch)
+            st = _status_from_raw(url, raw)
+            if isinstance(st, CheckError) and raw.status in TRANSIENT and attempt < RETRIES:
                 last_err = st.detail
                 time.sleep(1 * (attempt + 1))
                 continue
