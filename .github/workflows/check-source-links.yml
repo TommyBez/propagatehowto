@@ -1,0 +1,61 @@
+name: check-source-links
+
+# Live HTTP check is warn-only: the check-links job never fails the
+# workflow (continue-on-error + the script exits 0). It never edits
+# content and never commits. extract-tests may fail if href extraction
+# breaks. Path filter is safe because this workflow is not a required
+# status check (unlike meta-lint.yml).
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  pull_request:
+    paths:
+      - "content/**"
+      - "scripts/check-source-links.py"
+      - "scripts/test_check_source_links.py"
+      - "scripts/fixtures/source-links/**"
+      - ".github/workflows/check-source-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (href extraction)
+        run: python3 scripts/test_check_source_links.py
+
+  check-links:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check source links (warn-only)
+        run: |
+          mkdir -p "$RUNNER_TEMP/source-links"
+          python3 scripts/check-source-links.py . \
+            --markdown "$RUNNER_TEMP/source-links/report.md" \
+            --json-out "$RUNNER_TEMP/source-links/report.json"
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/source-links/report.md" ]; then
+            cat "$RUNNER_TEMP/source-links/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No source-link report produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-link-report
+          path: ${{ runner.temp }}/source-links/
