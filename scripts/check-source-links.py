@@ -23,15 +23,19 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Literal
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 HrefKind = Literal["sourcefact", "body"]
 DeadReason = Literal["http", "soft_404"]
 
-UA = "PropagateHowToSourceLinkCheck/1.0 (+https://www.propagatehowto.com)"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+)
 TIMEOUT = 12
 RETRIES = 2
-WORKERS = 8
+WORKERS = 4
+TRANSIENT = {403, 429}
 BODY_LIMIT = 8192
 SOFT_404_PHRASES = (
     "no longer available",
@@ -165,6 +169,8 @@ def classify_response(
 ) -> UrlStatus:
     if status in REDIRECTS:
         return Redirected(http_status=status, location=(location or "").strip())
+    if status in TRANSIENT:
+        return CheckError(detail=f"HTTP {status} blocked or rate-limited")
     if 400 <= status <= 599:
         return Dead(http_status=status, reason="http", detail=f"HTTP {status}")
     if 200 <= status < 300:
@@ -235,12 +241,19 @@ def check_url(url: str, fetch=default_fetch) -> UrlStatus:
                 last_err = f"HEAD {type(e).__name__}: {e}"
                 head = None
             if head is not None:
+                loc = urljoin(url, head.location) if head.location else None
                 if head.status in REDIRECTS:
-                    return classify_response(head.status, head.location, None, head.content_type)
+                    return classify_response(head.status, loc, None, head.content_type)
                 if 400 <= head.status <= 599 and head.status not in HEAD_FALLBACK:
-                    return classify_response(head.status, head.location, head.body_prefix, head.content_type)
+                    return classify_response(head.status, loc, head.body_prefix, head.content_type)
             got = fetch(url, "GET")
-            return classify_response(got.status, got.location, got.body_prefix, got.content_type)
+            loc = urljoin(url, got.location) if got.location else None
+            st = classify_response(got.status, loc, got.body_prefix, got.content_type)
+            if isinstance(st, CheckError) and got.status in TRANSIENT and attempt < RETRIES:
+                last_err = st.detail
+                time.sleep(1 * (attempt + 1))
+                continue
+            return st
         except Exception as e:
             last_err = f"{type(e).__name__}: {e}"
             if attempt < RETRIES:

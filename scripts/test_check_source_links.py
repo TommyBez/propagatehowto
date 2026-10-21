@@ -90,6 +90,11 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(st.kind, "dead")
         self.assertEqual(st.reason, "http")
 
+    def test_blocked_403_is_error(self):
+        st = MOD.classify_response(403, None, "denied", "text/html")
+        self.assertEqual(st.kind, "error")
+        self.assertIn("403", st.detail)
+
     def test_soft_404(self):
         st = MOD.classify_response(200, None, "<p>This page is no longer available.</p>", "text/html")
         self.assertEqual(st.kind, "dead")
@@ -111,6 +116,14 @@ class CheckUrlTests(unittest.TestCase):
         st = MOD.check_url("https://old.example/x", fetch)
         self.assertEqual(st.kind, "redirected")
         self.assertEqual(calls, ["HEAD"])
+
+    def test_relative_redirect_is_resolved(self):
+        def fetch(url, method):
+            return MOD.RawResponse(301, "/new-path", None, None)
+
+        st = MOD.check_url("https://old.example/old-path", fetch)
+        self.assertEqual(st.kind, "redirected")
+        self.assertEqual(st.location, "https://old.example/new-path")
 
     def test_head_404_skips_get(self):
         calls = []
