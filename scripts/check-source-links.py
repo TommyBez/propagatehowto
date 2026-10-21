@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import http.client
 import json
 import os
 import re
@@ -24,14 +25,11 @@ from urllib.parse import urljoin, urlparse
 HrefKind = Literal["sourcefact", "body"]
 DeadReason = Literal["http", "soft_404"]
 
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-)
+UA = "PropagateHowToSourceLinkCheck/1.0 (+https://www.propagatehowto.com)"
 TIMEOUT = 12
 RETRIES = 2
-WORKERS = 4
-TRANSIENT = {403, 429}
+BACKOFF = (1, 2)
+WORKERS = 8
 BODY_LIMIT = 8192
 SOFT_404_PHRASES = (
     "no longer available",
@@ -46,7 +44,7 @@ HREF_RE = re.compile(r"""href\s*=\s*(?P<q>['"])(?P<url>.*?)(?P=q)""", re.I)
 MD_LINK_RE = re.compile(r"\[[^\]\n]+\]\((https?://[^)\s]+)\)")
 FENCE_RE = re.compile(r"```.*?```", re.S)
 COMMENT_RE = re.compile(r"<!--.*?-->|\{/\*.*?\*/\}", re.S)
-HTMLISH = re.compile(r"html|text/|xml|json", re.I)
+_TRANSPORT = (OSError, http.client.HTTPException)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -88,17 +86,11 @@ UrlStatus = Ok | Redirected | Dead | CheckError
 
 
 @dataclasses.dataclass(frozen=True)
-class Finding:
-    citation: Citation
-    status: UrlStatus
-
-
-@dataclasses.dataclass(frozen=True)
 class PageFindings:
     page: str
-    dead: tuple[Finding, ...]
-    redirected: tuple[Finding, ...]
-    errors: tuple[Finding, ...]
+    dead: tuple[tuple[Citation, Dead], ...]
+    redirected: tuple[tuple[Citation, Redirected], ...]
+    errors: tuple[tuple[Citation, CheckError], ...]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -194,8 +186,18 @@ class _Redirect(Exception):
 
 
 class _NoFollow(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise _Redirect(code, headers.get("Location") or newurl)
+    # urllib follows Location unless this handler stops the 30x chain.
+    def http_error_302(self, req, fp, code, msg, headers):
+        location = headers.get("Location") if headers else None
+        if fp is not None:
+            try:
+                fp.read(BODY_LIMIT)
+            except _TRANSPORT:
+                pass
+            fp.close()
+        raise _Redirect(code, location or "")
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
 
 
 @dataclasses.dataclass(frozen=True)
@@ -216,22 +218,19 @@ def default_fetch(url: str, method: str) -> RawResponse:
         with opener.open(req, timeout=TIMEOUT) as resp:
             ctype = resp.headers.get("Content-Type")
             body = None
-            if method == "GET" and ctype and HTMLISH.search(ctype):
+            if method == "GET" and (ctype is None or _is_html(ctype)):
                 body = resp.read(BODY_LIMIT).decode("utf-8", "replace")
             return RawResponse(resp.getcode() or 200, resp.headers.get("Location"), body, ctype)
     except _Redirect as e:
-        return RawResponse(e.code, e.location, None, None)
+        return RawResponse(e.code, e.location or None, None, None)
     except urllib.error.HTTPError as e:
-        if e.code in REDIRECTS:
-            return RawResponse(e.code, e.headers.get("Location"), None, e.headers.get("Content-Type"))
-        body = None
-        ctype = e.headers.get("Content-Type") if e.headers else None
-        if method == "GET":
-            try:
-                body = e.read(BODY_LIMIT).decode("utf-8", "replace")
-            except Exception:
-                body = None
-        return RawResponse(e.code, e.headers.get("Location") if e.headers else None, body, ctype)
+        headers = e.headers
+        return RawResponse(
+            e.code,
+            headers.get("Location") if headers else None,
+            None,
+            headers.get("Content-Type") if headers else None,
+        )
 
 
 def _status_from_raw(url: str, raw: RawResponse) -> UrlStatus:
@@ -240,36 +239,39 @@ def _status_from_raw(url: str, raw: RawResponse) -> UrlStatus:
 
 
 def _head_is_final(raw: RawResponse) -> bool:
+    # Extension sites often refuse HEAD with 403, 405, or 501 and still serve GET.
     if raw.status in REDIRECTS:
         return True
-    return 400 <= raw.status <= 599 and raw.status not in HEAD_FALLBACK
+    if raw.status in HEAD_FALLBACK:
+        return False
+    if 400 <= raw.status <= 599:
+        return True
+    if 200 <= raw.status < 300 and raw.content_type and not _is_html(raw.content_type):
+        return True
+    return False
 
 
 def _probe(url: str, fetch) -> RawResponse:
     try:
         head = fetch(url, "HEAD")
-    except Exception:
+    except _TRANSPORT:
         return fetch(url, "GET")
     if _head_is_final(head):
         return head
     return fetch(url, "GET")
 
 
-def check_url(url: str, fetch=default_fetch) -> UrlStatus:
+def check_url(url: str, fetch=default_fetch, *, sleep=time.sleep) -> UrlStatus:
     last_err = "no attempt"
     for attempt in range(RETRIES + 1):
         try:
             raw = _probe(url, fetch)
-            st = _status_from_raw(url, raw)
-            if isinstance(st, CheckError) and raw.status in TRANSIENT and attempt < RETRIES:
-                last_err = st.detail
-                time.sleep(1 * (attempt + 1))
-                continue
-            return st
-        except Exception as e:
-            last_err = f"{type(e).__name__}: {e}"
+        except _TRANSPORT as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
             if attempt < RETRIES:
-                time.sleep(1 * (attempt + 1))
+                sleep(BACKOFF[attempt])
+            continue
+        return _status_from_raw(url, raw)
     return CheckError(detail=last_err)
 
 
@@ -282,17 +284,16 @@ def join_report(citations: tuple[Citation, ...], statuses: dict[str, UrlStatus])
         dead, redirected, errors = [], [], []
         for c in by_page[page]:
             st = statuses[c.href]
-            item = Finding(c, st)
             if isinstance(st, Redirected):
-                redirected.append(item)
+                redirected.append((c, st))
             elif isinstance(st, Dead):
-                dead.append(item)
+                dead.append((c, st))
             elif isinstance(st, CheckError):
-                errors.append(item)
+                errors.append((c, st))
             elif isinstance(st, Ok):
-                pass
+                continue
             else:
-                raise TypeError(st)
+                raise TypeError(type(st))
         if dead or redirected or errors:
             pages.append(PageFindings(page, tuple(dead), tuple(redirected), tuple(errors)))
     return Report(tuple(pages), len(statuses), len(citations))
@@ -314,34 +315,28 @@ def render_markdown(report: Report) -> str:
         lines.append("")
         if p.dead:
             lines.append("Dead:")
-            for f in p.dead:
-                st = f.status
-                assert isinstance(st, Dead)
-                lines.append(f"- {f.citation.href} (line {f.citation.line}, {st.reason}, {st.detail})")
+            for cite, st in p.dead:
+                lines.append(f"- {cite.href} (line {cite.line}, {st.reason}, {st.detail})")
             lines.append("")
         if p.redirected:
             lines.append("Redirected:")
-            for f in p.redirected:
-                st = f.status
-                assert isinstance(st, Redirected)
-                lines.append(f"- {f.citation.href} -> {st.location} ({st.http_status}, line {f.citation.line})")
+            for cite, st in p.redirected:
+                lines.append(f"- {cite.href} to {st.location} ({st.http_status}, line {cite.line})")
             lines.append("")
         if p.errors:
             lines.append("Errors:")
-            for f in p.errors:
-                st = f.status
-                assert isinstance(st, CheckError)
-                lines.append(f"- {f.citation.href} (line {f.citation.line}, {st.detail})")
+            for cite, st in p.errors:
+                lines.append(f"- {cite.href} (line {cite.line}, {st.detail})")
             lines.append("")
     return "\n".join(lines)
 
 
-def _finding_json(f: Finding) -> dict:
+def _pair_json(cite: Citation, status: UrlStatus) -> dict:
     return {
-        "href": f.citation.href,
-        "line": f.citation.line,
-        "cite": f.citation.kind,
-        "status": dataclasses.asdict(f.status),
+        "href": cite.href,
+        "line": cite.line,
+        "cite": cite.kind,
+        "status": dataclasses.asdict(status),
     }
 
 
@@ -350,9 +345,9 @@ def render_json(report: Report) -> str:
     for p in report.pages:
         pages.append({
             "page": p.page,
-            "dead": [_finding_json(f) for f in p.dead],
-            "redirected": [_finding_json(f) for f in p.redirected],
-            "errors": [_finding_json(f) for f in p.errors],
+            "dead": [_pair_json(cite, st) for cite, st in p.dead],
+            "redirected": [_pair_json(cite, st) for cite, st in p.redirected],
+            "errors": [_pair_json(cite, st) for cite, st in p.errors],
         })
     return json.dumps({
         "unique_checked": report.unique_checked,
@@ -374,7 +369,7 @@ def extract_repo(repo: str) -> tuple[Citation, ...]:
     return tuple(out)
 
 
-def check_citations(citations: tuple[Citation, ...], fetch=default_fetch) -> Report:
+def check_citations(citations: tuple[Citation, ...], fetch=default_fetch, *, sleep=time.sleep) -> Report:
     urls = sorted({c.href for c in citations})
     host_locks: dict[str, threading.Lock] = {}
     host_guard = threading.Lock()
@@ -388,8 +383,9 @@ def check_citations(citations: tuple[Citation, ...], fetch=default_fetch) -> Rep
             return host_locks[host]
 
     def one(url: str) -> tuple[str, UrlStatus]:
+        # One extension host owns most of the hrefs, so requests to it stay serial.
         with lock_for(url):
-            return url, check_url(url, fetch)
+            return url, check_url(url, fetch, sleep=sleep)
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futs = [pool.submit(one, u) for u in urls]
@@ -400,7 +396,11 @@ def check_citations(citations: tuple[Citation, ...], fetch=default_fetch) -> Rep
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="check-source-links.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("repo", nargs="?", default=".")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--markdown", dest="markdown_path")
@@ -418,12 +418,15 @@ def main(argv: list[str] | None = None) -> int:
             "unique": len({c.href for c in citations}),
             "citations": [dataclasses.asdict(c) for c in citations],
         }
-        text = json.dumps(payload, indent=1, ensure_ascii=False) if a.json or a.json_out else None
-        if a.json or not a.markdown_path:
-            print(text or "\n".join(f"{c.page}:{c.line} {c.kind} {c.href}" for c in citations))
+        lines = "\n".join(f"{c.page}:{c.line} {c.kind} {c.href}" for c in citations)
+        blob = json.dumps(payload, indent=1, ensure_ascii=False)
+        print(blob if a.json else lines)
         if a.json_out:
             with open(a.json_out, "w", encoding="utf-8") as fh:
-                fh.write(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+                fh.write(blob + "\n")
+        if a.markdown_path:
+            with open(a.markdown_path, "w", encoding="utf-8") as fh:
+                fh.write(lines + ("\n" if lines else ""))
         return 0
     report = check_citations(citations)
     md = render_markdown(report)
