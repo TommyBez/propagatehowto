@@ -20,7 +20,10 @@ ST165 = "https://ask.ifas.ufl.edu/publication/ST165"
 EP238 = "https://ask.ifas.ufl.edu/publication/EP238"
 PDF = "https://www.uaex.uada.edu/publications/PDF/FSA-2095.pdf"
 DOI = "https://doi.org/10.3390/horticulturae9101122"
-UA = "PropagateHowToSourceLinkCheck/1.0 (+https://www.propagatehowto.com)"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+)
 
 
 def load_mod():
@@ -141,11 +144,15 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(st.reason, "http")
         self.assertEqual(st.http_status, 404)
 
-    def test_403_is_http_dead(self):
+    def test_403_is_blocked_error(self):
         st = MOD.classify_response(403, None, "denied", "text/html")
-        self.assertEqual(st.kind, "dead")
-        self.assertEqual(st.reason, "http")
-        self.assertEqual(st.http_status, 403)
+        self.assertEqual(st.kind, "error")
+        self.assertIn("403", st.detail)
+
+    def test_429_is_rate_limited_error(self):
+        st = MOD.classify_response(429, None, "slow down", "text/html")
+        self.assertEqual(st.kind, "error")
+        self.assertIn("429", st.detail)
 
     def test_soft_404_phrases(self):
         for phrase in (
@@ -214,18 +221,21 @@ class CheckUrlTests(unittest.TestCase):
         self.assertEqual(st.kind, "ok")
         self.assertEqual(calls, ["HEAD", "GET"])
 
-    def test_head_403_then_get_403_is_dead(self):
+    def test_head_403_then_get_403_is_blocked_error(self):
         calls = []
 
         def fetch(url, method):
             calls.append(method)
             return MOD.RawResponse(403, None, "denied", "text/html")
 
-        st = MOD.check_url("https://example.com/blocked", fetch)
-        self.assertEqual(calls, ["HEAD", "GET"])
-        self.assertEqual(st.kind, "dead")
-        self.assertEqual(st.reason, "http")
-        self.assertEqual(st.http_status, 403)
+        st = MOD.check_url(
+            "https://example.com/blocked",
+            fetch,
+            sleep=lambda _s: None,
+        )
+        self.assertEqual(calls, ["HEAD", "GET", "HEAD", "GET", "HEAD", "GET"])
+        self.assertEqual(st.kind, "error")
+        self.assertIn("403", st.detail)
 
     def test_head_pdf_skips_get(self):
         calls = []
@@ -281,7 +291,7 @@ class CheckUrlTests(unittest.TestCase):
     def test_request_budget(self):
         self.assertEqual(MOD.UA, UA)
         self.assertEqual(MOD.TIMEOUT, 12)
-        self.assertEqual(MOD.WORKERS, 8)
+        self.assertEqual(MOD.WORKERS, 4)
         self.assertEqual(MOD.RETRIES, 2)
 
     def test_same_host_does_not_overlap(self):

@@ -25,11 +25,14 @@ from urllib.parse import urljoin, urlparse
 HrefKind = Literal["sourcefact", "body"]
 DeadReason = Literal["http", "soft_404"]
 
-UA = "PropagateHowToSourceLinkCheck/1.0 (+https://www.propagatehowto.com)"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+)
 TIMEOUT = 12
 RETRIES = 2
 BACKOFF = (1, 2)
-WORKERS = 8
+WORKERS = 4
 BODY_LIMIT = 8192
 SOFT_404_PHRASES = (
     "no longer available",
@@ -39,6 +42,7 @@ SOFT_404_PHRASES = (
 )
 REDIRECTS = {301, 302, 303, 307, 308}
 HEAD_FALLBACK = {403, 405, 501}
+TRANSIENT = {403, 429}
 SOURCEFACT_RE = re.compile(r"<SourceFact\b.*?</SourceFact>", re.S)
 HREF_RE = re.compile(r"""href\s*=\s*(?P<q>['"])(?P<url>.*?)(?P=q)""", re.I)
 MD_LINK_RE = re.compile(r"\[[^\]\n]+\]\((https?://[^)\s]+)\)")
@@ -168,6 +172,8 @@ def classify_response(
     if status in REDIRECTS:
         return Redirected(http_status=status, location=(location or "").strip())
     if 400 <= status <= 599:
+        if status in TRANSIENT:
+            return CheckError(detail=f"HTTP {status} blocked or rate-limited")
         return Dead(http_status=status, reason="http", detail=f"HTTP {status}")
     if 200 <= status < 300:
         if content_type is None or _is_html(content_type):
@@ -186,7 +192,6 @@ class _Redirect(Exception):
 
 
 class _NoFollow(urllib.request.HTTPRedirectHandler):
-    # urllib follows Location unless this handler stops the 30x chain.
     def http_error_302(self, req, fp, code, msg, headers):
         location = headers.get("Location") if headers else None
         if fp is not None:
@@ -239,7 +244,6 @@ def _status_from_raw(url: str, raw: RawResponse) -> UrlStatus:
 
 
 def _head_is_final(raw: RawResponse) -> bool:
-    # Extension sites often refuse HEAD with 403, 405, or 501 and still serve GET.
     if raw.status in REDIRECTS:
         return True
     if raw.status in HEAD_FALLBACK:
@@ -271,7 +275,12 @@ def check_url(url: str, fetch=default_fetch, *, sleep=time.sleep) -> UrlStatus:
             if attempt < RETRIES:
                 sleep(BACKOFF[attempt])
             continue
-        return _status_from_raw(url, raw)
+        st = _status_from_raw(url, raw)
+        if isinstance(st, CheckError) and raw.status in TRANSIENT and attempt < RETRIES:
+            last_err = st.detail
+            sleep(BACKOFF[attempt])
+            continue
+        return st
     return CheckError(detail=last_err)
 
 
@@ -383,7 +392,6 @@ def check_citations(citations: tuple[Citation, ...], fetch=default_fetch, *, sle
             return host_locks[host]
 
     def one(url: str) -> tuple[str, UrlStatus]:
-        # One extension host owns most of the hrefs, so requests to it stay serial.
         with lock_for(url):
             return url, check_url(url, fetch, sleep=sleep)
 

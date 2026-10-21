@@ -1,18 +1,9 @@
 name: check-source-links
 
-# Warn-only. This is not a required status check, so the path filter does not
-# block pull requests that leave these files alone. meta-lint stays unfiltered
-# because a required check must report on every pull request.
 on:
   schedule:
     - cron: "17 6 * * 1"
   pull_request:
-    paths:
-      - "content/**"
-      - "scripts/check-source-links.py"
-      - "scripts/test_check_source_links.py"
-      - "scripts/fixtures/source-links/**"
-      - ".github/workflows/check-source-links.yml"
   workflow_dispatch:
 
 permissions:
@@ -28,12 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Unit tests
-        run: python3 -m unittest scripts.test_check_source_links
+      - name: Unit tests (href extraction)
+        run: python3 scripts/test_check_source_links.py
 
   check-links:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,27 +31,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check source links
+      - name: Check source links (warn-only)
         run: |
+          mkdir -p "$RUNNER_TEMP/source-links"
           set +e
           python3 scripts/check-source-links.py . \
-            --markdown "$RUNNER_TEMP/report.md" \
-            --json-out "$RUNNER_TEMP/report.json"
+            --markdown "$RUNNER_TEMP/source-links/report.md" \
+            --json-out "$RUNNER_TEMP/source-links/report.json"
+          echo "check_exit=$?"
           exit 0
-      - name: Append report to the job summary
+      - name: Job summary
         if: always()
         run: |
-          if [ -f "$RUNNER_TEMP/report.md" ]; then
-            cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/source-links/report.md" ]; then
+            cat "$RUNNER_TEMP/source-links/report.md" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No source-link report was written." >> "$GITHUB_STEP_SUMMARY"
+            echo "No source-link report produced." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: source-link-report
-          path: |
-            ${{ runner.temp }}/report.md
-            ${{ runner.temp }}/report.json
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/source-links/
