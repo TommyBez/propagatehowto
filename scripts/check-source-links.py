@@ -41,7 +41,7 @@ SOFT_404_PHRASES = (
 )
 REDIRECTS = {301, 302, 303, 307, 308}
 HEAD_FALLBACK = {403, 405, 501}
-SOURCEFACT_RE = re.compile(r"<SourceFact\b.*?</SourceFact>", re.S | re.I)
+SOURCEFACT_RE = re.compile(r"<SourceFact\b.*?</SourceFact>", re.S)
 HREF_RE = re.compile(r"""href\s*=\s*(?P<q>['"])(?P<url>.*?)(?P=q)""", re.I)
 MD_LINK_RE = re.compile(r"\[[^\]\n]+\]\((https?://[^)\s]+)\)")
 FENCE_RE = re.compile(r"```.*?```", re.S)
@@ -131,29 +131,39 @@ def _line_at(text: str, pos: int, offset: int) -> int:
     return offset + text.count("\n", 0, pos) + 1
 
 
+def _is_html(content_type: str | None) -> bool:
+    if not content_type:
+        return False
+    main = content_type.split(";", 1)[0].strip().lower()
+    return main in ("text/html", "application/xhtml+xml")
+
+
 def extract_citations(mdx_text: str, page: str) -> tuple[Citation, ...]:
     body, offset = _split_frontmatter(mdx_text)
     cleaned = FENCE_RE.sub(lambda m: _keep_newlines(m.group(0)), body)
     cleaned = COMMENT_RE.sub(lambda m: _keep_newlines(m.group(0)), cleaned)
-    found: list[Citation] = []
-    seen: set[str] = set()
-
-    def add(href: str, pos: int, kind: HrefKind) -> None:
-        url = href.strip()
-        if not is_external_http(url) or url in seen:
-            return
-        seen.add(url)
-        found.append(Citation(page, url, _line_at(cleaned, pos, offset), kind))
-
     ranges = [(m.start(), m.end()) for m in SOURCEFACT_RE.finditer(cleaned)]
 
     def in_sourcefact(pos: int) -> bool:
         return any(a <= pos < b for a, b in ranges)
 
+    pending: list[tuple[int, str, HrefKind]] = []
     for m in HREF_RE.finditer(cleaned):
-        add(m.group("url"), m.start(), "sourcefact" if in_sourcefact(m.start()) else "body")
+        kind: HrefKind = "sourcefact" if in_sourcefact(m.start()) else "body"
+        pending.append((m.start(), m.group("url"), kind))
     for m in MD_LINK_RE.finditer(cleaned):
-        add(m.group(1), m.start(), "sourcefact" if in_sourcefact(m.start()) else "body")
+        kind = "sourcefact" if in_sourcefact(m.start()) else "body"
+        pending.append((m.start(), m.group(1), kind))
+    pending.sort(key=lambda item: item[0])
+
+    found: list[Citation] = []
+    seen: set[str] = set()
+    for pos, href, kind in pending:
+        url = href.strip()
+        if not is_external_http(url) or url in seen:
+            continue
+        seen.add(url)
+        found.append(Citation(page, url, _line_at(cleaned, pos, offset), kind))
     return tuple(found)
 
 
@@ -165,17 +175,14 @@ def classify_response(
 ) -> UrlStatus:
     if status in REDIRECTS:
         return Redirected(http_status=status, location=(location or "").strip())
-    if status in TRANSIENT:
-        return CheckError(detail=f"HTTP {status} blocked or rate-limited")
     if 400 <= status <= 599:
         return Dead(http_status=status, reason="http", detail=f"HTTP {status}")
     if 200 <= status < 300:
-        if content_type and not HTMLISH.search(content_type):
-            return Ok(http_status=status)
-        blob = (body_prefix or "").lower()
-        for phrase in SOFT_404_PHRASES:
-            if phrase in blob:
-                return Dead(http_status=status, reason="soft_404", detail=phrase)
+        if content_type is None or _is_html(content_type):
+            blob = (body_prefix or "").lower()
+            for phrase in SOFT_404_PHRASES:
+                if phrase in blob:
+                    return Dead(http_status=status, reason="soft_404", detail=phrase)
         return Ok(http_status=status)
     return CheckError(detail=f"unexpected HTTP {status}")
 
