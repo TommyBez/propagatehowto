@@ -7,7 +7,7 @@
 Open `/plant-propagation`, or "Propagation" in the header (footer label is "Plant propagation hub").
 
 ## Driving it with control-propagatehowto
-`node $C snapshot <preview> /plant-propagation`. Proof: 200. `compare` matches production unless the PR adds a method, species, or seed post (each new row adds two internal links). A new `section: "guide"` post does not change this page. If the diff touches `src/app/(home)/page.tsx`, or adds a non-guide post new enough to enter the newest six, also `compare` `/`.
+`node $C snapshot <preview> /plant-propagation`. Proof: 200. `compare` is `"same": true` when the listed rows and the hub copy stay the same. A new method, species, or seed post adds one row and two internal links. An edit to a listed post's title, description, date, or reading time also fails `compare`, with no new row. A new `section: "guide"` post does not change this page. Also `compare` `/` if the diff touches `src/app/(home)/page.tsx`. Do the same if a non-guide post enters or leaves the newest six, including a `date` change on an existing post.
 
 ## Gotchas
 New hubs are on HOLD by Search Counsel; a PR that adds one needs explicit approval. Exact `/guides` and any `?cluster=` query 308 to `/plant-propagation`. Some `/guides/<segment>` rules in next.config go to a method or species URL. `/about` is a separate feature, not a listing page.
