@@ -14,7 +14,7 @@ Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
   preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
   doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
-  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text (closed details opened first) and of link targets (text saved to body.txt)
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
@@ -80,8 +80,11 @@ const readMeta = (page) =>
         return ["PARSE_ERROR"];
       }
     });
-    const root = document.querySelector("main") || document.body;
-    for (const d of root.querySelectorAll("details")) d.open = true;
+    const mainTextIncludingDetails = () => {
+      const root = document.querySelector("main") || document.body;
+      for (const d of root.querySelectorAll("details")) d.open = true;
+      return root.innerText;
+    };
     return {
       title: document.title,
       description: attr('meta[name="description"]'),
@@ -96,7 +99,7 @@ const readMeta = (page) =>
       jsonLdTypes: types,
       internalLinks: document.querySelectorAll('a[href^="/"]').length,
       linkTargets: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
-      bodyText: root.innerText,
+      bodyText: mainTextIncludingDetails(),
     };
   });
 
