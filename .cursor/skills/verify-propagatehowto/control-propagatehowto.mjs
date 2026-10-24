@@ -80,6 +80,11 @@ const readMeta = (page) =>
         return ["PARSE_ERROR"];
       }
     });
+    const mainTextIncludingDetails = () => {
+      const root = document.querySelector("main") || document.body;
+      for (const d of root.querySelectorAll("details")) d.open = true;
+      return root.innerText;
+    };
     return {
       title: document.title,
       description: attr('meta[name="description"]'),
@@ -94,7 +99,7 @@ const readMeta = (page) =>
       jsonLdTypes: types,
       internalLinks: document.querySelectorAll('a[href^="/"]').length,
       linkTargets: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
-      bodyText: (document.querySelector("main") || document.body).innerText,
+      bodyText: mainTextIncludingDetails(),
     };
   });
 
