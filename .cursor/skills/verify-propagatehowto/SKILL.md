@@ -41,7 +41,7 @@ Ready means `preview-url` returns a URL and `doctor` passes, or you are on produ
 
 ## Drive
 
-- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, console errors, and sha256 hashes of the `<main>` text and of all link targets (text saved to `body.txt`).
+- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, console errors, and sha256 hashes of the `<main>` text (closed `<details>` opened first) and of all link targets (text saved to `body.txt`).
 - `screenshot <base> <path>`: full-page PNG.
 - `type <base> <path> 'selector=value' ...`: fills inputs in order (a value of `!click` clicks that selector), waits for the page to settle, returns the `[aria-live]` text and before/after screenshots.
 - `click <base> <path> <selector>`: same, for a click.
