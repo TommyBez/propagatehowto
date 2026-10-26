@@ -4,7 +4,7 @@ import { siteConfig, toolRegistry, urlMap, type ToolKey } from "@/lib/site";
 /** Search Counsel footer Map — hub + methods + commercial guides. Tools come from toolRegistry. No species spokes. */
 const chromeMap = [
   { href: "/", label: "Home" },
-  { href: urlMap.hub.path, label: "Plant propagation hub" },
+  { href: urlMap.hub.path, label: urlMap.hub.label },
   { href: "/water-propagation", label: "Water propagation" },
   { href: "/soil-propagation", label: "Soil propagation" },
   { href: "/air-layering", label: "Air layering" },
