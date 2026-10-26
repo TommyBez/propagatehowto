@@ -55,7 +55,7 @@ The feature map is in `references/features/README.md`. Drive every feature the d
 
 ## Evidence
 
-Evidence is screenshots and `snapshot.json` from the preview, the `compare` output against production, and, for calculators, the inputs and the resulting `[aria-live]` text. Show what changed. For a change scoped to one slug, also run `compare` on an untouched slug and show `"same": true`. Evidence goes in `/tmp/pv-evidence/` (`--out DIR` to pick a folder) and is never committed. The verdict is go, no-go, or inconclusive. A check you could not run makes the verdict inconclusive.
+Evidence is screenshots and `snapshot.json` from the preview, the `compare` output against production, and, for calculators, the inputs and the resulting `[aria-live]` text. Show what changed. For a change scoped to one slug, also run `compare` on an untouched slug and show `"same": true`, unless that page's Keep reading lists the edited title. Evidence goes in `/tmp/pv-evidence/` (`--out DIR` to pick a folder) and is never committed. The verdict is go, no-go, or inconclusive. A check you could not run makes the verdict inconclusive.
 
 This skill does not ping IndexNow or touch GSC or FREEZE.md. Those stay in the Nicchie workspace. meta-lint lives in this repo (`scripts/meta-lint.py`). This skill does not run it.
 
