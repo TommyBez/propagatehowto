@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Behavior tests for the source-link checker. No network."""
+"""Behavior tests for the source-link checker. No internet: live tests use a 127.0.0.1 server."""
 import contextlib
 import importlib.util
 import io
@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -176,25 +177,72 @@ class ClassifyTests(unittest.TestCase):
 
 
 class CheckUrlTests(unittest.TestCase):
-    def test_head_redirect_skips_get(self):
+    def test_head_redirect_skips_get_and_follows(self):
         calls = []
 
         def fetch(url, method):
-            calls.append(method)
-            return MOD.RawResponse(301, "https://new.example/x", None, None)
+            calls.append((method, url))
+            if url == "https://old.example/x":
+                return MOD.RawResponse(301, "https://new.example/x", None, None)
+            return MOD.RawResponse(200, None, None, "application/pdf")
 
         st = MOD.check_url("https://old.example/x", fetch)
         self.assertEqual(st.kind, "redirected")
+        self.assertEqual(st.http_status, 301)
         self.assertEqual(st.location, "https://new.example/x")
-        self.assertEqual(calls, ["HEAD"])
+        self.assertEqual(calls, [("HEAD", "https://old.example/x"), ("HEAD", "https://new.example/x")])
 
     def test_relative_redirect_is_resolved(self):
         def fetch(url, method):
-            return MOD.RawResponse(301, "/new-path", None, None)
+            if url.endswith("/old-path"):
+                return MOD.RawResponse(301, "/new-path", None, None)
+            return MOD.RawResponse(200, None, "<html>ok</html>", "text/html")
 
         st = MOD.check_url("https://old.example/old-path", fetch)
         self.assertEqual(st.kind, "redirected")
         self.assertEqual(st.location, "https://old.example/new-path")
+
+    def test_temporary_redirect_landing_on_200_is_ok(self):
+        def fetch(url, method):
+            if url.endswith("/EP244"):
+                return MOD.RawResponse(307, "/publication/EP244?lang=en", None, None)
+            return MOD.RawResponse(200, None, "<html>ok</html>", "text/html")
+
+        st = MOD.check_url("https://ask.example/publication/EP244", fetch)
+        self.assertEqual(st.kind, "ok")
+
+    def test_307_loop_never_landing_on_200_is_dead(self):
+        calls = []
+
+        def fetch(url, method):
+            calls.append(method)
+            return MOD.RawResponse(307, url, None, None)
+
+        st = MOD.check_url("https://ask.example/publication/EP244", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+        self.assertEqual(st.http_status, 307)
+        self.assertEqual(len(calls), MOD.MAX_REDIRECTS + 1)
+
+    def test_307_to_404_is_dead_with_final_status(self):
+        def fetch(url, method):
+            if url.endswith("/start"):
+                return MOD.RawResponse(307, "/gone", None, None)
+            return MOD.RawResponse(404, None, None, "text/html")
+
+        st = MOD.check_url("https://ask.example/start", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "http")
+        self.assertEqual(st.http_status, 404)
+        self.assertIn("https://ask.example/gone", st.detail)
+
+    def test_redirect_without_location_is_dead(self):
+        def fetch(url, method):
+            return MOD.RawResponse(307, None, None, None)
+
+        st = MOD.check_url("https://ask.example/start", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
 
     def test_head_404_skips_get(self):
         calls = []
@@ -412,6 +460,83 @@ class CliTests(unittest.TestCase):
                 self.assertIn("https://example.com/gone", buf.getvalue())
         finally:
             MOD.check_url = orig
+
+
+class _CookieRedirectHandler(BaseHTTPRequestHandler):
+    """/locale sets a cookie and 307s to itself; with the cookie it answers 200.
+    /loop always 307s to itself. /to-gone 307s to a 404."""
+
+    def _send(self, body: bool) -> None:
+        if self.path == "/locale":
+            if "locale=en" in (self.headers.get("Cookie") or ""):
+                self._reply(200, body, ctype="text/html")
+            else:
+                self._reply(307, body, location="/locale", cookie="locale=en; Path=/")
+        elif self.path == "/loop":
+            self._reply(307, body, location="/loop")
+        elif self.path == "/to-gone":
+            self._reply(307, body, location="/gone")
+        else:
+            self._reply(404, body, ctype="text/html")
+
+    def _reply(self, code, body, *, location=None, cookie=None, ctype=None):
+        payload = b"<html><body>ok</body></html>" if code == 200 else b""
+        self.send_response(code)
+        if location:
+            self.send_header("Location", location)
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
+        if ctype:
+            self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        if body:
+            self.wfile.write(payload)
+
+    def do_HEAD(self):
+        self._send(False)
+
+    def do_GET(self):
+        self._send(True)
+
+    def log_message(self, *args):
+        pass
+
+
+class LiveCookieRedirectTests(unittest.TestCase):
+    """Real urllib against a local server: cookie jar plus redirect following."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), _CookieRedirectHandler)
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_cookie_locale_307_lands_on_200(self):
+        st = MOD.check_url(self.base + "/locale", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "ok", st)
+
+    def test_without_cookie_jar_the_locale_307_never_lands(self):
+        st = MOD.check_url(self.base + "/locale", MOD.default_fetch, sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+
+    def test_307_loop_is_dead(self):
+        st = MOD.check_url(self.base + "/loop", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+        self.assertEqual(st.http_status, 307)
+
+    def test_307_to_404_is_dead(self):
+        st = MOD.check_url(self.base + "/to-gone", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.http_status, 404)
 
 
 if __name__ == "__main__":

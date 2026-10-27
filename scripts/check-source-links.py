@@ -2,6 +2,12 @@
 """Warn-only SourceFact and body source href check. Python 3, stdlib only.
 
 Extracts external http(s) citations from content/posts/*.mdx.
+Each href is checked with its own cookie jar and its redirects are followed
+(up to MAX_REDIRECTS hops); the verdict is the final hop's status. A redirect
+chain that never lands on a 2xx is dead (reason "redirect"). A chain through a
+permanent redirect (301/308) that lands on a 2xx is reported as redirected,
+with the final URL. Temporary-only chains that land on a 2xx (locale or cookie
+redirects) are ok.
 Live check exits 0. Usage or a missing content/posts tree exits 2.
 """
 from __future__ import annotations
@@ -9,6 +15,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import http.client
+import http.cookiejar
 import json
 import os
 import re
@@ -23,7 +30,7 @@ from typing import Literal
 from urllib.parse import urljoin, urlparse
 
 HrefKind = Literal["sourcefact", "body"]
-DeadReason = Literal["http", "soft_404"]
+DeadReason = Literal["http", "soft_404", "redirect"]
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -41,6 +48,8 @@ SOFT_404_PHRASES = (
     "this page does not exist",
 )
 REDIRECTS = {301, 302, 303, 307, 308}
+PERMANENT_REDIRECTS = {301, 308}
+MAX_REDIRECTS = 10
 HEAD_FALLBACK = {403, 405, 501}
 TRANSIENT = {403, 429}
 SOURCEFACT_RE = re.compile(r"<SourceFact\b.*?</SourceFact>", re.S)
@@ -213,12 +222,16 @@ class RawResponse:
     content_type: str | None
 
 
-def default_fetch(url: str, method: str) -> RawResponse:
+def default_fetch(url: str, method: str, jar: http.cookiejar.CookieJar | None = None) -> RawResponse:
+    """One request, no redirect following. Cookies set by the response land in jar."""
     req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, "Accept": "*/*"})
-    opener = urllib.request.build_opener(
+    handlers: list = [
         _NoFollow,
         urllib.request.HTTPSHandler(context=ssl.create_default_context()),
-    )
+    ]
+    if jar is not None:
+        handlers.append(urllib.request.HTTPCookieProcessor(jar))
+    opener = urllib.request.build_opener(*handlers)
     try:
         with opener.open(req, timeout=TIMEOUT) as resp:
             ctype = resp.headers.get("Content-Type")
@@ -265,17 +278,64 @@ def _probe(url: str, fetch) -> RawResponse:
     return fetch(url, "GET")
 
 
-def check_url(url: str, fetch=default_fetch, *, sleep=time.sleep) -> UrlStatus:
+def session_fetch():
+    """A fetch bound to a fresh cookie jar, shared by every hop and retry of one href."""
+    jar = http.cookiejar.CookieJar()
+
+    def fetch(url: str, method: str) -> RawResponse:
+        return default_fetch(url, method, jar)
+
+    return fetch
+
+
+def _follow(url: str, fetch) -> tuple[RawResponse, UrlStatus]:
+    """Follow redirects by hand and judge the final hop."""
+    hop_url = url
+    permanent: int | None = None
+    raw = _probe(hop_url, fetch)
+    hops = 0
+    while raw.status in REDIRECTS:
+        location = (raw.location or "").strip()
+        if not location:
+            return raw, Dead(
+                http_status=raw.status,
+                reason="redirect",
+                detail=f"HTTP {raw.status} without Location at {hop_url}",
+            )
+        if hops >= MAX_REDIRECTS:
+            return raw, Dead(
+                http_status=raw.status,
+                reason="redirect",
+                detail=(
+                    f"{hops} redirects without a final 2xx "
+                    f"(last HTTP {raw.status} to {urljoin(hop_url, location)})"
+                ),
+            )
+        if permanent is None and raw.status in PERMANENT_REDIRECTS:
+            permanent = raw.status
+        hop_url = urljoin(hop_url, location)
+        hops += 1
+        raw = _probe(hop_url, fetch)
+    st = _status_from_raw(hop_url, raw)
+    if hops and isinstance(st, Dead):
+        st = dataclasses.replace(st, detail=f"{st.detail} after {hops} redirect(s) to {hop_url}")
+    elif isinstance(st, Ok) and permanent is not None and hop_url != url:
+        st = Redirected(http_status=permanent, location=hop_url)
+    return raw, st
+
+
+def check_url(url: str, fetch=None, *, sleep=time.sleep) -> UrlStatus:
+    if fetch is None:
+        fetch = session_fetch()
     last_err = "no attempt"
     for attempt in range(RETRIES + 1):
         try:
-            raw = _probe(url, fetch)
+            raw, st = _follow(url, fetch)
         except _TRANSPORT as exc:
             last_err = f"{type(exc).__name__}: {exc}"
             if attempt < RETRIES:
                 sleep(BACKOFF[attempt])
             continue
-        st = _status_from_raw(url, raw)
         if isinstance(st, CheckError) and raw.status in TRANSIENT and attempt < RETRIES:
             last_err = st.detail
             sleep(BACKOFF[attempt])
@@ -378,7 +438,7 @@ def extract_repo(repo: str) -> tuple[Citation, ...]:
     return tuple(out)
 
 
-def check_citations(citations: tuple[Citation, ...], fetch=default_fetch, *, sleep=time.sleep) -> Report:
+def check_citations(citations: tuple[Citation, ...], fetch=None, *, sleep=time.sleep) -> Report:
     urls = sorted({c.href for c in citations})
     host_locks: dict[str, threading.Lock] = {}
     host_guard = threading.Lock()
