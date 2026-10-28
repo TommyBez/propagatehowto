@@ -8,6 +8,10 @@ chain that never lands on a 2xx is dead (reason "redirect"). A chain through a
 permanent redirect (301/308) that lands on a 2xx is reported as redirected,
 with the final URL. Temporary-only chains that land on a 2xx (locale or cookie
 redirects) are ok.
+Requests send browser headers (User-Agent, Accept, Accept-Language). A TLS
+failure or an HTTP 403 that survives the retries is "unverifiable": the checker
+could not see the page, so it is neither a pass nor a dead link, and it is
+reported in its own bucket.
 Live check exits 0. Usage or a missing content/posts tree exits 2.
 """
 from __future__ import annotations
@@ -31,11 +35,17 @@ from urllib.parse import urljoin, urlparse
 
 HrefKind = Literal["sourcefact", "body"]
 DeadReason = Literal["http", "soft_404", "redirect"]
+UnverifiableReason = Literal["tls", "forbidden"]
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 )
+BROWSER_HEADERS = {
+    "User-Agent": UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 TIMEOUT = 12
 RETRIES = 2
 BACKOFF = (1, 2)
@@ -90,12 +100,22 @@ class Dead:
 
 
 @dataclasses.dataclass(frozen=True)
+class Unverifiable:
+    """The page could not be seen (TLS failure or 403). Not a pass, not dead."""
+
+    kind: Literal["unverifiable"] = "unverifiable"
+    http_status: int | None = None
+    reason: UnverifiableReason = "forbidden"
+    detail: str = ""
+
+
+@dataclasses.dataclass(frozen=True)
 class CheckError:
     kind: Literal["error"] = "error"
     detail: str = ""
 
 
-UrlStatus = Ok | Redirected | Dead | CheckError
+UrlStatus = Ok | Redirected | Dead | Unverifiable | CheckError
 
 
 @dataclasses.dataclass(frozen=True)
@@ -103,6 +123,7 @@ class PageFindings:
     page: str
     dead: tuple[tuple[Citation, Dead], ...]
     redirected: tuple[tuple[Citation, Redirected], ...]
+    unverifiable: tuple[tuple[Citation, Unverifiable], ...]
     errors: tuple[tuple[Citation, CheckError], ...]
 
 
@@ -111,6 +132,7 @@ class Report:
     pages: tuple[PageFindings, ...]
     unique_checked: int
     citation_count: int
+    counts: dict[str, int] = dataclasses.field(default_factory=dict)
 
 
 def _keep_newlines(s: str) -> str:
@@ -181,8 +203,10 @@ def classify_response(
     if status in REDIRECTS:
         return Redirected(http_status=status, location=(location or "").strip())
     if 400 <= status <= 599:
+        if status == 403:
+            return Unverifiable(http_status=403, reason="forbidden", detail="HTTP 403 forbidden")
         if status in TRANSIENT:
-            return CheckError(detail=f"HTTP {status} blocked or rate-limited")
+            return CheckError(detail=f"HTTP {status} rate-limited")
         return Dead(http_status=status, reason="http", detail=f"HTTP {status}")
     if 200 <= status < 300:
         if content_type is None or _is_html(content_type):
@@ -224,7 +248,7 @@ class RawResponse:
 
 def default_fetch(url: str, method: str, jar: http.cookiejar.CookieJar | None = None) -> RawResponse:
     """One request, no redirect following. Cookies set by the response land in jar."""
-    req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = urllib.request.Request(url, method=method, headers=dict(BROWSER_HEADERS))
     handlers: list = [
         _NoFollow,
         urllib.request.HTTPSHandler(context=ssl.create_default_context()),
@@ -324,6 +348,16 @@ def _follow(url: str, fetch) -> tuple[RawResponse, UrlStatus]:
     return raw, st
 
 
+def tls_failure(exc: BaseException) -> ssl.SSLError | None:
+    """The TLS error behind exc, if any (urllib wraps it in URLError.reason)."""
+    if isinstance(exc, ssl.SSLError):
+        return exc
+    reason = getattr(exc, "reason", None)
+    if isinstance(reason, ssl.SSLError):
+        return reason
+    return None
+
+
 def check_url(url: str, fetch=None, *, sleep=time.sleep) -> UrlStatus:
     if fetch is None:
         fetch = session_fetch()
@@ -332,11 +366,14 @@ def check_url(url: str, fetch=None, *, sleep=time.sleep) -> UrlStatus:
         try:
             raw, st = _follow(url, fetch)
         except _TRANSPORT as exc:
+            tls = tls_failure(exc)
+            if tls is not None:
+                return Unverifiable(reason="tls", detail=f"TLS {type(tls).__name__}: {tls}")
             last_err = f"{type(exc).__name__}: {exc}"
             if attempt < RETRIES:
                 sleep(BACKOFF[attempt])
             continue
-        if isinstance(st, CheckError) and raw.status in TRANSIENT and attempt < RETRIES:
+        if isinstance(st, (CheckError, Unverifiable)) and raw.status in TRANSIENT and attempt < RETRIES:
             last_err = st.detail
             sleep(BACKOFF[attempt])
             continue
@@ -350,22 +387,29 @@ def join_report(citations: tuple[Citation, ...], statuses: dict[str, UrlStatus])
         by_page.setdefault(c.page, []).append(c)
     pages = []
     for page in sorted(by_page):
-        dead, redirected, errors = [], [], []
+        dead, redirected, unverifiable, errors = [], [], [], []
         for c in by_page[page]:
             st = statuses[c.href]
             if isinstance(st, Redirected):
                 redirected.append((c, st))
             elif isinstance(st, Dead):
                 dead.append((c, st))
+            elif isinstance(st, Unverifiable):
+                unverifiable.append((c, st))
             elif isinstance(st, CheckError):
                 errors.append((c, st))
             elif isinstance(st, Ok):
                 continue
             else:
                 raise TypeError(type(st))
-        if dead or redirected or errors:
-            pages.append(PageFindings(page, tuple(dead), tuple(redirected), tuple(errors)))
-    return Report(tuple(pages), len(statuses), len(citations))
+        if dead or redirected or unverifiable or errors:
+            pages.append(
+                PageFindings(page, tuple(dead), tuple(redirected), tuple(unverifiable), tuple(errors))
+            )
+    counts = {k: 0 for k in ("ok", "redirected", "dead", "unverifiable", "error")}
+    for st in statuses.values():
+        counts[st.kind] += 1
+    return Report(tuple(pages), len(statuses), len(citations), counts)
 
 
 def render_markdown(report: Report) -> str:
@@ -374,9 +418,12 @@ def render_markdown(report: Report) -> str:
         "",
         f"Checked {report.unique_checked} unique hrefs from {report.citation_count} citations.",
         "",
+        "Unique hrefs: " + ", ".join(f"{k} {v}" for k, v in report.counts.items()) + ".",
+        "Unverifiable = TLS failure or HTTP 403: not a pass, not dead. Check by hand in a browser.",
+        "",
     ]
     if not report.pages:
-        lines.append("No dead, redirected, or error hrefs.")
+        lines.append("No dead, redirected, unverifiable, or error hrefs.")
         lines.append("")
         return "\n".join(lines)
     for p in report.pages:
@@ -391,6 +438,11 @@ def render_markdown(report: Report) -> str:
             lines.append("Redirected:")
             for cite, st in p.redirected:
                 lines.append(f"- {cite.href} to {st.location} ({st.http_status}, line {cite.line})")
+            lines.append("")
+        if p.unverifiable:
+            lines.append("Unverifiable (not pass, not dead):")
+            for cite, st in p.unverifiable:
+                lines.append(f"- {cite.href} (line {cite.line}, {st.reason}, {st.detail})")
             lines.append("")
         if p.errors:
             lines.append("Errors:")
@@ -416,11 +468,13 @@ def render_json(report: Report) -> str:
             "page": p.page,
             "dead": [_pair_json(cite, st) for cite, st in p.dead],
             "redirected": [_pair_json(cite, st) for cite, st in p.redirected],
+            "unverifiable": [_pair_json(cite, st) for cite, st in p.unverifiable],
             "errors": [_pair_json(cite, st) for cite, st in p.errors],
         })
     return json.dumps({
         "unique_checked": report.unique_checked,
         "citation_count": report.citation_count,
+        "counts": report.counts,
         "pages": pages,
     }, indent=1, ensure_ascii=False)
 
