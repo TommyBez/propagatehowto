@@ -77,6 +77,7 @@ All photos are stored in this folder. Free stock is used under the stated licens
 | `rooting-hormone.jpg` (+ `-og.jpg`) | Rooting hormone | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; no brand or product shown) |
 | `what-is-a-node-on-a-plant.jpg` (+ `-og.jpg`, `-diagram.svg`) | What is a node on a plant | Generated for Propagate How-To (vector diagram) | Propagate How-To | Generated (site asset; original labeled diagram; terms per NCSU EGH Botany and Oregon State EM 9904) |
 | `leaf-cuttings.jpg` (+ `-og.jpg`) | Leaf cuttings | Generated for Propagate How-To | Propagate How-To | Generated (site asset; no real people depicted; no brand or product shown) |
+| `how-to-propagate-ferns.jpg` (+ `-og.jpg`) | Golden polypody fern (Phlebodium aureum) rhizomes in a pot | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Phlebodium_aureum_-_free_to_a_good_home_-_Flickr_-_peganum.jpg) | peganum (Steve Law), via Flickr | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | `og-default.jpg` / `/og.jpg` | Site default Open Graph | Generated for Propagate How-To | Propagate How-To | Generated (site asset) |
 
 CC BY / CC BY-SA works: retain attribution as listed. Unsplash License photos: free to use; attribution appreciated via this file.
