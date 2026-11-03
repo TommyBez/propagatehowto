@@ -37,10 +37,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const post = getPostBySlug(slug);
     const url = absoluteUrl(`/${post.slug}`);
     // Writer SEO titles use " | Propagate How-To"; absolute avoids the layout " · " template.
+    // seoTitle (optional) changes only <title> + og/twitter title; H1, breadcrumb, headline, RSS and anchors keep title.
+    const seoTitle = post.seoTitle ?? post.title;
     const documentTitle = post.h1
-      ? { absolute: `${post.title} | ${siteConfig.name}` }
-      : post.title;
-    const socialTitle = post.h1 ? `${post.title} | ${siteConfig.name}` : post.title;
+      ? { absolute: `${seoTitle} | ${siteConfig.name}` }
+      : seoTitle;
+    const socialTitle = post.h1 ? `${seoTitle} | ${siteConfig.name}` : seoTitle;
     return {
       title: documentTitle,
       description: post.description,
@@ -110,14 +112,14 @@ export default async function ContentPage({ params }: { params: Params }) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Plant propagation", path: urlMap.hub.path },
+          { name: urlMap.hub.label, path: urlMap.hub.path },
           { name: post.title, path: `/${post.slug}` },
         ])}
       />
       <header className="article-header">
         <div className="shell">
           <div className="article-header__meta">
-            <Link href={urlMap.hub.path}>Plant propagation hub</Link>
+            <Link href={urlMap.hub.path}>{urlMap.hub.label}</Link>
             <span className="byline">By {siteConfig.author.name}</span>
             <time dateTime={post.date}>Published {formatDate(post.date)}</time>
             <time dateTime={post.updated ?? post.date}>
@@ -147,7 +149,7 @@ export default async function ContentPage({ params }: { params: Params }) {
         <article className="article-body">
           <Mdx source={post.content} />
           <RelatedGuides
-            hub={{ href: urlMap.hub.path, label: "Plant propagation hub" }}
+            hub={{ href: urlMap.hub.path, label: urlMap.hub.label }}
             posts={related}
             tools={relatedTools}
             avocadoOnlyHub={post.section === "seed"}

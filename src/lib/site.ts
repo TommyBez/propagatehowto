@@ -27,6 +27,8 @@ export const siteConfig = {
 export const urlMap = {
   hub: {
     path: "/plant-propagation",
+    /** Visible link label for the hub (footer, article meta, Keep reading, breadcrumb). Never "hub". */
+    label: "Plant propagation",
     title: "Indoor Plant Propagation",
     description:
       "Indoor plant propagation methods and species guides: when to start with water, soil, or air layering versus a named plant, a short water vs soil vs air-layering chooser, light stall fixes, and starter links for pothos, philodendron, monstera, spider plant, snake plant, ZZ, fiddle leaf fig, and succulents. Overview facts from Iowa State, UNL, Illinois, Clemson, and NCSU Wayne County.",

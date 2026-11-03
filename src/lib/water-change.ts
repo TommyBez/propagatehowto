@@ -98,7 +98,7 @@ export function waterChangeResult(
       return {
         key,
         title: "Change now",
-        body: "Leaves sitting in the water rot and foul the jar. UMD, Mobot, and Montana State: keep foliage above the waterline. Strip submerged leaves, empty the jar, and refill with clean water so only the node (and roots) stay wet.",
+        body: "Leaves below the waterline can rot. Montana State says to remove lower leaves so they do not rot in the water, and UMD and Mobot say no leaves should sit under the water. Strip the submerged leaves, then empty the jar and refill with clean water, keeping at least one node under water.",
         links: [JAR_CADENCE],
         showLightAddon: false,
       };
@@ -106,7 +106,7 @@ export function waterChangeResult(
       return {
         key,
         title: "Change now",
-        body: "A soft, mushy, or collapsing stem is a failed cutting. Illinois Good Growing: remove cuttings that have begun to rot. UMN: a cutting with root rot may need a new cutting. Take that piece out of the jar so it does not foul the rest. Start a fresh cutting from the mother plant with a clean cut just below a node if you still want a water start. Opened sources do not print a mid-prop jar scrub or recut-the-same-stem checklist.",
+        body: "A soft, mushy, or collapsing stem is a failed cutting. Illinois Good Growing: remove cuttings that have begun to rot. UMN: a cutting with root rot may need a new cutting. Take that piece out of the jar. Start a fresh cutting from the mother plant with a clean cut just below a node if you still want a water start.",
         links: [WATER_PROP, PLANT_PROP],
         showLightAddon: false,
       };

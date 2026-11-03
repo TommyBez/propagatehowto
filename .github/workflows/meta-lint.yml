@@ -1,0 +1,26 @@
+name: meta-lint
+
+# Step 1 fails only on internal-note words or 'Source:' prefixes in meta descriptions.
+#   Length and multi-source findings are printed as warnings and never fail.
+# Step 2 (body mode, --strict) fails on STRONG editor-voice hits in visible text
+#   (MDX body, tldr, SourceFact boxes, tool page strings). WEAK hits are printed only.
+# No paths filter: this check is meant to be a required status check, and a
+# path-filtered required check never reports on PRs outside the filter, which
+# would leave those PRs blocked. The lint runs in a few seconds.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  meta-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint meta descriptions
+        run: python3 scripts/meta-lint.py .
+      - name: Lint visible body text (STRONG editor-voice fails)
+        run: python3 scripts/meta-lint.py . --body --strict --strong-only
