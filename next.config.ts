@@ -13,7 +13,27 @@ const nextConfig: NextConfig = {
         has: [{ type: "host", value: "propagatehowto.vercel.app" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
+      {
+        // Markdown twins are never indexable, including on the canonical host.
+        source: "/:slug.md",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/md/:slug",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
     ];
+  },
+  async rewrites() {
+    return {
+      // beforeFiles so /:slug.md is not swallowed by the [slug] HTML page.
+      beforeFiles: [
+        {
+          source: "/:slug.md",
+          destination: "/md/:slug",
+        },
+      ],
+    };
   },
   async redirects() {
     return [
