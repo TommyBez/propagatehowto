@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Verify propagatehowto
 
-The site is public and has no auth, database, or API. Users read MDX guides (`content/posts/*.mdx`, rendered by `src/app/[slug]/page.tsx`), browse `/plant-propagation`, open `/about`, and use two calculators under `/tools/`. SEO output (title, description, canonical, JSON-LD, sitemap, robots, OG images) counts as a feature.
+The site is public and has no auth, database, or API. Users read MDX guides (`content/posts/*.mdx`, rendered by `src/app/[slug]/page.tsx`), browse `/plant-propagation`, open `/about`, and use two calculators under `/tools/`. SEO output (title, description, canonical, JSON-LD, sitemap, robots, RSS, llms.txt, OG images, and Markdown twins at `/<slug>.md`) counts as a feature.
 
 Verify on the PR's Vercel preview. Production (`https://www.propagatehowto.com`) is a read-only baseline. The agent that wrote a change does not verify it, and a green build is not proof.
 
