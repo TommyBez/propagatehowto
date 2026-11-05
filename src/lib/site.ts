@@ -109,6 +109,7 @@ export const urlMap = {
     "rooting-hormone",
     "what-is-a-node-on-a-plant",
     "leaf-cuttings",
+    "how-to-propagate-ferns",
   ],
   tools: {
     dli: "/tools/propagation-light-dli",
