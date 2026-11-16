@@ -48,7 +48,7 @@ const fail = (error, fix) => {
 const join = (base, p = "/") => base.replace(/\/$/, "") + p;
 
 function chrome() {
-  const exe = process.env.CHROME || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(fs.existsSync);
+  const exe = process.env.CHROME || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(fs.existsSync);
   if (!exe) fail("no Chrome found", "set CHROME=/path/to/chrome or install google-chrome");
   return exe;
 }
@@ -174,8 +174,16 @@ const commands = {
     const fromComment = comments.out?.match(/https:\/\/propagatehowto-[a-z0-9-]+\.vercel\.app/)?.[0];
     if (comments.err) notes.push(`reading the Vercel bot comment failed: ${comments.err}`);
     if (fromComment && (await head(fromComment))) return { ok: true, pr, sha, branch, url: fromComment, source: "vercel-comment", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
+    // Vercel caps the host label at 63 chars. Longer branch aliases keep a cut slug plus
+    // sha256("git-" + branch + project)[:6], e.g. cursor/soil-propagation-seotitle-61a0 -> git-cursor-soi-03da1a.
     const slug = branch.toLowerCase().replace(/[^a-z0-9-]/g, "-");
-    const alias = `https://propagatehowto-git-${slug}-tommasos-projects-bb9d6551.vercel.app`;
+    const [pre, scope] = ["propagatehowto-git-", "-tommasos-projects-bb9d6551"];
+    let host = `${pre}${slug}${scope}`;
+    if (host.length > 63) {
+      const hash = createHash("sha256").update(`git-${branch}propagatehowto`).digest("hex").slice(0, 6);
+      host = `${pre}${slug.slice(0, 63 - pre.length - scope.length - 7).replace(/-+$/, "")}-${hash}${scope}`;
+    }
+    const alias = `https://${host}.vercel.app`;
     if (await head(alias)) return { ok: true, pr, sha, branch, url: alias, source: "branch-alias", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
     notes.push(`branch alias ${alias} did not answer HEAD 200`);
 
