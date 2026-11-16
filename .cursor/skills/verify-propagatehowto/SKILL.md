@@ -19,7 +19,7 @@ All commands go through one CLI. Commands print JSON on stdout; `--help` (and a 
 Vercel builds every PR, so nothing runs locally.
 
 ```bash
-node $C setup                 # playwright-core into /tmp/pv-harness, uses system Chrome ($CHROME to override)
+node $C setup                 # playwright-core into /tmp/pv-harness, uses system Chrome on Linux or macOS ($CHROME to override)
 node $C preview-url <pr>      # {"ok": true, "url", "sha", "branch", "source"} or {"ok": false, "error", "fix"}
 ```
 
@@ -27,13 +27,13 @@ node $C preview-url <pr>      # {"ok": true, "url", "sha", "branch", "source"} o
 
 1. `deployments-api`: the GitHub deployments API for the head sha. Cloud agents' integration tokens can get `403 Resource not accessible by integration` here. The error is recorded in `notes` and the CLI moves on.
 2. `vercel-comment`: the preview URL in the Vercel bot's comment on the PR, if it answers a HEAD request with 200.
-3. `branch-alias`: `https://propagatehowto-git-<branch>-tommasos-projects-bb9d6551.vercel.app`, if it answers HEAD 200.
+3. `branch-alias`: `https://propagatehowto-git-<branch>-tommasos-projects-bb9d6551.vercel.app`, if it answers HEAD 200. Vercel caps the host label at 63 characters, so only branch slugs of 17 characters or fewer appear in full (`fix/md-direct-404`). For longer branches it keeps the first 10 characters of the slug (trailing dashes dropped) and adds the first 6 hex characters of `sha256("git-" + branch + "propagatehowto")`. For example, `cursor/soil-propagation-seotitle-61a0` becomes `propagatehowto-git-cursor-soi-03da1a-…`. The CLI computes both forms.
 
 Sources 2 and 3 are branch aliases. They follow the latest push on the branch, so check that the Vercel check on the head sha is green (`gh pr checks <pr>`) before trusting them. If every source fails, `fix` says whether it is a permissions problem (give the token deployments:read, or pass a preview URL from the Vercel dashboard straight to `doctor`/`compare`) or a build still running (`gh pr checks <pr> --watch`).
 
 When there is no PR, or `preview-url` cannot yield a URL that `doctor` accepts, drive production `https://www.propagatehowto.com`. The `git-main` alias (`https://propagatehowto-git-main-tommasos-projects-bb9d6551.vercel.app`) answers HEAD 200 but fails `doctor`: it is a production deployment (full sitemap) on a `*.vercel.app` host, which `doctor` treats as a preview that must have an empty sitemap. Unique production deployment URLs fail the same way. Do not pass those to `doctor`. Use www for production and a PR preview deployment for previews.
 
-Ready means `preview-url` returns a URL and `doctor` passes, or you are on production www and `doctor` passes. Previews were public on 13 Oct 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
+Ready means `preview-url` returns a URL and `doctor` passes, or you are on production www and `doctor` passes. Previews were public on 16 Nov 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
 
 ## Doctor
 
