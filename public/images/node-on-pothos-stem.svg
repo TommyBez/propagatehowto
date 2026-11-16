@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Node on a pothos stem: labeled diagram</title>
+  <desc id="d">A pothos (Epipremnum aureum) vine with two heart-shaped leaves on alternate sides of the stem. Each leaf stalk (petiole) joins the stem at a node. A short brown aerial root grows from each node. The bare stem between the two nodes is the internode. A red dashed line about a quarter inch (0.5 to 1 cm) below the lower node marks where to cut a stem cutting.</desc>
+  <defs>
+    <!-- Heart-shaped (cordate) pothos leaf in local coordinates: sinus at 0,0, tip at 340,0 -->
+    <path id="blade" d="M0 0 C-48 -25 -56 -108 40 -124 C136 -138 262 -70 340 0 C262 70 136 138 40 124 C-56 108 -48 25 0 0 Z"/>
+    <clipPath id="bladeClip"><use xlink:href="#blade" href="#blade"/></clipPath>
+    <g id="leaf">
+      <use xlink:href="#blade" href="#blade" fill="#4f8a3c" stroke="#2c5a22" stroke-width="3.5"/>
+      <g clip-path="url(#bladeClip)" fill="none" stroke-linecap="round">
+        <!-- golden variegation streaks -->
+        <path d="M30 -60 Q120 -88 210 -70" stroke="#e3d27a" stroke-width="9" opacity="0.75"/>
+        <path d="M90 30 Q170 52 250 30" stroke="#e3d27a" stroke-width="7" opacity="0.7"/>
+        <path d="M150 -30 Q210 -40 270 -22" stroke="#e3d27a" stroke-width="5" opacity="0.6"/>
+        <path d="M20 80 Q60 96 110 92" stroke="#e3d27a" stroke-width="6" opacity="0.6"/>
+        <!-- veins -->
+        <g stroke="#2c5a22" stroke-width="2.2" opacity="0.85">
+          <path d="M6 -2 Q-16 -52 18 -104"/>
+          <path d="M6 2 Q-16 52 18 104"/>
+          <path d="M44 -1 Q78 -60 150 -100"/>
+          <path d="M44 1 Q78 60 150 100"/>
+          <path d="M108 -2 Q152 -52 232 -72"/>
+          <path d="M108 2 Q152 52 232 72"/>
+          <path d="M176 -2 Q222 -36 290 -36"/>
+          <path d="M176 2 Q222 36 290 36"/>
+        </g>
+      </g>
+      <!-- midrib -->
+      <path d="M0 0 Q170 -4 334 0" fill="none" stroke="#2c5a22" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f7f5ef"/>
+
+  <text x="64" y="86" font-family="Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1f3326">Node on a pothos stem</text>
+  <text x="64" y="132" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" fill="#4a5a4f">Epipremnum aureum vine, two nodes</text>
+
+  <!-- rest of the vine below the cut, faded -->
+  <path d="M740 632 C744 720 738 820 728 905" stroke="#5c9440" stroke-width="24" fill="none" opacity="0.4"/>
+
+  <!-- stem: cutting part, cut point to growing tip -->
+  <path d="M740 632 C742 612 744 600 744 590 C746 470 752 380 756 300 C760 210 768 140 780 84" stroke="#5c9440" stroke-width="24" fill="none" stroke-linecap="butt"/>
+  <path d="M735 632 C737 612 739 600 739 590 C741 470 747 380 751 300 C755 210 763 140 774 92" stroke="#86ba64" stroke-width="5" fill="none" opacity="0.8"/>
+
+  <!-- growing tip: new leaf unrolling -->
+  <path d="M780 90 C770 62 780 34 800 20 C808 46 804 70 788 94 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="3"/>
+
+  <!-- leaf A (upper node, right side) -->
+  <path d="M762 296 C800 280 850 262 922 222" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M752 312 C760 296 772 286 790 282 C778 296 770 304 764 316 Z" fill="#78ad57" stroke="#2c5a22" stroke-width="2.5"/>
+  <use xlink:href="#leaf" href="#leaf" transform="translate(922 222) rotate(-22)"/>
+
+  <!-- leaf B (lower node, left side) -->
+  <path d="M738 586 C700 572 650 556 586 520" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M748 602 C740 586 728 576 710 572 C722 586 730 594 736 606 Z" fill="#78ad57" stroke="#2c5a22" stroke-width="2.5"/>
+  <use xlink:href="#leaf" href="#leaf" transform="translate(586 520) rotate(200) scale(1 -1)"/>
+
+  <!-- nodes: slightly swollen bands where leaf and root attach -->
+  <ellipse cx="756" cy="300" rx="19" ry="11" fill="#3f7a2f"/>
+  <ellipse cx="756" cy="300" rx="19" ry="4" fill="#2c5a22"/>
+  <ellipse cx="744" cy="592" rx="19" ry="11" fill="#3f7a2f"/>
+  <ellipse cx="744" cy="592" rx="19" ry="4" fill="#2c5a22"/>
+
+  <!-- aerial roots: short brown nubs growing from each node -->
+  <path d="M746 304 C730 310 716 322 706 340 C704 345 700 344 701 339 C708 318 724 304 744 296 Z" fill="#8a5f34" stroke="#5e3f20" stroke-width="2"/>
+  <path d="M754 590 C778 590 806 598 830 616 C835 620 832 625 827 622 C804 608 780 602 756 600 Z" fill="#8a5f34" stroke="#5e3f20" stroke-width="2"/>
+
+  <!-- cut line, just below the lower node -->
+  <line x1="700" y1="632" x2="790" y2="632" stroke="#c0392b" stroke-width="5" stroke-dasharray="12 7"/>
+
+  <!-- internode bracket -->
+  <path d="M778 322 L792 322 L792 570 L778 570" stroke="#1f3326" stroke-width="3" fill="none"/>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" fill="#1f3326">
+    <!-- left side -->
+    <line x1="734" y1="300" x2="560" y2="262" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="548" y="256" text-anchor="end" font-weight="700" font-size="46">Node</text>
+    <text x="548" y="296" text-anchor="end" font-size="31" fill="#4a5a4f">where a leaf attaches</text>
+
+    <!-- right side -->
+    <line x1="1120" y1="230" x2="1236" y2="318" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="1244" y="346">Leaf blade</text>
+    <text x="1244" y="384" font-size="31" fill="#4a5a4f">heart-shaped</text>
+
+    <line x1="850" y1="262" x2="884" y2="330" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="852" y="366">Petiole (leaf stalk)</text>
+
+    <line x1="794" y1="446" x2="816" y2="446" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="826" y="458" font-weight="700" font-size="42">Internode</text>
+    <text x="826" y="498" font-size="31" fill="#4a5a4f">bare stem between two nodes</text>
+
+    <line x1="764" y1="588" x2="896" y2="560" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="906" y="572" font-weight="700" font-size="46">Node</text>
+
+    <line x1="832" y1="621" x2="896" y2="624" stroke="#1f3326" stroke-width="2.5"/>
+    <text x="906" y="636"><tspan font-weight="700" font-size="40">Aerial root</tspan>, grows from the node</text>
+
+    <line x1="792" y1="632" x2="896" y2="694" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="906" y="710" fill="#c0392b" font-weight="700" font-size="40">Cut here, just below the node</text>
+    <text x="906" y="750" fill="#c0392b" font-size="31">about 1/4 in (0.5 to 1 cm) below it</text>
+
+    <text x="764" y="812" font-size="28" fill="#6b7a70">Rest of the vine</text>
+
+    <text x="64" y="790" font-size="30" fill="#4a5a4f">Alternate leaves: one leaf at each</text>
+    <text x="64" y="828" font-size="30" fill="#4a5a4f">node, on alternating sides of the stem.</text>
+  </g>
+
+  <text x="1536" y="878" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#6b7a70">Propagate How-To. Terms per NC State Extension and Missouri Botanical Garden.</text>
+</svg>

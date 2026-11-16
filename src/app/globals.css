@@ -620,6 +620,27 @@ img {
   border: 1px solid color-mix(in oklab, var(--leaf) 18%, transparent);
 }
 
+/* Opt-in captioned figure under the H1 (frontmatter leadFigure); kept above the fold. */
+.guide-lead-figure {
+  margin: 0.4rem 0 0;
+  max-width: 720px;
+}
+
+.guide-lead-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.2rem;
+  border: 1px solid color-mix(in oklab, var(--leaf) 18%, transparent);
+}
+
+.guide-lead-figure__caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-mute);
+}
+
 .guide-hero-figure__img {
   display: block;
   width: 100%;

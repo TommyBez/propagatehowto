@@ -35,6 +35,20 @@ export type PostFrontmatter = {
   imageAlt: string;
   /** 1200×630 Open Graph crop */
   ogImage: string;
+  /**
+   * Optional captioned figure rendered right under the H1, before the quick answer.
+   * Opt-in per post: when absent, the page and its JSON-LD render exactly as before.
+   */
+  leadFigure?: LeadFigure;
+};
+
+export type LeadFigure = {
+  /** Local path under /public, e.g. /images/node-on-pothos-stem.webp */
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
 };
 
 export type Post = PostFrontmatter & {
@@ -59,6 +73,25 @@ function assertRelatedTools(value: unknown): ToolKey[] {
     }
     return key;
   });
+}
+
+function parseLeadFigure(value: unknown): LeadFigure | undefined {
+  if (value == null) return undefined;
+  const raw = value as Record<string, unknown>;
+  const figure = {
+    src: String(raw.src ?? ""),
+    alt: String(raw.alt ?? ""),
+    caption: String(raw.caption ?? ""),
+    width: Number(raw.width),
+    height: Number(raw.height),
+  };
+  if (!figure.src.startsWith("/images/") || !figure.alt || !figure.caption) {
+    throw new Error("leadFigure needs src (/images/...), alt and caption");
+  }
+  if (!(figure.width > 0) || !(figure.height > 0)) {
+    throw new Error("leadFigure needs positive width and height");
+  }
+  return figure;
 }
 
 function assertSection(value: string): PostSection {
@@ -116,6 +149,7 @@ export function getPostBySlug(slug: string): Post {
     image: String(data.image),
     imageAlt: String(data.imageAlt),
     ogImage: String(data.ogImage ?? data.image),
+    leadFigure: parseLeadFigure(data.leadFigure),
     content,
     readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
     readingTimeText: stats.text,

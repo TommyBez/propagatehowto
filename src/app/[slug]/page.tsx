@@ -122,6 +122,22 @@ export default async function ContentPage({ params }: { params: Params }) {
             <span>{post.readingMinutes} min read</span>
           </div>
           <h1>{post.h1 ?? post.title}</h1>
+          {post.leadFigure ? (
+            <figure className="guide-lead-figure">
+              <Image
+                src={post.leadFigure.src}
+                alt={post.leadFigure.alt}
+                width={post.leadFigure.width}
+                height={post.leadFigure.height}
+                className="guide-lead-figure__img"
+                sizes="(max-width: 800px) 100vw, 720px"
+                preload
+              />
+              <figcaption className="guide-lead-figure__caption">
+                {post.leadFigure.caption}
+              </figcaption>
+            </figure>
+          ) : null}
           <div className="tldr" id="answer">
             <p className="tldr__label">Quick answer</p>
             <p>{post.tldr}</p>
