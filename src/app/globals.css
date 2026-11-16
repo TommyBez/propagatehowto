@@ -641,6 +641,17 @@ img {
   color: var(--ink-mute);
 }
 
+/*
+ * Desktop: scale the figure with viewport height so image + caption stay in the first screen
+ * on short laptop screens (1366×768). 500px reserves the nav, meta row, H1 (top of figure ≈ 402px)
+ * and up to three caption lines. Width never drops below 480px, so labels stay larger than on mobile.
+ */
+@media (min-width: 801px) {
+  .guide-lead-figure {
+    max-width: clamp(480px, calc((100svh - 500px) * var(--lead-figure-ratio, 1.6)), 720px);
+  }
+}
+
 .guide-hero-figure__img {
   display: block;
   width: 100%;

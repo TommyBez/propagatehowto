@@ -75,23 +75,40 @@ function assertRelatedTools(value: unknown): ToolKey[] {
   });
 }
 
-function parseLeadFigure(value: unknown): LeadFigure | undefined {
+function leadFigureString(slug: string, raw: Record<string, unknown>, key: string): string {
+  const value = raw[key];
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`${slug}: leadFigure.${key} must be a non-blank string`);
+  }
+  return value;
+}
+
+function leadFigureDimension(slug: string, raw: Record<string, unknown>, key: string): number {
+  const value = raw[key];
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0) {
+    throw new Error(`${slug}: leadFigure.${key} must be a positive integer`);
+  }
+  return value;
+}
+
+/** Frontmatter `leadFigure` (opt-in). Absent → undefined; present but malformed → build error. */
+function parseLeadFigure(slug: string, value: unknown): LeadFigure | undefined {
   if (value == null) return undefined;
+  if (typeof value !== "object" || Array.isArray(value)) {
+    throw new Error(`${slug}: leadFigure must be a mapping of src, alt, caption, width, height`);
+  }
   const raw = value as Record<string, unknown>;
-  const figure = {
-    src: String(raw.src ?? ""),
-    alt: String(raw.alt ?? ""),
-    caption: String(raw.caption ?? ""),
-    width: Number(raw.width),
-    height: Number(raw.height),
+  const src = leadFigureString(slug, raw, "src");
+  if (!src.startsWith("/images/")) {
+    throw new Error(`${slug}: leadFigure.src must be a local path under /images/`);
+  }
+  return {
+    src,
+    alt: leadFigureString(slug, raw, "alt"),
+    caption: leadFigureString(slug, raw, "caption"),
+    width: leadFigureDimension(slug, raw, "width"),
+    height: leadFigureDimension(slug, raw, "height"),
   };
-  if (!figure.src.startsWith("/images/") || !figure.alt || !figure.caption) {
-    throw new Error("leadFigure needs src (/images/...), alt and caption");
-  }
-  if (!(figure.width > 0) || !(figure.height > 0)) {
-    throw new Error("leadFigure needs positive width and height");
-  }
-  return figure;
 }
 
 function assertSection(value: string): PostSection {
@@ -149,7 +166,7 @@ export function getPostBySlug(slug: string): Post {
     image: String(data.image),
     imageAlt: String(data.imageAlt),
     ogImage: String(data.ogImage ?? data.image),
-    leadFigure: parseLeadFigure(data.leadFigure),
+    leadFigure: parseLeadFigure(slug, data.leadFigure),
     content,
     readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
     readingTimeText: stats.text,
