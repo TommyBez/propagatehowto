@@ -35,6 +35,20 @@ export type PostFrontmatter = {
   imageAlt: string;
   /** 1200×630 Open Graph crop */
   ogImage: string;
+  /**
+   * Optional captioned figure rendered right under the H1, before the quick answer.
+   * Opt-in per post: when absent, the page and its JSON-LD render exactly as before.
+   */
+  leadFigure?: LeadFigure;
+};
+
+export type LeadFigure = {
+  /** Local path under /public, e.g. /images/node-on-pothos-stem.webp */
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
 };
 
 export type Post = PostFrontmatter & {
@@ -59,6 +73,42 @@ function assertRelatedTools(value: unknown): ToolKey[] {
     }
     return key;
   });
+}
+
+function leadFigureString(slug: string, raw: Record<string, unknown>, key: string): string {
+  const value = raw[key];
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`${slug}: leadFigure.${key} must be a non-blank string`);
+  }
+  return value;
+}
+
+function leadFigureDimension(slug: string, raw: Record<string, unknown>, key: string): number {
+  const value = raw[key];
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0) {
+    throw new Error(`${slug}: leadFigure.${key} must be a positive integer`);
+  }
+  return value;
+}
+
+/** Frontmatter `leadFigure` (opt-in). Absent → undefined; present but malformed → build error. */
+function parseLeadFigure(slug: string, value: unknown): LeadFigure | undefined {
+  if (value == null) return undefined;
+  if (typeof value !== "object" || Array.isArray(value)) {
+    throw new Error(`${slug}: leadFigure must be a mapping of src, alt, caption, width, height`);
+  }
+  const raw = value as Record<string, unknown>;
+  const src = leadFigureString(slug, raw, "src");
+  if (!src.startsWith("/images/")) {
+    throw new Error(`${slug}: leadFigure.src must be a local path under /images/`);
+  }
+  return {
+    src,
+    alt: leadFigureString(slug, raw, "alt"),
+    caption: leadFigureString(slug, raw, "caption"),
+    width: leadFigureDimension(slug, raw, "width"),
+    height: leadFigureDimension(slug, raw, "height"),
+  };
 }
 
 function assertSection(value: string): PostSection {
@@ -116,6 +166,7 @@ export function getPostBySlug(slug: string): Post {
     image: String(data.image),
     imageAlt: String(data.imageAlt),
     ogImage: String(data.ogImage ?? data.image),
+    leadFigure: parseLeadFigure(slug, data.leadFigure),
     content,
     readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
     readingTimeText: stats.text,

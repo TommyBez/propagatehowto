@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -122,6 +123,29 @@ export default async function ContentPage({ params }: { params: Params }) {
             <span>{post.readingMinutes} min read</span>
           </div>
           <h1>{post.h1 ?? post.title}</h1>
+          {post.leadFigure ? (
+            <figure
+              className="guide-lead-figure"
+              style={
+                {
+                  "--lead-figure-ratio": post.leadFigure.width / post.leadFigure.height,
+                } as CSSProperties
+              }
+            >
+              <Image
+                src={post.leadFigure.src}
+                alt={post.leadFigure.alt}
+                width={post.leadFigure.width}
+                height={post.leadFigure.height}
+                className="guide-lead-figure__img"
+                sizes="(max-width: 800px) 100vw, 720px"
+                preload
+              />
+              <figcaption className="guide-lead-figure__caption">
+                {post.leadFigure.caption}
+              </figcaption>
+            </figure>
+          ) : null}
           <div className="tldr" id="answer">
             <p className="tldr__label">Quick answer</p>
             <p>{post.tldr}</p>
@@ -134,7 +158,8 @@ export default async function ContentPage({ params }: { params: Params }) {
               height={1000}
               className="guide-hero-figure__img"
               sizes="(max-width: 800px) 100vw, 720px"
-              priority
+              // A lead figure takes the first screen and the preload; the hero then sits below the fold.
+              priority={!post.leadFigure}
             />
           </figure>
         </div>

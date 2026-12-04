@@ -620,6 +620,38 @@ img {
   border: 1px solid color-mix(in oklab, var(--leaf) 18%, transparent);
 }
 
+/* Opt-in captioned figure under the H1 (frontmatter leadFigure); kept above the fold. */
+.guide-lead-figure {
+  margin: 0.4rem 0 0;
+  max-width: 720px;
+}
+
+.guide-lead-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.2rem;
+  border: 1px solid color-mix(in oklab, var(--leaf) 18%, transparent);
+}
+
+.guide-lead-figure__caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-mute);
+}
+
+/*
+ * Desktop: scale the figure with viewport height so image + caption stay in the first screen
+ * on short laptop screens (1366×768). 500px reserves the nav, meta row, H1 (top of figure ≈ 402px)
+ * and up to three caption lines. Width never drops below 480px, so labels stay larger than on mobile.
+ */
+@media (min-width: 801px) {
+  .guide-lead-figure {
+    max-width: clamp(480px, calc((100svh - 500px) * var(--lead-figure-ratio, 1.6)), 720px);
+  }
+}
+
 .guide-hero-figure__img {
   display: block;
   width: 100%;

@@ -1,6 +1,6 @@
 import type { FaqItem } from "@/lib/faq";
 import { plainTextFromMarkdown } from "@/lib/faq";
-import type { Post } from "@/lib/posts";
+import type { LeadFigure, Post } from "@/lib/posts";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export function organizationJsonLd() {
@@ -48,9 +48,29 @@ export function imageObjectJsonLd(url = absoluteUrl("/og.jpg"), caption?: string
   };
 }
 
+/** ImageObject for a post's opt-in lead figure (see PostFrontmatter.leadFigure). */
+function leadFigureImageObject(figure: LeadFigure) {
+  return {
+    "@type": "ImageObject",
+    url: absoluteUrl(figure.src),
+    contentUrl: absoluteUrl(figure.src),
+    width: figure.width,
+    height: figure.height,
+    caption: figure.caption,
+    description: figure.alt,
+  };
+}
+
 export function articleJsonLd(post: Post) {
   const pageUrl = absoluteUrl(`/${post.slug}`);
   const imageUrl = absoluteUrl(post.ogImage || post.image);
+  const ogImageObject = {
+    "@type": "ImageObject",
+    url: imageUrl,
+    width: 1200,
+    height: 630,
+    caption: post.imageAlt,
+  };
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -80,13 +100,7 @@ export function articleJsonLd(post: Post) {
       },
       sameAs: [...siteConfig.organization.sameAs],
     },
-    image: {
-      "@type": "ImageObject",
-      url: imageUrl,
-      width: 1200,
-      height: 630,
-      caption: post.imageAlt,
-    },
+    image: post.leadFigure ? [ogImageObject, leadFigureImageObject(post.leadFigure)] : ogImageObject,
     keywords: post.keywords.join(", "),
     articleSection: post.section,
   };
