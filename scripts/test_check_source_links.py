@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Behavior tests for the source-link checker. No network."""
+"""Behavior tests for the source-link checker. No internet: live tests use a 127.0.0.1 server."""
 import contextlib
 import importlib.util
 import io
 import json
+import socket
+import ssl
 import sys
 import tempfile
 import threading
 import time
 import unittest
+import urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,7 +26,7 @@ PDF = "https://www.uaex.uada.edu/publications/PDF/FSA-2095.pdf"
 DOI = "https://doi.org/10.3390/horticulturae9101122"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 )
 
 
@@ -144,10 +148,11 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(st.reason, "http")
         self.assertEqual(st.http_status, 404)
 
-    def test_403_is_blocked_error(self):
+    def test_403_is_unverifiable_not_dead(self):
         st = MOD.classify_response(403, None, "denied", "text/html")
-        self.assertEqual(st.kind, "error")
-        self.assertIn("403", st.detail)
+        self.assertEqual(st.kind, "unverifiable")
+        self.assertEqual(st.reason, "forbidden")
+        self.assertEqual(st.http_status, 403)
 
     def test_429_is_rate_limited_error(self):
         st = MOD.classify_response(429, None, "slow down", "text/html")
@@ -176,25 +181,72 @@ class ClassifyTests(unittest.TestCase):
 
 
 class CheckUrlTests(unittest.TestCase):
-    def test_head_redirect_skips_get(self):
+    def test_head_redirect_skips_get_and_follows(self):
         calls = []
 
         def fetch(url, method):
-            calls.append(method)
-            return MOD.RawResponse(301, "https://new.example/x", None, None)
+            calls.append((method, url))
+            if url == "https://old.example/x":
+                return MOD.RawResponse(301, "https://new.example/x", None, None)
+            return MOD.RawResponse(200, None, None, "application/pdf")
 
         st = MOD.check_url("https://old.example/x", fetch)
         self.assertEqual(st.kind, "redirected")
+        self.assertEqual(st.http_status, 301)
         self.assertEqual(st.location, "https://new.example/x")
-        self.assertEqual(calls, ["HEAD"])
+        self.assertEqual(calls, [("HEAD", "https://old.example/x"), ("HEAD", "https://new.example/x")])
 
     def test_relative_redirect_is_resolved(self):
         def fetch(url, method):
-            return MOD.RawResponse(301, "/new-path", None, None)
+            if url.endswith("/old-path"):
+                return MOD.RawResponse(301, "/new-path", None, None)
+            return MOD.RawResponse(200, None, "<html>ok</html>", "text/html")
 
         st = MOD.check_url("https://old.example/old-path", fetch)
         self.assertEqual(st.kind, "redirected")
         self.assertEqual(st.location, "https://old.example/new-path")
+
+    def test_temporary_redirect_landing_on_200_is_ok(self):
+        def fetch(url, method):
+            if url.endswith("/EP244"):
+                return MOD.RawResponse(307, "/publication/EP244?lang=en", None, None)
+            return MOD.RawResponse(200, None, "<html>ok</html>", "text/html")
+
+        st = MOD.check_url("https://ask.example/publication/EP244", fetch)
+        self.assertEqual(st.kind, "ok")
+
+    def test_307_loop_never_landing_on_200_is_dead(self):
+        calls = []
+
+        def fetch(url, method):
+            calls.append(method)
+            return MOD.RawResponse(307, url, None, None)
+
+        st = MOD.check_url("https://ask.example/publication/EP244", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+        self.assertEqual(st.http_status, 307)
+        self.assertEqual(len(calls), MOD.MAX_REDIRECTS + 1)
+
+    def test_307_to_404_is_dead_with_final_status(self):
+        def fetch(url, method):
+            if url.endswith("/start"):
+                return MOD.RawResponse(307, "/gone", None, None)
+            return MOD.RawResponse(404, None, None, "text/html")
+
+        st = MOD.check_url("https://ask.example/start", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "http")
+        self.assertEqual(st.http_status, 404)
+        self.assertIn("https://ask.example/gone", st.detail)
+
+    def test_redirect_without_location_is_dead(self):
+        def fetch(url, method):
+            return MOD.RawResponse(307, None, None, None)
+
+        st = MOD.check_url("https://ask.example/start", fetch)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
 
     def test_head_404_skips_get(self):
         calls = []
@@ -221,7 +273,7 @@ class CheckUrlTests(unittest.TestCase):
         self.assertEqual(st.kind, "ok")
         self.assertEqual(calls, ["HEAD", "GET"])
 
-    def test_head_403_then_get_403_is_blocked_error(self):
+    def test_head_403_then_get_403_is_unverifiable(self):
         calls = []
 
         def fetch(url, method):
@@ -234,8 +286,33 @@ class CheckUrlTests(unittest.TestCase):
             sleep=lambda _s: None,
         )
         self.assertEqual(calls, ["HEAD", "GET", "HEAD", "GET", "HEAD", "GET"])
-        self.assertEqual(st.kind, "error")
-        self.assertIn("403", st.detail)
+        self.assertEqual(st.kind, "unverifiable")
+        self.assertEqual(st.reason, "forbidden")
+
+    def test_403_then_200_on_retry_is_ok(self):
+        calls = []
+
+        def fetch(url, method):
+            calls.append(method)
+            if len(calls) <= 2:
+                return MOD.RawResponse(403, None, "denied", "text/html")
+            return MOD.RawResponse(200, None, "<html>ok</html>", "text/html")
+
+        st = MOD.check_url("https://example.com/flaky", fetch, sleep=lambda _s: None)
+        self.assertEqual(st.kind, "ok")
+
+    def test_tls_failure_is_unverifiable_without_retry(self):
+        calls = []
+
+        def fetch(url, method):
+            calls.append(method)
+            raise urllib.error.URLError(ssl.SSLCertVerificationError("certificate verify failed"))
+
+        st = MOD.check_url("https://example.com/bad-chain", fetch, sleep=lambda _s: None)
+        self.assertEqual(st.kind, "unverifiable")
+        self.assertEqual(st.reason, "tls")
+        self.assertIsNone(st.http_status)
+        self.assertEqual(calls, ["HEAD", "GET"])
 
     def test_head_pdf_skips_get(self):
         calls = []
@@ -327,6 +404,7 @@ class CheckUrlTests(unittest.TestCase):
             MOD.Citation(page, "https://a.example/redir", 11, "sourcefact"),
             MOD.Citation(page, "https://a.example/ok", 12, "body"),
             MOD.Citation(page, "https://a.example/err", 13, "body"),
+            MOD.Citation(page, "https://a.example/tls", 14, "sourcefact"),
             MOD.Citation("content/posts/clean.mdx", "https://a.example/ok2", 1, "body"),
         )
         statuses = {
@@ -334,11 +412,16 @@ class CheckUrlTests(unittest.TestCase):
             "https://a.example/redir": MOD.Redirected(http_status=301, location="https://b.example/"),
             "https://a.example/ok": MOD.Ok(http_status=200),
             "https://a.example/err": MOD.CheckError(detail="TimeoutError: timed out"),
+            "https://a.example/tls": MOD.Unverifiable(reason="tls", detail="TLS SSLError: bad chain"),
             "https://a.example/ok2": MOD.Ok(http_status=200),
         }
         report = MOD.join_report(cites, statuses)
-        self.assertEqual(report.unique_checked, 5)
-        self.assertEqual(report.citation_count, 5)
+        self.assertEqual(report.unique_checked, 6)
+        self.assertEqual(report.citation_count, 6)
+        self.assertEqual(
+            report.counts,
+            {"ok": 2, "redirected": 1, "dead": 1, "unverifiable": 1, "error": 1},
+        )
         self.assertEqual([p.page for p in report.pages], [page])
         md = MOD.render_markdown(report)
         for line in md.splitlines():
@@ -347,6 +430,12 @@ class CheckUrlTests(unittest.TestCase):
                 self.assertIn("timed out", line)
             if "https://a.example/ok" in line:
                 self.fail(line)
+        sections = md.split("\n\n")
+        unv = [b for b in sections if b.startswith("Unverifiable")]
+        self.assertEqual(len(unv), 1)
+        self.assertIn("https://a.example/tls", unv[0])
+        dead_block = [b for b in sections if b.startswith("Dead:")][0]
+        self.assertNotIn("https://a.example/tls", dead_block)
         data = json.loads(MOD.render_json(report))
         self.assertEqual(data["pages"][0]["dead"][0]["href"], "https://a.example/dead")
         self.assertEqual(data["pages"][0]["dead"][0]["status"]["kind"], "dead")
@@ -355,6 +444,10 @@ class CheckUrlTests(unittest.TestCase):
         self.assertEqual(data["pages"][0]["errors"][0]["href"], "https://a.example/err")
         self.assertEqual(data["pages"][0]["errors"][0]["status"]["kind"], "error")
         self.assertEqual(data["pages"][0]["errors"][0]["cite"], "body")
+        self.assertEqual(data["pages"][0]["unverifiable"][0]["href"], "https://a.example/tls")
+        self.assertEqual(data["pages"][0]["unverifiable"][0]["status"]["reason"], "tls")
+        self.assertEqual(data["counts"]["unverifiable"], 1)
+        self.assertEqual([d["href"] for d in data["pages"][0]["dead"]], ["https://a.example/dead"])
 
 
 class CliTests(unittest.TestCase):
@@ -412,6 +505,166 @@ class CliTests(unittest.TestCase):
                 self.assertIn("https://example.com/gone", buf.getvalue())
         finally:
             MOD.check_url = orig
+
+
+class _CookieRedirectHandler(BaseHTTPRequestHandler):
+    """/locale sets a cookie and 307s to itself; with the cookie it answers 200.
+    /loop always 307s to itself. /to-gone 307s to a 404. /moved 301s and /temp 302s
+    to /final (200). /forbidden is a 403. /headers records request headers."""
+
+    seen_headers: list = []
+
+    def _send(self, body: bool) -> None:
+        if self.path == "/locale":
+            if "locale=en" in (self.headers.get("Cookie") or ""):
+                self._reply(200, body, ctype="text/html")
+            else:
+                self._reply(307, body, location="/locale", cookie="locale=en; Path=/")
+        elif self.path == "/loop":
+            self._reply(307, body, location="/loop")
+        elif self.path == "/to-gone":
+            self._reply(307, body, location="/gone")
+        elif self.path == "/moved":
+            self._reply(301, body, location="/final")
+        elif self.path == "/temp":
+            self._reply(302, body, location="/final")
+        elif self.path == "/final":
+            self._reply(200, body, ctype="text/html")
+        elif self.path == "/forbidden":
+            self._reply(403, body, ctype="text/html")
+        elif self.path == "/headers":
+            type(self).seen_headers.append(dict(self.headers))
+            self._reply(200, body, ctype="text/html")
+        else:
+            self._reply(404, body, ctype="text/html")
+
+    def _reply(self, code, body, *, location=None, cookie=None, ctype=None):
+        payload = b"<html><body>ok</body></html>" if code == 200 else b""
+        self.send_response(code)
+        if location:
+            self.send_header("Location", location)
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
+        if ctype:
+            self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        if body:
+            self.wfile.write(payload)
+
+    def do_HEAD(self):
+        self._send(False)
+
+    def do_GET(self):
+        self._send(True)
+
+    def log_message(self, *args):
+        pass
+
+
+class LiveCookieRedirectTests(unittest.TestCase):
+    """Real urllib against a local server: cookie jar plus redirect following."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), _CookieRedirectHandler)
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_cookie_locale_307_lands_on_200(self):
+        st = MOD.check_url(self.base + "/locale", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "ok", st)
+
+    def test_without_cookie_jar_the_locale_307_never_lands(self):
+        st = MOD.check_url(self.base + "/locale", MOD.default_fetch, sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+
+    def test_307_loop_is_dead(self):
+        st = MOD.check_url(self.base + "/loop", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "redirect")
+        self.assertEqual(st.http_status, 307)
+
+    def test_307_to_404_is_dead(self):
+        st = MOD.check_url(self.base + "/to-gone", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.http_status, 404)
+
+    def test_302_then_200_passes(self):
+        st = MOD.check_url(self.base + "/temp", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "ok", st)
+
+    def test_301_then_200_passes_as_redirected_with_final_url(self):
+        st = MOD.check_url(self.base + "/moved", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "redirected", st)
+        self.assertEqual(st.location, self.base + "/final")
+
+    def test_plain_404_is_dead(self):
+        st = MOD.check_url(self.base + "/gone", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "dead")
+        self.assertEqual(st.reason, "http")
+        self.assertEqual(st.http_status, 404)
+
+    def test_403_is_unverifiable(self):
+        st = MOD.check_url(self.base + "/forbidden", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "unverifiable")
+        self.assertEqual(st.reason, "forbidden")
+        self.assertEqual(st.http_status, 403)
+
+    def test_sends_browser_headers(self):
+        _CookieRedirectHandler.seen_headers.clear()
+        st = MOD.check_url(self.base + "/headers", sleep=lambda _s: None)
+        self.assertEqual(st.kind, "ok")
+        h = _CookieRedirectHandler.seen_headers[-1]
+        self.assertEqual(h["User-Agent"], UA)
+        self.assertIn("text/html", h["Accept"])
+        self.assertIn("en", h["Accept-Language"])
+
+
+class _PlainTcpHandler(threading.Thread):
+    """Accepts TCP and answers with plain HTTP bytes, so a TLS handshake fails."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.sock = socket.socket()
+        self.sock.bind(("127.0.0.1", 0))
+        self.sock.listen(8)
+        self.port = self.sock.getsockname()[1]
+
+    def run(self):
+        while True:
+            try:
+                conn, _ = self.sock.accept()
+            except OSError:
+                return
+            with conn:
+                try:
+                    conn.recv(1024)
+                    conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
+                except OSError:
+                    pass
+
+
+class LiveTlsTests(unittest.TestCase):
+    """https:// against a plain-HTTP socket: a real handshake failure."""
+
+    def test_tls_handshake_failure_is_unverifiable(self):
+        srv = _PlainTcpHandler()
+        srv.start()
+        try:
+            st = MOD.check_url(f"https://127.0.0.1:{srv.port}/page", sleep=lambda _s: None)
+        finally:
+            srv.sock.close()
+        self.assertEqual(st.kind, "unverifiable", st)
+        self.assertEqual(st.reason, "tls")
+        self.assertNotEqual(st.kind, "dead")
 
 
 if __name__ == "__main__":
