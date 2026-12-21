@@ -12,8 +12,8 @@ Usage: node control-propagatehowto.mjs <command> [args] [--dry-run] [--help]
 
 Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
-  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
-  doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
+  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (both checked with HEAD /robots.txt, so a "Deployment is building" page is rejected)
+  doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap is XML (not the "Deployment is building" page), has <loc> on production, is empty on previews (by design)
   snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, img src + alt, console errors, sha256 of <main> text, of link targets and of JSON-LD (text saved to body.txt, JSON-LD to jsonld.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
@@ -172,9 +172,11 @@ const commands = {
       else notes.push(`deployment for ${sha} has no successful status yet`);
     } else notes.push(`no preview deployment for ${sha} yet`);
 
+    // While a build runs, Vercel answers 200 text/html ("Deployment is building") on every path of the alias, so check a non-HTML route.
     const head = async (u) => {
       try {
-        return (await fetch(u, { method: "HEAD" })).status === 200;
+        const res = await fetch(join(u, "/robots.txt"), { method: "HEAD" });
+        return res.status === 200 && (res.headers.get("content-type") || "").startsWith("text/plain");
       } catch {
         return false;
       }
@@ -194,7 +196,7 @@ const commands = {
     }
     const alias = `https://${host}.vercel.app`;
     if (await head(alias)) return { ok: true, pr, sha, branch, url: alias, source: "branch-alias", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
-    notes.push(`branch alias ${alias} did not answer HEAD 200`);
+    notes.push(`branch alias ${alias} did not serve /robots.txt as text/plain (missing, or still building)`);
 
     const perm = notes.some((n) => n.includes("403"));
     fail(notes.join("; "), perm
@@ -206,12 +208,14 @@ const commands = {
     const checks = {};
     for (const p of ["/", "/sitemap.xml", "/robots.txt"]) checks[p] = (await fetch(join(base, p))).status;
     const home = await fetch(join(base, "/"));
-    const locs = ((await (await fetch(join(base, "/sitemap.xml"))).text()).match(/<loc>/g) || []).length;
+    const sitemap = await (await fetch(join(base, "/sitemap.xml"))).text();
+    const sitemapIsXml = sitemap.includes("<urlset");
+    const locs = (sitemap.match(/<loc>/g) || []).length;
     const vercel = home.headers.has("x-vercel-id");
     const preview = !new URL(base).hostname.endsWith("propagatehowto.com");
-    const sitemapOk = preview ? locs === 0 : locs > 0;
+    const sitemapOk = sitemapIsXml && (preview ? locs === 0 : locs > 0);
     const ok = Object.values(checks).every((c) => c === 200) && sitemapOk && vercel;
-    return { ok, base, preview, checks, sitemapLocs: locs, sitemapOk, vercel, fix: ok ? undefined : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
+    return { ok, base, preview, checks, sitemapIsXml, sitemapLocs: locs, sitemapOk, vercel, fix: ok ? undefined : !sitemapIsXml && checks["/sitemap.xml"] === 200 ? "sitemap.xml is HTML: the deployment is probably still building; wait for the Vercel check, then retry" : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
   },
   async snapshot(base, p) {
     if (!base || !p) fail("missing args", "usage: snapshot <base> <path>");
