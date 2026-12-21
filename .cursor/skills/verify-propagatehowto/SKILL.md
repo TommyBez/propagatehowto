@@ -37,15 +37,15 @@ Ready means `preview-url` returns a URL and `doctor` passes, or you are on produ
 
 ## Doctor
 
-`node $C doctor <base>` is read-only. It checks that `/`, `/sitemap.xml` and `/robots.txt` return 200, that the sitemap is XML (a building deployment serves HTML there), has `<loc>` entries on production and is empty on a preview, and that an `x-vercel-id` header is present. If it fails, stop and report.
+`node $C doctor <base>` is read-only and needs `setup` first, because Chrome parses the sitemap. It checks that `/`, `/sitemap.xml` and `/robots.txt` return 200, that the sitemap is well-formed XML with a sitemap `urlset` root (a building deployment serves HTML there; `sitemapError` says what is wrong), has `<loc>` entries on production and is empty on a preview, and that an `x-vercel-id` header is present. If it fails, stop and report.
 
 ## Drive
 
-- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, `images` (path and alt of every `<img>`, in page order), console errors, and sha256 hashes of the `<main>` text, of all link targets, and of the JSON-LD (text saved to `body.txt`, JSON-LD to `jsonld.txt`).
+- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, `images` (`src` and alt of every `<img>`, in page order; a relative `/_next/image` URL is reduced to its `url=` file, any other `src` keeps its origin and query), console errors, and sha256 hashes of the `<main>` text, of all link targets, and of the JSON-LD (text saved to `body.txt`, JSON-LD to `jsonld.txt`).
 - `screenshot <base> <path>`: full-page PNG.
 - `type <base> <path> 'selector=value' ...`: fills inputs in order (a value of `!click` clicks that selector), waits for the page to settle, returns the `[aria-live]` text and before/after screenshots.
 - `click <base> <path> <selector>`: same, for a click.
-- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, `images`, body text hash, link hash, JSON-LD hash, and og/twitter image URLs. Host is stripped from canonical and from the og/twitter image URLs. If only `jsonLdSha256` differs, diff `preview/jsonld.txt` against `prod/jsonld.txt`. New bytes at an unchanged image path do not show up; use `screenshot` for that.
+- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, `images`, body text hash, link hash, JSON-LD hash, and og/twitter image URLs. Host is stripped from canonical and from the og/twitter image URLs. If only `jsonLdSha256` differs, diff `preview/jsonld.txt` against `prod/jsonld.txt`. New bytes at an unchanged image `src` do not show up; use `screenshot` for that.
 
 Previews are noindex by design (`src/lib/site.ts`, `src/app/sitemap.ts`): every page carries `noindex, follow` and the sitemap is empty. `compare` leaves `robots` out of the diff and reports `previewRobotsOk` instead.
 
