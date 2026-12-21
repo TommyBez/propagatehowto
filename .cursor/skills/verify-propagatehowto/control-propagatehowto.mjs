@@ -81,9 +81,14 @@ const parseSitemap = (xml) =>
       const root = doc.documentElement;
       if (doc.querySelector("parsererror")) return { error: "not well-formed XML", locs: 0 };
       if (root.localName !== "urlset" || root.namespaceURI !== NS) return { error: `root is <${root.nodeName}>, expected <urlset xmlns="${NS}">`, locs: 0 };
-      const kids = (el, name) => [...el.children].filter((c) => c.localName === name && c.namespaceURI === NS);
-      const urls = kids(root, "url");
-      if (urls.some((u) => kids(u, "loc").filter((l) => l.textContent.trim()).length !== 1)) return { error: "a <url> does not have exactly one non-empty <loc>", locs: 0 };
+      const urls = [...root.children];
+      const stray = urls.find((c) => c.localName !== "url" || c.namespaceURI !== NS);
+      if (stray) return { error: `<${stray.nodeName}> directly under <urlset>, expected only <url>`, locs: 0 };
+      const hasOneLoc = (u) => {
+        const all = [...u.children].filter((c) => c.localName === "loc");
+        return all.length === 1 && all[0].namespaceURI === NS && all[0].textContent.trim() !== "";
+      };
+      if (!urls.every(hasOneLoc)) return { error: "a <url> does not have exactly one <loc>, or it is empty", locs: 0 };
       return { error: null, locs: urls.length };
     }, xml),
   );
@@ -94,12 +99,13 @@ const readMeta = (page) =>
     const texts = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
     const ldScripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
     // Relative /_next/image?url=<file>&dpl=<deployment> becomes <file>, so deployments compare equal. Any other src keeps
-    // its query, and its origin when it names one. A missing or unparsable src is reported as written.
+    // its query. A src that names a host (https://host/... or //host/...) is reported as written, whichever page it is on,
+    // and so is a missing or unparsable one.
+    const PROBE = "https://relative.invalid";
     const imageSrc = (img) => {
       const raw = img.getAttribute("src");
-      if (!raw || URL.canParse(raw) || !URL.canParse(raw, location.href)) return raw;
+      if (!raw || URL.canParse(raw) || !URL.canParse(raw, PROBE) || new URL(raw, PROBE).origin !== PROBE) return raw;
       const u = new URL(raw, location.href);
-      if (u.origin !== location.origin) return u.href;
       const optimized = u.pathname === "/_next/image" ? u.searchParams.get("url") : null;
       return optimized ?? u.pathname + u.search + u.hash;
     };
