@@ -14,7 +14,7 @@ Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
   preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
   doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
-  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, img src + alt, console errors, sha256 of <main> text, of link targets and of JSON-LD (text saved to body.txt, JSON-LD to jsonld.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
@@ -72,7 +72,13 @@ const readMeta = (page) =>
   page.evaluate(() => {
     const attr = (s, a = "content") => document.querySelector(s)?.getAttribute(a) ?? null;
     const texts = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
-    const types = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+    const ldScripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
+    // next/image wraps the file as /_next/image?url=<path>&dpl=<deployment>; keep only the path so deployments compare equal.
+    const imagePath = (img) => {
+      const u = new URL(img.getAttribute("src") ?? "", location.href);
+      return u.searchParams.get("url") ?? u.pathname;
+    };
+    const types = ldScripts.flatMap((s) => {
       try {
         const j = JSON.parse(s.textContent);
         return (j["@graph"] || [j]).map((x) => x["@type"]);
@@ -98,6 +104,8 @@ const readMeta = (page) =>
       h2: texts("h2"),
       jsonLdTypes: types,
       internalLinks: document.querySelectorAll('a[href^="/"]').length,
+      images: [...document.querySelectorAll("img")].map((i) => ({ src: imagePath(i), alt: i.getAttribute("alt") })),
+      jsonLd: ldScripts.map((s) => s.textContent).join("\n"),
       linkTargets: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
       bodyText: mainTextIncludingDetails(),
     };
@@ -105,11 +113,12 @@ const readMeta = (page) =>
 
 async function snapshot(base, p, dir) {
   return withPage(base, p, async (page, res, consoleErrors) => {
-    const { bodyText, linkTargets, ...head } = await readMeta(page);
-    const meta = { url: page.url(), status: res?.status(), ...head, consoleErrors, bodySha256: sha(bodyText), linksSha256: sha(linkTargets.join("\n")) };
+    const { bodyText, linkTargets, jsonLd, ...head } = await readMeta(page);
+    const meta = { url: page.url(), status: res?.status(), ...head, consoleErrors, bodySha256: sha(bodyText), linksSha256: sha(linkTargets.join("\n")), jsonLdSha256: sha(jsonLd) };
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(`${dir}/snapshot.json`, JSON.stringify(meta, null, 2));
     fs.writeFileSync(`${dir}/body.txt`, bodyText);
+    fs.writeFileSync(`${dir}/jsonld.txt`, jsonLd);
     return { ...meta, evidence: `${dir}/snapshot.json` };
   });
 }

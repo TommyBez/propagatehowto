@@ -33,7 +33,7 @@ Sources 2 and 3 are branch aliases. They follow the latest push on the branch, s
 
 When there is no PR, or `preview-url` cannot yield a URL that `doctor` accepts, drive production `https://www.propagatehowto.com`. The `git-main` alias (`https://propagatehowto-git-main-tommasos-projects-bb9d6551.vercel.app`) answers HEAD 200 but fails `doctor`: it is a production deployment (full sitemap) on a `*.vercel.app` host, which `doctor` treats as a preview that must have an empty sitemap. Unique production deployment URLs fail the same way. Do not pass those to `doctor`. Use www for production and a PR preview deployment for previews.
 
-Ready means `preview-url` returns a URL and `doctor` passes, or you are on production www and `doctor` passes. Previews were public on 16 Nov 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
+Ready means `preview-url` returns a URL and `doctor` passes, or you are on production www and `doctor` passes. Previews were public on 21 Dec 2026. If one returns 401, report BLOCKED and do not try to bypass protection.
 
 ## Doctor
 
@@ -41,11 +41,11 @@ Ready means `preview-url` returns a URL and `doctor` passes, or you are on produ
 
 ## Drive
 
-- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, console errors, and sha256 hashes of the `<main>` text and of all link targets (text saved to `body.txt`).
+- `snapshot <base> <path>`: status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, internal link count, `images` (path and alt of every `<img>`, in page order), console errors, and sha256 hashes of the `<main>` text, of all link targets, and of the JSON-LD (text saved to `body.txt`, JSON-LD to `jsonld.txt`).
 - `screenshot <base> <path>`: full-page PNG.
 - `type <base> <path> 'selector=value' ...`: fills inputs in order (a value of `!click` clicks that selector), waits for the page to settle, returns the `[aria-live]` text and before/after screenshots.
 - `click <base> <path> <selector>`: same, for a click.
-- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, body text hash, link hash, and og/twitter image URLs. Host is stripped from canonical and from those image URLs.
+- `compare <preview> <path>`: snapshots preview and production and lists the fields that differ, including status, console errors, `images`, body text hash, link hash, JSON-LD hash, and og/twitter image URLs. Host is stripped from canonical and from the og/twitter image URLs. If only `jsonLdSha256` differs, diff `preview/jsonld.txt` against `prod/jsonld.txt`. New bytes at an unchanged image path do not show up; use `screenshot` for that.
 
 Previews are noindex by design (`src/lib/site.ts`, `src/app/sitemap.ts`): every page carries `noindex, follow` and the sitemap is empty. `compare` leaves `robots` out of the diff and reports `previewRobotsOk` instead.
 
