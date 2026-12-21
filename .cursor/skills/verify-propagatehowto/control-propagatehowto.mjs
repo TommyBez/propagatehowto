@@ -12,9 +12,9 @@ Usage: node control-propagatehowto.mjs <command> [args] [--dry-run] [--help]
 
 Commands:
   setup                         install playwright-core into /tmp/pv-harness (outside the repo)
-  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (HEAD-checked)
-  doctor <base>                 read-only: / sitemap.xml robots.txt 200, x-vercel-id header; sitemap has <loc> on production, is empty on previews (by design)
-  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, console errors, sha256 of <main> text and of link targets (text saved to body.txt)
+  preview-url <pr>              Vercel preview URL + head sha for a PR (needs gh). Order: deployments API, Vercel bot comment, git-<branch> alias (both checked with HEAD /robots.txt, so a "Deployment is building" page is rejected)
+  doctor <base>                 read-only (needs setup): / sitemap.xml robots.txt 200, x-vercel-id header; sitemap parses as XML with a <urlset> root, has <loc> on production, is empty on previews (by design)
+  snapshot <base> <path>        status, title, description, canonical, og/twitter title, og/twitter image URL, H1, H2, JSON-LD types, link count, img src + alt, console errors, sha256 of <main> text, of link targets and of JSON-LD (text saved to body.txt, JSON-LD to jsonld.txt)
   screenshot <base> <path>      full-page PNG into the evidence dir
   type <base> <path> <sel=val>...  fill inputs in order (e.g. 'input[name=ppfd]=200'; value !click clicks), wait-settle, return [aria-live] text + screenshot
   click <base> <path> <selector>   click, wait-settle, return [aria-live] text + screenshot
@@ -53,26 +53,63 @@ function chrome() {
   return exe;
 }
 
-async function withPage(base, p, fn) {
+async function withBrowser(fn) {
   if (!fs.existsSync(`${HARNESS}/node_modules/playwright-core`)) fail("harness not installed", "run: node control-propagatehowto.mjs setup");
   const { chromium } = createRequire(`${HARNESS}/`)("playwright-core");
   const browser = await chromium.launch({ executablePath: chrome(), headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    const consoleErrors = [];
-    page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
-    const res = await page.goto(join(base, p), { waitUntil: "networkidle" });
-    return await fn(page, res, consoleErrors);
+    return await fn(await browser.newPage({ viewport: { width: 1280, height: 900 } }));
   } finally {
     await browser.close();
   }
 }
 
+const withPage = (base, p, fn) =>
+  withBrowser(async (page) => {
+    const consoleErrors = [];
+    page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
+    const res = await page.goto(join(base, p), { waitUntil: "networkidle" });
+    return fn(page, res, consoleErrors);
+  });
+
+// Node has no XML parser; Chrome's DOMParser rejects malformed XML and ignores tags inside comments.
+const parseSitemap = (xml) =>
+  withBrowser((page) =>
+    page.evaluate((text) => {
+      const NS = "http://www.sitemaps.org/schemas/sitemap/0.9";
+      const doc = new DOMParser().parseFromString(text, "application/xml");
+      const root = doc.documentElement;
+      if (doc.querySelector("parsererror")) return { error: "not well-formed XML", locs: 0 };
+      if (root.localName !== "urlset" || root.namespaceURI !== NS) return { error: `root is <${root.nodeName}>, expected <urlset xmlns="${NS}">`, locs: 0 };
+      const urls = [...root.children];
+      const stray = urls.find((c) => c.localName !== "url" || c.namespaceURI !== NS);
+      if (stray) return { error: `<${stray.nodeName}> directly under <urlset>, expected only <url>`, locs: 0 };
+      const hasOneLoc = (u) => {
+        const all = [...u.children].filter((c) => c.localName === "loc");
+        return all.length === 1 && all[0].namespaceURI === NS && all[0].textContent.trim() !== "";
+      };
+      if (!urls.every(hasOneLoc)) return { error: "a <url> does not have exactly one <loc>, or it is empty", locs: 0 };
+      return { error: null, locs: urls.length };
+    }, xml),
+  );
+
 const readMeta = (page) =>
   page.evaluate(() => {
     const attr = (s, a = "content") => document.querySelector(s)?.getAttribute(a) ?? null;
     const texts = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
-    const types = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+    const ldScripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
+    // Relative /_next/image?url=<file>&dpl=<deployment> becomes <file>, so deployments compare equal. Any other src keeps
+    // its query. A src that names a host (https://host/... or //host/...) is reported as written, whichever page it is on,
+    // and so is a missing or unparsable one.
+    const PROBE = "https://relative.invalid";
+    const imageSrc = (img) => {
+      const raw = img.getAttribute("src");
+      if (!raw || URL.canParse(raw) || !URL.canParse(raw, PROBE) || new URL(raw, PROBE).origin !== PROBE) return raw;
+      const u = new URL(raw, location.href);
+      const optimized = u.pathname === "/_next/image" ? u.searchParams.get("url") : null;
+      return optimized ?? u.pathname + u.search + u.hash;
+    };
+    const types = ldScripts.flatMap((s) => {
       try {
         const j = JSON.parse(s.textContent);
         return (j["@graph"] || [j]).map((x) => x["@type"]);
@@ -98,6 +135,8 @@ const readMeta = (page) =>
       h2: texts("h2"),
       jsonLdTypes: types,
       internalLinks: document.querySelectorAll('a[href^="/"]').length,
+      images: [...document.querySelectorAll("img")].map((i) => ({ src: imageSrc(i), alt: i.getAttribute("alt") })),
+      jsonLd: ldScripts.map((s) => s.textContent).join("\n"),
       linkTargets: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
       bodyText: mainTextIncludingDetails(),
     };
@@ -105,11 +144,12 @@ const readMeta = (page) =>
 
 async function snapshot(base, p, dir) {
   return withPage(base, p, async (page, res, consoleErrors) => {
-    const { bodyText, linkTargets, ...head } = await readMeta(page);
-    const meta = { url: page.url(), status: res?.status(), ...head, consoleErrors, bodySha256: sha(bodyText), linksSha256: sha(linkTargets.join("\n")) };
+    const { bodyText, linkTargets, jsonLd, ...head } = await readMeta(page);
+    const meta = { url: page.url(), status: res?.status(), ...head, consoleErrors, bodySha256: sha(bodyText), linksSha256: sha(linkTargets.join("\n")), jsonLdSha256: sha(jsonLd) };
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(`${dir}/snapshot.json`, JSON.stringify(meta, null, 2));
     fs.writeFileSync(`${dir}/body.txt`, bodyText);
+    fs.writeFileSync(`${dir}/jsonld.txt`, jsonLd);
     return { ...meta, evidence: `${dir}/snapshot.json` };
   });
 }
@@ -163,9 +203,14 @@ const commands = {
       else notes.push(`deployment for ${sha} has no successful status yet`);
     } else notes.push(`no preview deployment for ${sha} yet`);
 
+    // While a build runs, Vercel answers 200 text/html ("Deployment is building") on every path of the alias, so check a non-HTML route.
+    let building = false;
     const head = async (u) => {
       try {
-        return (await fetch(u, { method: "HEAD" })).status === 200;
+        const res = await fetch(join(u, "/robots.txt"), { method: "HEAD" });
+        const type = res.headers.get("content-type") || "";
+        if (res.status === 200 && type.startsWith("text/html")) building = true;
+        return res.status === 200 && type.startsWith("text/plain");
       } catch {
         return false;
       }
@@ -185,24 +230,29 @@ const commands = {
     }
     const alias = `https://${host}.vercel.app`;
     if (await head(alias)) return { ok: true, pr, sha, branch, url: alias, source: "branch-alias", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
-    notes.push(`branch alias ${alias} did not answer HEAD 200`);
+    notes.push(`branch alias ${alias} did not serve /robots.txt as text/plain (missing, or still building)`);
 
-    const perm = notes.some((n) => n.includes("403"));
+    const perm = !building && notes.some((n) => n.includes("403"));
     fail(notes.join("; "), perm
       ? "permissions error, not a pending build: give the gh token deployments:read, or pass a preview URL from the Vercel dashboard directly to doctor/compare"
       : `the build may still be running: gh pr checks ${pr} -R ${repo} --watch, then retry`);
   },
   async doctor(base) {
     if (!base) fail("missing base url", "usage: doctor <base>");
-    const checks = {};
-    for (const p of ["/", "/sitemap.xml", "/robots.txt"]) checks[p] = (await fetch(join(base, p))).status;
-    const home = await fetch(join(base, "/"));
-    const locs = ((await (await fetch(join(base, "/sitemap.xml"))).text()).match(/<loc>/g) || []).length;
+    const [home, sitemap, robots] = await Promise.all(["/", "/sitemap.xml", "/robots.txt"].map((p) => fetch(join(base, p))));
+    const checks = { "/": home.status, "/sitemap.xml": sitemap.status, "/robots.txt": robots.status };
+    const { error: sitemapError, locs } = await parseSitemap(await sitemap.text());
+    const sitemapIsHtml = (sitemap.headers.get("content-type") || "").startsWith("text/html");
     const vercel = home.headers.has("x-vercel-id");
     const preview = !new URL(base).hostname.endsWith("propagatehowto.com");
-    const sitemapOk = preview ? locs === 0 : locs > 0;
+    const sitemapOk = !sitemapError && (preview ? locs === 0 : locs > 0);
     const ok = Object.values(checks).every((c) => c === 200) && sitemapOk && vercel;
-    return { ok, base, preview, checks, sitemapLocs: locs, sitemapOk, vercel, fix: ok ? undefined : "a 401 means preview protection is on: report BLOCKED, do not bypass" };
+    const fix = () => {
+      if (sitemap.status !== 200 || !sitemapError) return "a 401 means preview protection is on: report BLOCKED, do not bypass";
+      if (sitemapIsHtml) return "sitemap.xml is HTML: the deployment is probably still building; wait for the Vercel check, then retry";
+      return "sitemap.xml is not a valid sitemap: stop and report";
+    };
+    return { ok, base, preview, checks, sitemapError, sitemapLocs: locs, sitemapOk, vercel, fix: ok ? undefined : fix() };
   },
   async snapshot(base, p) {
     if (!base || !p) fail("missing args", "usage: snapshot <base> <path>");
