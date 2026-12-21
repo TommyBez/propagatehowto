@@ -173,10 +173,13 @@ const commands = {
     } else notes.push(`no preview deployment for ${sha} yet`);
 
     // While a build runs, Vercel answers 200 text/html ("Deployment is building") on every path of the alias, so check a non-HTML route.
+    let building = false;
     const head = async (u) => {
       try {
         const res = await fetch(join(u, "/robots.txt"), { method: "HEAD" });
-        return res.status === 200 && (res.headers.get("content-type") || "").startsWith("text/plain");
+        const type = res.headers.get("content-type") || "";
+        if (res.status === 200 && type.startsWith("text/html")) building = true;
+        return res.status === 200 && type.startsWith("text/plain");
       } catch {
         return false;
       }
@@ -198,7 +201,7 @@ const commands = {
     if (await head(alias)) return { ok: true, pr, sha, branch, url: alias, source: "branch-alias", notes, caveat: "branch alias: confirm it serves the head sha before trusting it" };
     notes.push(`branch alias ${alias} did not serve /robots.txt as text/plain (missing, or still building)`);
 
-    const perm = notes.some((n) => n.includes("403"));
+    const perm = !building && notes.some((n) => n.includes("403"));
     fail(notes.join("; "), perm
       ? "permissions error, not a pending build: give the gh token deployments:read, or pass a preview URL from the Vercel dashboard directly to doctor/compare"
       : `the build may still be running: gh pr checks ${pr} -R ${repo} --watch, then retry`);
