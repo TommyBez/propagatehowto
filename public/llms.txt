@@ -14,6 +14,7 @@ Canonical host: https://www.propagatehowto.com (apex redirects here).
 - [Soil propagation](https://www.propagatehowto.com/soil-propagation): Root cuttings directly in mix
 - [Leaf cuttings](https://www.propagatehowto.com/leaf-cuttings): Which plants root from leaves and how
 - [What is a node on a plant](https://www.propagatehowto.com/what-is-a-node-on-a-plant): Nodes, internodes, and why cuttings need them
+- [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode): How to tell a node from an internode, and where to cut
 - [Rooting hormone](https://www.propagatehowto.com/rooting-hormone): When hormone helps and how long rooting takes
 - [Air layering](https://www.propagatehowto.com/air-layering): Root a stem while it stays on the plant
 - [Best grow lights for indoor propagation](https://www.propagatehowto.com/best-grow-lights-indoor-propagation): Light for cuttings and seedlings
@@ -59,6 +60,7 @@ Every MDX guide also has a plain-Markdown copy at the same path plus `.md`. Twin
 - [Soil propagation](https://www.propagatehowto.com/soil-propagation.md)
 - [Water propagation](https://www.propagatehowto.com/water-propagation.md)
 - [What is a node on a plant](https://www.propagatehowto.com/what-is-a-node-on-a-plant.md)
+- [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode.md)
 
 ### Species
 - [African violet](https://www.propagatehowto.com/how-to-propagate-african-violet.md)

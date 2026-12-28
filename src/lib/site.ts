@@ -108,6 +108,7 @@ export const urlMap = {
     "easiest-plants-to-propagate",
     "rooting-hormone",
     "what-is-a-node-on-a-plant",
+    "node-vs-internode",
     "leaf-cuttings",
     "how-to-propagate-ferns",
   ],
