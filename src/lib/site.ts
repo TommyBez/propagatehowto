@@ -109,6 +109,7 @@ export const urlMap = {
     "rooting-hormone",
     "what-is-a-node-on-a-plant",
     "node-vs-internode",
+    "aerial-root-vs-node",
     "leaf-cuttings",
     "how-to-propagate-ferns",
   ],
