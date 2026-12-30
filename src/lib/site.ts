@@ -110,6 +110,7 @@ export const urlMap = {
     "what-is-a-node-on-a-plant",
     "node-vs-internode",
     "aerial-root-vs-node",
+    "petiole-vs-stem-cutting",
     "leaf-cuttings",
     "how-to-propagate-ferns",
   ],
