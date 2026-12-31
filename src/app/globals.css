@@ -760,6 +760,11 @@ img {
   align-items: start;
 }
 
+/* Lets the article stay as narrow as the screen, so this wide table scrolls in its own box. */
+.article-body:has(.plant-methods-table) {
+  min-width: 0;
+}
+
 .article-header {
   padding: clamp(2.25rem, 5vw, 3.5rem) 0 1.5rem;
   border-bottom: 1px solid var(--rule);

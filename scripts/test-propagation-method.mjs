@@ -162,6 +162,8 @@ test("the table and the sections list the 16 expected plants alphabetically", ()
   assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "en")));
   assert.deepEqual(rows.map(([plant]) => plant.replace(/ \(\*.+\*\)$/, "")), names);
   assert.deepEqual(plantSections.map(({ name }) => name), names);
+  // The wrapper is what keeps the table from widening the page on phones.
+  assert.match(content, /<div className="plant-methods-table">\n\n\| Plant \|[\s\S]*?\|\n\n<\/div>/);
 });
 
 for (const [index, [name, { start, also = [], water, guide, notes = [] }]] of PLANTS.entries()) {
