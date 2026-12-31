@@ -360,6 +360,10 @@ export const PLANTS: readonly Plant[] = [
     ],
     notes: [
       {
+        text: "The University of Minnesota says Monstera deliciosa can easily be propagated from stem cuttings, air layering or division, as long as each division includes a node.",
+        sources: ["minnesotaMonstera"],
+      },
+      {
         text: "The University of Minnesota says Monstera deliciosa cuttings that lack a node and axillary bud, such as the leaves, will not produce new growth and ultimately will rot. These methods are for Monstera deliciosa.",
         sources: ["minnesotaMonstera"],
       },

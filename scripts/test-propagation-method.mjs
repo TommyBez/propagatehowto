@@ -16,7 +16,7 @@ const EXPECTED = {
   coleus: ["Stem cutting", null, "Yes, stem cutting", "/how-to-propagate-coleus", []],
   philodendron: ["Stem cutting", "Air layering", "Yes, stem cutting", "/how-to-propagate-philodendron", [/heartleaf philodendron/]],
   "jade-plant": ["Stem cutting", "Whole leaf cutting", "No", "/how-to-propagate-jade-plant", [/dry for a few days/, /^Variegated jade: .*use a stem cutting/, /glass of water/]],
-  monstera: ["Stem cutting", "Air layering, division", "Yes, stem cutting", "/how-to-propagate-monstera", [/lack a node/]],
+  monstera: ["Stem cutting", "Air layering, division", "Yes, stem cutting", "/how-to-propagate-monstera", [/division, as long as each division includes a node/, /lack a node/]],
   "peace-lily": ["Division", null, "No", "/how-to-propagate-peace-lily", []],
   pothos: ["Stem cutting", null, "Yes, stem cutting", "/how-to-propagate-pothos", [/at least one node/]],
   "rubber-plant": ["Stem cutting", "Air layering", "No", "/how-to-propagate-rubber-plant", [/^Large or leggy plant: Start with air layering/]],
