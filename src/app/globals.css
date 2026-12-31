@@ -1197,6 +1197,7 @@ img {
   font-size: 0.82rem;
 }
 
+.calc-field select,
 .calc-field input:not([type="checkbox"]):not([type="radio"]) {
   width: 100%;
   min-height: 2.75rem;
@@ -1274,6 +1275,39 @@ img {
   gap: 0.2rem;
 }
 
+.calc-more summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: var(--leaf-deep);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.calc-more summary::before {
+  content: "+";
+  width: 0.7rem;
+}
+
+.calc-more[open] summary::before {
+  content: "–";
+}
+
+.calc-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.calc-more > .calc-fields {
+  padding-top: 0.5rem;
+}
+
+.calc-reset {
+  margin-top: 1rem;
+}
+
 .calc-result {
   margin-top: 1.25rem;
   padding-top: 1rem;
@@ -1293,6 +1327,44 @@ img {
   color: var(--ink);
   margin: 0 0 0.35rem;
   line-height: 1.15;
+}
+
+.prose-page .calc-result__plant {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.calc-result__label {
+  margin: 0.75rem 0 0.2rem;
+  font-size: 0.86rem;
+}
+
+.calc-result__notice {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--leaf-wash);
+}
+
+.calc-result__details > p,
+.calc-result__methods p {
+  margin: 0.75rem 0 0;
+}
+
+.prose-page .measure .calc-result__methods {
+  list-style: none;
+  padding: 0;
+}
+
+.prose-page .measure .calc-result__methods li {
+  margin: 0 0 1.1rem;
+  padding: 0;
+}
+
+.prose-page .calc-result__method {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .calc-result__unit {
