@@ -17,6 +17,7 @@ Canonical host: https://www.propagatehowto.com (apex redirects here).
 - [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode): How to tell a node from an internode, and where to cut
 - [Aerial root vs. node](https://www.propagatehowto.com/aerial-root-vs-node): How to tell an aerial root from a node, and where to cut
 - [Petiole vs. stem cutting](https://www.propagatehowto.com/petiole-vs-stem-cutting): How to tell a petiole from a stem, and where to cut
+- [Plant anatomy diagrams](https://www.propagatehowto.com/plant-anatomy-diagrams): Five labeled diagrams to download and reuse under CC BY 4.0
 - [Rooting hormone](https://www.propagatehowto.com/rooting-hormone): When hormone helps and how long rooting takes
 - [Air layering](https://www.propagatehowto.com/air-layering): Root a stem while it stays on the plant
 - [Best grow lights for indoor propagation](https://www.propagatehowto.com/best-grow-lights-indoor-propagation): Light for cuttings and seedlings
@@ -66,6 +67,7 @@ Every MDX guide also has a plain-Markdown copy at the same path plus `.md`. Twin
 - [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode.md)
 - [Aerial root vs. node](https://www.propagatehowto.com/aerial-root-vs-node.md)
 - [Petiole vs. stem cutting](https://www.propagatehowto.com/petiole-vs-stem-cutting.md)
+- [Plant anatomy diagrams](https://www.propagatehowto.com/plant-anatomy-diagrams.md)
 
 ### Species
 - [African violet](https://www.propagatehowto.com/how-to-propagate-african-violet.md)

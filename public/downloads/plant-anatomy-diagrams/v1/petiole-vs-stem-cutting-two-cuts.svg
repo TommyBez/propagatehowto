@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Petiole vs. stem cutting: labeled diagram of two cuts on a plant</title>
+  <desc id="d">Two panels. Left, cut A: a plant with oval leaves, each leaf blade joined to the short stem by a petiole. A red dashed line A crosses one petiole, and beside the plant is the detached leaf petiole cutting: one leaf blade with its petiole. Right, cut B: a vine stem with three nodes, each with a leaf on a petiole and an axillary bud in the leaf axil. A red dashed line B crosses the stem just below the middle node, and beside the stem is the detached stem cutting: a section of stem with leaves and buds.</desc>
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"><cc:Work rdf:about=""><dc:title>Petiole vs. stem cutting</dc:title><dc:creator>Propagate How-To</dc:creator><dc:source>https://www.propagatehowto.com/plant-anatomy-diagrams#petiole-vs-stem-cutting</dc:source><cc:attributionName>Propagate How-To</cc:attributionName><cc:attributionURL>https://www.propagatehowto.com/plant-anatomy-diagrams#petiole-vs-stem-cutting</cc:attributionURL><cc:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/></cc:Work></rdf:RDF></metadata>
+  <defs>
+    <g id="oval">
+      <path d="M0 0 C-78 -18 -96 -120 -52 -168 C-30 -192 30 -192 52 -168 C96 -120 78 -18 0 0 Z" fill="#4f8a3c" stroke="#2c5a22" stroke-width="3.5"/>
+      <path d="M0 -6 L0 -182" stroke="#2c5a22" stroke-width="4" stroke-linecap="round"/>
+      <g stroke="#2c5a22" stroke-width="2.2" opacity="0.8" fill="none" stroke-linecap="round">
+        <path d="M0 -40 Q-34 -58 -52 -92"/>
+        <path d="M0 -40 Q34 -58 52 -92"/>
+        <path d="M0 -90 Q-30 -106 -44 -136"/>
+        <path d="M0 -90 Q30 -106 44 -136"/>
+        <path d="M0 -135 Q-18 -146 -26 -164"/>
+        <path d="M0 -135 Q18 -146 26 -164"/>
+      </g>
+    </g>
+    <path id="heart" d="M0 0 C-36 -18 -42 -80 30 -92 C100 -102 192 -52 250 0 C192 52 100 102 30 92 C-42 80 -36 18 0 0 Z"/>
+    <clipPath id="heartClip"><use xlink:href="#heart" href="#heart"/></clipPath>
+    <g id="hleaf">
+      <use xlink:href="#heart" href="#heart" fill="#4f8a3c" stroke="#2c5a22" stroke-width="3.5"/>
+      <g clip-path="url(#heartClip)" fill="none" stroke="#2c5a22" stroke-width="2.2" opacity="0.85" stroke-linecap="round">
+        <path d="M5 -2 Q-12 -40 14 -78"/>
+        <path d="M5 2 Q-12 40 14 78"/>
+        <path d="M34 -1 Q60 -46 112 -74"/>
+        <path d="M34 1 Q60 46 112 74"/>
+        <path d="M84 -2 Q116 -38 176 -52"/>
+        <path d="M84 2 Q116 38 176 52"/>
+      </g>
+      <path d="M0 0 Q125 -3 246 0" fill="none" stroke="#2c5a22" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="vattach">
+      <path d="M8 -2 C34 -6 58 -16 82 -36" stroke="#5c9440" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M16 -10 C12 -26 18 -42 32 -52 C40 -38 38 -22 28 -10 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="2.5"/>
+      <use xlink:href="#hleaf" href="#hleaf" transform="translate(82 -36) rotate(4) scale(0.5)"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#f7f5ef"/>
+  <text x="56" y="72" font-family="Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#1f3326">Petiole vs. stem cutting</text>
+
+  <rect x="36" y="100" width="752" height="756" rx="18" fill="#fffdf8" stroke="#6b7a70" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="812" y="100" width="752" height="756" rx="18" fill="#fffdf8" stroke="#6b7a70" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- ================= LEFT: cut A ================= -->
+  <g font-family="Inter, Helvetica, Arial, sans-serif">
+    <circle cx="90" cy="150" r="25" fill="#c0392b"/>
+    <text x="90" y="163" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff">A</text>
+    <text x="128" y="164" font-size="42" font-weight="700" fill="#1f3326">Leaf petiole cutting</text>
+  </g>
+
+  <g>
+    <path d="M350 812 L350 690" stroke="#5c9440" stroke-width="30" stroke-linecap="round"/>
+    <ellipse cx="350" cy="686" rx="34" ry="18" fill="#3f7a2f"/>
+    <path d="M338 680 C316 646 286 622 260 590" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M350 676 C348 620 346 570 344 520" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M362 680 C386 646 416 622 442 590" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <use xlink:href="#oval" href="#oval" transform="translate(260 590) rotate(-38) scale(0.74)"/>
+    <use xlink:href="#oval" href="#oval" transform="translate(344 520) rotate(-2) scale(0.78)"/>
+    <use xlink:href="#oval" href="#oval" transform="translate(442 590) rotate(38) scale(0.74)"/>
+    <!-- cut A across the right petiole -->
+    <line x1="384" y1="612" x2="430" y2="656" stroke="#c0392b" stroke-width="6" stroke-dasharray="13 7"/>
+  </g>
+
+  <!-- detached leaf petiole cutting -->
+  <g transform="translate(672 262)">
+    <use xlink:href="#oval" href="#oval" transform="rotate(24) scale(0.78)"/>
+    <path d="M0 0 C-12 26 -26 48 -44 70" stroke="#5c9440" stroke-width="12" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f3326">
+    <line x1="236" y1="318" x2="318" y2="392" stroke="#1f3326" stroke-width="3"/>
+    <text x="62" y="312" font-weight="700" font-size="42">Leaf blade</text>
+
+    <line x1="236" y1="640" x2="300" y2="650" stroke="#1f3326" stroke-width="3"/>
+    <text x="62" y="652" font-weight="700" font-size="42">Petiole</text>
+    <text x="62" y="690" font-size="30" fill="#4a5a4f">connects blade</text>
+    <text x="62" y="726" font-size="30" fill="#4a5a4f">to stem</text>
+
+    <line x1="150" y1="760" x2="334" y2="760" stroke="#1f3326" stroke-width="3"/>
+    <text x="62" y="772" font-weight="700" font-size="42">Stem</text>
+
+    <text x="470" y="790" font-weight="700" font-size="34" fill="#c0392b">Cut A: through</text>
+    <text x="470" y="830" font-weight="700" font-size="34" fill="#c0392b">the petiole</text>
+    <line x1="470" y1="752" x2="414" y2="662" stroke="#c0392b" stroke-width="3"/>
+
+    <text x="672" y="404" text-anchor="middle" font-weight="700" font-size="34">Leaf petiole cutting</text>
+    <text x="668" y="442" text-anchor="middle" font-size="30" fill="#4a5a4f">leaf blade</text>
+    <text x="668" y="478" text-anchor="middle" font-size="30" fill="#4a5a4f">and petiole</text>
+  </g>
+
+  <!-- ================= RIGHT: cut B ================= -->
+  <g font-family="Inter, Helvetica, Arial, sans-serif">
+    <circle cx="866" cy="150" r="25" fill="#c0392b"/>
+    <text x="866" y="163" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff">B</text>
+    <text x="904" y="164" font-size="42" font-weight="700" fill="#1f3326">Stem cutting</text>
+  </g>
+
+  <g transform="translate(1090 0)">
+    <path d="M0 820 C0 760 2 700 0 640 C-2 560 2 520 0 470 C-2 410 2 350 0 300 C-1 270 2 250 4 232" stroke="#5c9440" stroke-width="30" fill="none"/>
+    <path d="M-7 810 C-7 750 -5 700 -7 640 C-9 560 -5 520 -7 470 C-9 410 -5 350 -7 300" stroke="#86ba64" stroke-width="6" fill="none" opacity="0.8"/>
+    <path d="M4 238 C-10 210 -2 182 18 166 C30 192 28 216 14 240 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="3"/>
+    <use xlink:href="#vattach" href="#vattach" transform="translate(0 300)"/>
+    <ellipse cx="0" cy="300" rx="21" ry="10" fill="#3f7a2f"/>
+    <use xlink:href="#vattach" href="#vattach" transform="translate(0 470) scale(-1 1)"/>
+    <ellipse cx="0" cy="470" rx="21" ry="10" fill="#3f7a2f"/>
+    <use xlink:href="#vattach" href="#vattach" transform="translate(0 640)"/>
+    <ellipse cx="0" cy="640" rx="21" ry="10" fill="#3f7a2f"/>
+    <circle cx="0" cy="300" r="32" fill="none" stroke="#1f3326" stroke-width="4"/>
+    <circle cx="0" cy="470" r="32" fill="none" stroke="#1f3326" stroke-width="4"/>
+    <circle cx="0" cy="640" r="32" fill="none" stroke="#1f3326" stroke-width="4"/>
+    <!-- cut B just below the middle node -->
+    <line x1="-52" y1="522" x2="52" y2="522" stroke="#c0392b" stroke-width="6" stroke-dasharray="13 7"/>
+  </g>
+
+  <!-- detached stem cutting -->
+  <g transform="translate(1420 0)">
+    <path d="M0 560 L0 330" stroke="#5c9440" stroke-width="26" stroke-linecap="round"/>
+    <path d="M0 336 C-12 310 -6 286 10 272 C20 296 18 318 8 338 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="3"/>
+    <use xlink:href="#vattach" href="#vattach" transform="translate(0 390) scale(0.72)"/>
+    <ellipse cx="0" cy="390" rx="17" ry="8" fill="#3f7a2f"/>
+    <use xlink:href="#vattach" href="#vattach" transform="translate(0 500) scale(-0.72 0.72)"/>
+    <ellipse cx="0" cy="500" rx="17" ry="8" fill="#3f7a2f"/>
+  </g>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f3326">
+    <line x1="990" y1="294" x2="1056" y2="298" stroke="#1f3326" stroke-width="3"/>
+    <text x="836" y="306" font-weight="700" font-size="42">Node</text>
+
+    <line x1="1236" y1="226" x2="1118" y2="272" stroke="#1f3326" stroke-width="3"/>
+    <text x="1244" y="222" font-weight="700" font-size="36">Axillary bud</text>
+
+    <line x1="990" y1="486" x2="1040" y2="458" stroke="#1f3326" stroke-width="3"/>
+    <text x="836" y="498" font-weight="700" font-size="42">Petiole</text>
+
+    <line x1="990" y1="590" x2="1074" y2="590" stroke="#1f3326" stroke-width="3"/>
+    <text x="836" y="602" font-weight="700" font-size="42">Stem</text>
+    <text x="836" y="640" font-size="30" fill="#4a5a4f">has nodes</text>
+    <text x="836" y="676" font-size="30" fill="#4a5a4f">and buds</text>
+
+    <text x="1150" y="790" font-weight="700" font-size="34" fill="#c0392b">Cut B: through the stem,</text>
+    <text x="1150" y="830" font-weight="700" font-size="34" fill="#c0392b">just below a node</text>
+    <line x1="1160" y1="752" x2="1124" y2="536" stroke="#c0392b" stroke-width="3"/>
+
+    <text x="1336" y="640" font-weight="700" font-size="34">Stem cutting</text>
+    <text x="1336" y="678" font-size="30" fill="#4a5a4f">stem with leaves</text>
+    <text x="1336" y="714" font-size="30" fill="#4a5a4f">and buds</text>
+  </g>
+
+  <text x="1544" y="886" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#6b7a70">Propagate How-To. Terms per NC State Extension, Oregon State University Extension and Iowa State University Extension.</text>
+</svg>

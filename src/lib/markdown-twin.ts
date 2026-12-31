@@ -74,6 +74,15 @@ function toBlockquote(title: string, body: string) {
  * Decorative wrappers are unwrapped; SourceFact/Stat become readable blocks.
  */
 export function mdxBodyToMarkdown(source: string) {
+  // Code fences are literal text (embed snippets), so they skip every rewrite below.
+  return source
+    .split(/^(```[^\n]*\n[\s\S]*?\n```)$/m)
+    .map((part, index) => (index % 2 === 1 ? part : mdxProseToMarkdown(part)))
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function mdxProseToMarkdown(source: string) {
   let out = source;
 
   out = out.replace(/<SourceFact\b([^>]*)>([\s\S]*?)<\/SourceFact>/g, (_, attrs, inner) => {

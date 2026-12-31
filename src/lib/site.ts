@@ -111,6 +111,7 @@ export const urlMap = {
     "node-vs-internode",
     "aerial-root-vs-node",
     "petiole-vs-stem-cutting",
+    "plant-anatomy-diagrams",
     "leaf-cuttings",
     "how-to-propagate-ferns",
   ],
