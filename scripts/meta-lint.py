@@ -30,8 +30,8 @@ BODY MODE (--body, v3): scan VISIBLE text instead of meta descriptions.
       not structured data. Hits there are tagged zone=sourcefact so they can be triaged
       separately (paraphrase-of-source voice is expected there; editor notes are not).
       `description`/`title`/`keywords` frontmatter is left to the default meta mode.
-    - src/app/tools/**/*.tsx and the tool logic modules src/lib/dli.ts,
-      src/lib/water-change.ts and src/lib/propagation-method.ts: JSX text nodes and string literals that look like prose
+    - src/app/tools/**/*.tsx and the tool logic modules src/lib/dli.ts
+      and src/lib/water-change.ts: JSX text nodes and string literals that look like prose
       (contain a space and a letter; import specifiers, className/href/key/id values
       and paths are skipped).
   Patterns: every v2 NOTE pattern, plus BODY-only editor-voice phrases:
@@ -206,7 +206,7 @@ def _allowed(rel, text):
     return any(rel.endswith(f) and re.search(rx, text) for f, rx in BODY_ALLOW)
 
 TEXT_ATTRS = ("label", "title", "alt", "question", "answer", "caption", "summary")
-TOOL_LIB = ["src/lib/dli.ts", "src/lib/water-change.ts", "src/lib/propagation-method.ts"]
+TOOL_LIB = ["src/lib/dli.ts", "src/lib/water-change.ts"]
 
 
 def _keep_newlines(s):

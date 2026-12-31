@@ -17,6 +17,7 @@ Canonical host: https://www.propagatehowto.com (apex redirects here).
 - [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode): How to tell a node from an internode, and where to cut
 - [Aerial root vs. node](https://www.propagatehowto.com/aerial-root-vs-node): How to tell an aerial root from a node, and where to cut
 - [Petiole vs. stem cutting](https://www.propagatehowto.com/petiole-vs-stem-cutting): How to tell a petiole from a stem, and where to cut
+- [Propagation method by plant](https://www.propagatehowto.com/propagation-method-by-plant): Where to start and what else works for 16 houseplants
 - [Plant anatomy diagrams](https://www.propagatehowto.com/plant-anatomy-diagrams): Five labeled diagrams to download and reuse under CC BY 4.0
 - [Rooting hormone](https://www.propagatehowto.com/rooting-hormone): When hormone helps and how long rooting takes
 - [Air layering](https://www.propagatehowto.com/air-layering): Root a stem while it stays on the plant
@@ -26,7 +27,6 @@ Canonical host: https://www.propagatehowto.com (apex redirects here).
 ## Tools
 - [Propagation light (DLI) calculator](https://www.propagatehowto.com/tools/propagation-light-dli): Estimate daily light for cuttings
 - [Propagation water calculator](https://www.propagatehowto.com/tools/propagation-water): Water volume guidance for cuttings
-- [Propagation Method Finder](https://www.propagatehowto.com/tools/propagation-method-finder): Choose one of 16 houseplants to see how to propagate it
 
 ## Strong species guides
 - [ZZ plant](https://www.propagatehowto.com/how-to-propagate-zz-plant)
@@ -67,6 +67,7 @@ Every MDX guide also has a plain-Markdown copy at the same path plus `.md`. Twin
 - [Plant node vs. internode](https://www.propagatehowto.com/node-vs-internode.md)
 - [Aerial root vs. node](https://www.propagatehowto.com/aerial-root-vs-node.md)
 - [Petiole vs. stem cutting](https://www.propagatehowto.com/petiole-vs-stem-cutting.md)
+- [Propagation method by plant](https://www.propagatehowto.com/propagation-method-by-plant.md)
 - [Plant anatomy diagrams](https://www.propagatehowto.com/plant-anatomy-diagrams.md)
 
 ### Species

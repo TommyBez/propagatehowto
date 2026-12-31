@@ -52,11 +52,6 @@ const homeToolCopy: Record<
       </>
     ),
   },
-  method: {
-    title: "Propagation Method Finder",
-    line: "Choose one of 16 common houseplants to see how to propagate it, from stem and leaf cuttings to division.",
-    cta: "Open the method finder",
-  },
 };
 
 const homeTools = (Object.keys(toolRegistry) as ToolKey[]).map((key) => ({
@@ -157,7 +152,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-head section-head--stack">
             <h2>Tools</h2>
-            <p>Tools for light on the leaf, water in the jar, and which method to start with.</p>
+            <p>Tools for light on the leaf and water in the jar.</p>
           </div>
           <div className="tool-grid">
             {homeTools.map((tool) => (

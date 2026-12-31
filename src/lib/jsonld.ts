@@ -106,38 +106,6 @@ export function articleJsonLd(post: Post) {
   };
 }
 
-/** A free, browser-only tool page. `date` is both the published and the modified date. */
-export function webApplicationJsonLd(tool: {
-  name: string;
-  description: string;
-  path: string;
-  date: string;
-  image: string;
-}) {
-  const url = absoluteUrl(tool.path);
-  const publisher = {
-    "@type": "Organization",
-    name: siteConfig.organization.name,
-    url: siteConfig.organization.url,
-  };
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: tool.name,
-    description: tool.description,
-    url,
-    image: absoluteUrl(tool.image),
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    isAccessibleForFree: true,
-    inLanguage: siteConfig.language,
-    datePublished: tool.date,
-    dateModified: tool.date,
-    author: publisher,
-    publisher,
-  };
-}
-
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
