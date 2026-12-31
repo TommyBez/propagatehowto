@@ -67,7 +67,7 @@ export const ogImages = {
     "Iowa State, UMD, Illinois, and UMN notes for indoor cuttings",
   ),
   toolMethod: photo(
-    "/images/propagation-method-calculator-og.jpg",
+    "/images/propagation-method-finder-og.jpg",
     "Labeled diagram of a pothos stem cutting, an African violet leaf petiole cutting, and a spider plant plantlet on its runner",
   ),
 } as const satisfies Record<string, DeclaredOgImage>;

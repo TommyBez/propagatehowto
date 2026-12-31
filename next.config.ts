@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/tools/propagation-method-calculator",
+        destination: "/tools/propagation-method-finder",
+        // A plain 301; `permanent: true` would send 308.
+        statusCode: 301,
+      },
       // Exact /guides (incl. ?cluster=) is handled in src/proxy.ts so the query is stripped.
       { source: "/guides/water", destination: "/water-propagation", permanent: true },
       { source: "/guides/soil", destination: "/plant-propagation", permanent: true },

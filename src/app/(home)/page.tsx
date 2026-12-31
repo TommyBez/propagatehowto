@@ -53,9 +53,9 @@ const homeToolCopy: Record<
     ),
   },
   method: {
-    title: "Propagation method calculator",
+    title: "Propagation Method Finder",
     line: "Choose one of 16 common houseplants to see how to propagate it, from stem and leaf cuttings to division.",
-    cta: "Open the method calculator",
+    cta: "Open the method finder",
   },
 };
 
@@ -157,7 +157,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-head section-head--stack">
             <h2>Tools</h2>
-            <p>Calculators for light on the leaf, water in the jar, and which method to start with.</p>
+            <p>Tools for light on the leaf, water in the jar, and which method to start with.</p>
           </div>
           <div className="tool-grid">
             {homeTools.map((tool) => (
