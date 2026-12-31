@@ -61,6 +61,21 @@ function SourceFact({
   );
 }
 
+/** Closed by default and native, so it needs no JavaScript to open. */
+function EmbedDisclosure({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <details className="embed-disclosure">
+      <summary>
+        <span>
+          Embed or credit this diagram
+          <span className="sr-only">: {name}</span>
+        </span>
+      </summary>
+      <div className="embed-disclosure__body">{children}</div>
+    </details>
+  );
+}
+
 function Paa({ children }: { children: React.ReactNode }) {
   return (
     <section className="paa" aria-label="People also ask">
@@ -98,6 +113,7 @@ const components = {
   table: Table,
   Callout,
   CopySnippet,
+  EmbedDisclosure,
   SourceFact,
   Paa,
   StatGrid,
