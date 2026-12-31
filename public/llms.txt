@@ -26,7 +26,7 @@ Canonical host: https://www.propagatehowto.com (apex redirects here).
 ## Tools
 - [Propagation light (DLI) calculator](https://www.propagatehowto.com/tools/propagation-light-dli): Estimate daily light for cuttings
 - [Propagation water calculator](https://www.propagatehowto.com/tools/propagation-water): Water volume guidance for cuttings
-- [Propagation method calculator](https://www.propagatehowto.com/tools/propagation-method-calculator): Choose one of 16 houseplants to see how to propagate it
+- [Propagation Method Finder](https://www.propagatehowto.com/tools/propagation-method-finder): Choose one of 16 houseplants to see how to propagate it
 
 ## Strong species guides
 - [ZZ plant](https://www.propagatehowto.com/how-to-propagate-zz-plant)

@@ -17,7 +17,7 @@ const chromeMap = [
 const chromeToolLabels: Record<ToolKey, string> = {
   dli: "Light calculator",
   water: "Water calculator",
-  method: "Method calculator",
+  method: "Method finder",
 };
 
 const chromeTools = (Object.keys(toolRegistry) as ToolKey[]).map((key) => ({

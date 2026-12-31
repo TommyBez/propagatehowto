@@ -118,7 +118,7 @@ export const urlMap = {
   tools: {
     dli: "/tools/propagation-light-dli",
     water: "/tools/propagation-water",
-    method: "/tools/propagation-method-calculator",
+    method: "/tools/propagation-method-finder",
   },
 } as const;
 
@@ -134,7 +134,7 @@ export const toolRegistry = {
   },
   method: {
     href: urlMap.tools.method,
-    label: "Propagation method calculator",
+    label: "Propagation Method Finder",
   },
 } as const;
 

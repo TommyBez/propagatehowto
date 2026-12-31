@@ -7,24 +7,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd } from "@/lib/jsonld";
 import { ogImages } from "@/lib/og";
 import {
-  METHODS,
   METHOD_TOOL_DATE,
   PLANTS,
   SOURCES,
-  type Plant,
+  plantAnswer,
   type SourceId,
 } from "@/lib/propagation-method";
 import { absoluteUrl, robotsForEnvironment, urlMap } from "@/lib/site";
-import { MethodCalculator } from "./method-calculator";
+import { MethodFinder } from "./method-finder";
 
 const toolPath = urlMap.tools.method;
 
 const toolMeta = {
-  title: "Propagation Method Calculator",
+  title: "Propagation Method Finder",
   description:
     "Choose one of 16 common houseplants to see how to propagate it, from stem and leaf cuttings to division, with links to step-by-step guides.",
   keywords: [
-    "propagation method calculator",
+    "propagation method finder",
     "which propagation method",
     "how to propagate houseplants",
     "propagation by plant",
@@ -33,7 +32,7 @@ const toolMeta = {
 };
 
 const leadFigure = {
-  src: "/images/propagation-method-calculator-three-starts.webp",
+  src: "/images/propagation-method-finder-three-starts.webp",
   alt: "Labeled diagram with three examples. A pothos stem cutting shows the stem, nodes, leaf blade and petiole. An African violet leaf petiole cutting shows the leaf blade and petiole. A spider plant shows the parent plant, a runner and a plantlet.",
   caption:
     "Three ways houseplants make new plants: a pothos stem cutting, an African violet leaf petiole cutting, and a spider plant plantlet on its runner.",
@@ -42,26 +41,13 @@ const leadFigure = {
 } as const;
 
 const quickAnswer =
-  "Different plants have optimal propagation methods based on factors like physiology, size, and growth habit (Iowa State). Pothos grows from stem cuttings, which Clemson Extension says can be easily rooted in soil or water. African violets are easily propagated by leaf cuttings (Iowa State), and peace lilies are propagated by division (Iowa State, Nebraska Extension). Choose your plant below to see where to start, what to take or divide, and where to root a cutting.";
+  "Different plants have optimal propagation methods based on factors like physiology, size, and growth habit (Iowa State). Pothos grows from stem cuttings, which Clemson Extension says can be easily rooted in soil or water. African violets are easily propagated by leaf cuttings (Iowa State), and peace lilies are propagated by division (Iowa State, Nebraska Extension). Pick your plant above to see where to start and what else works.";
 
-const howToUse = [
-  "Choose your plant from the list.",
-  "Open More options if you want a certain method, want to root cuttings in water or mix, or your plant is variegated, large or leggy, or a spider plant without plantlets.",
-  "Read the method under Start with, then the other methods listed for your plant.",
-  "Open your plant's guide for the full steps.",
-];
+const sourceDifferences =
+  "Extension lists don't always name the same methods. NC State's plant profile for snake plant lists division and stem cutting, while Illinois Extension, Nebraska Extension and Iowa State describe leaf cuttings and division for snake plant. Nebraska Extension lists tip cuttings and stem cuttings for jade plant, while Wisconsin Extension and Iowa State also describe jade leaf cuttings. Nebraska Extension lists air layering and seeds for rubber plant, while Illinois Extension lists stem cuttings and air layering. Illinois Extension lists stem cuttings, division and specialized structures for Boston fern, while Nebraska Extension lists division and runners. Illinois Extension lists stem cuttings, leaf cuttings and division for African violet, while Iowa State and Nebraska Extension describe leaf cuttings and division. NC State says Schlumbergera may be propagated by stem or root cuttings.";
 
-const afterTable = [
-  "\"No\" under water rooting means water isn't one of the options listed here for that plant.",
-  "Extension lists don't always name the same methods. NC State's plant profile for snake plant lists division and stem cutting, while Illinois Extension, Nebraska Extension and Iowa State describe leaf cuttings and division for snake plant. Nebraska Extension lists tip cuttings and stem cuttings for jade plant, while Wisconsin Extension and Iowa State also describe jade leaf cuttings. Nebraska Extension lists air layering and seeds for rubber plant, while Illinois Extension lists stem cuttings and air layering. Illinois Extension lists stem cuttings, division and specialized structures for Boston fern, while Nebraska Extension lists division and runners. Illinois Extension lists stem cuttings, leaf cuttings and division for African violet, while Iowa State and Nebraska Extension describe leaf cuttings and division. NC State says Schlumbergera may be propagated by stem or root cuttings.",
-  "Stem cuttings are covered in [petiole vs. stem cutting](/petiole-vs-stem-cutting), [what is a node on a plant](/what-is-a-node-on-a-plant) and [node vs. internode](/node-vs-internode). For pothos, see also [aerial root vs. node](/aerial-root-vs-node). Leaf cuttings are covered in [leaf cuttings](/leaf-cuttings). Division and offsets are covered in [how to divide houseplants](/how-to-divide-houseplants), and air layering in [air layering](/air-layering).",
-];
-
-const howItChooses = [
-  "Your answer to \"Anything else about your plant?\" comes first. A variegated snake plant gets division only, because Nebraska Extension says leaf cuttings produce the non-variegated type. A variegated jade plant gets a stem cutting only, as NC State advises. A large or leggy rubber plant gets air layering first, which Nebraska Extension calls extremely useful for shortening leggy rubber plants. A spider plant with no plantlets gets division. For other plants, the option doesn't change the methods.",
-  "If you picked a preferred method and your plant has it, that method moves to the top. If it doesn't, the result says so and shows the methods listed for your plant.",
-  "If you picked water, the result uses water when a university source names your plant for water rooting. Otherwise the cutting is shown in soil or rooting mix. If you picked soil or rooting mix, cuttings are shown in that mix. Iowa State describes rooting media such as perlite, vermiculite and mixes for cuttings.",
-];
+const methodGuides =
+  "Stem cuttings are covered in [petiole vs. stem cutting](/petiole-vs-stem-cutting), [what is a node on a plant](/what-is-a-node-on-a-plant) and [node vs. internode](/node-vs-internode). For pothos, see also [aerial root vs. node](/aerial-root-vs-node). Leaf cuttings are covered in [leaf cuttings](/leaf-cuttings). Division and offsets are covered in [how to divide houseplants](/how-to-divide-houseplants), and air layering in [air layering](/air-layering).";
 
 const waterOrMix = [
   "Pothos, heartleaf philodendron, Monstera deliciosa, wax plant and coleus have water rooting listed here. Clemson Extension says pothos stem cuttings can be easily rooted in soil or water. University of Maryland Extension lists golden pothos, heartleaf philodendron and coleus among plants that can be propagated from stem cuttings placed in clean, plain tap water. The University of Minnesota says Monstera cuttings can be rooted in plain water, and Iowa State says a hoya node can go into water, moist sphagnum, or a light propagation mix. NC State says coleus cuttings are easily rooted in water or clean potting soil.",
@@ -93,13 +79,13 @@ const toolFaqs = [
   {
     question: "How do I keep a snake plant's variegated leaves?",
     answer: [
-      'Nebraska Extension says to use division rather than leaf cuttings to propagate variegated plants, such as sansevieria, because the non-variegated type is produced from leaf cuttings. Iowa State also says to propagate by division instead to maintain the leaf pattern. Choose "I want to keep its variegated leaf pattern" and the snake plant result shows division only.',
+      "Nebraska Extension says to use division rather than leaf cuttings to propagate variegated plants, such as sansevieria, because the non-variegated type is produced from leaf cuttings. Iowa State also says to propagate by division instead to maintain the leaf pattern.",
     ],
   },
   {
     question: "What should I do if my spider plant has no plantlets?",
     answer: [
-      'Wisconsin Extension says larger spider plants can also be divided, and Nebraska Extension lists division for spider plant. Choose "My spider plant has no plantlets" and the spider plant result shows division.',
+      "Start with division. Wisconsin Extension says larger spider plants can also be divided, and Nebraska Extension lists division for spider plant.",
     ],
   },
 ];
@@ -174,18 +160,6 @@ const updatedLabel = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 }).format(new Date(METHOD_TOOL_DATE));
 
-/** Table row text from the calculator data, so the two never drift apart. */
-function tableRow({ methods }: Plant) {
-  const [first, ...others] = methods.map(({ kind }) => METHODS[kind].label);
-  const otherText = others.join(", ").toLowerCase();
-  const inWater = methods.find((method) => method.waterLine);
-  return {
-    startWith: first,
-    others: otherText ? otherText[0].toUpperCase() + otherText.slice(1) : "None",
-    water: inWater ? `Yes, ${METHODS[inWater.kind].label.toLowerCase()}` : "No",
-  };
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const url = absoluteUrl(toolPath);
   return {
@@ -208,7 +182,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function PropagationMethodCalculatorPage() {
+export default function PropagationMethodFinderPage() {
   const faqLd = faqPageJsonLd(
     toolFaqs.map(({ question, answer }) => ({ question, answer: answer.join(" ") })),
   );
@@ -239,6 +213,16 @@ export default function PropagationMethodCalculatorPage() {
             <time dateTime={METHOD_TOOL_DATE}>Updated {updatedLabel}</time>
           </div>
           <h1>Which propagation method should you use for your houseplant?</h1>
+        </div>
+      </header>
+      <div className="shell prose-page">
+        <div className="measure">
+          <MethodFinder />
+
+          <div className="tldr">
+            <p className="tldr__label">Quick answer</p>
+            <p>{quickAnswer}</p>
+          </div>
           <figure
             className="guide-lead-figure"
             style={
@@ -252,31 +236,14 @@ export default function PropagationMethodCalculatorPage() {
               height={leadFigure.height}
               className="guide-lead-figure__img"
               sizes="(max-width: 800px) 100vw, 720px"
-              preload
             />
             <figcaption className="guide-lead-figure__caption">{leadFigure.caption}</figcaption>
           </figure>
-          <div className="tldr">
-            <p className="tldr__label">Quick answer</p>
-            <p>{quickAnswer}</p>
-          </div>
-        </div>
-      </header>
-      <div className="shell prose-page">
-        <div className="measure">
-          <MethodCalculator />
-
-          <h2>How to use this tool</h2>
-          <ol>
-            {howToUse.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p>Only propagate from healthy, vigorously growing plants (Iowa State).</p>
 
           <h2>Propagation methods for 16 houseplants</h2>
+          <p>Only propagate from healthy, vigorously growing plants (Iowa State).</p>
           <p>
-            Many plants can be propagated by more than one of these methods (Illinois Extension). The first method in each row is a starting point, and the other methods follow it.
+            Many plants can be propagated by more than one of these methods (Illinois Extension). The first method in each row is a starting point, and the other methods follow it. That order is our choice for this page. It isn&apos;t a ranking or a success rate from the universities.
           </p>
           <div className="prose-table-wrap">
             <table>
@@ -291,15 +258,15 @@ export default function PropagationMethodCalculatorPage() {
               </thead>
               <tbody>
                 {PLANTS.map((plant) => {
-                  const row = tableRow(plant);
+                  const answer = plantAnswer(plant);
                   return (
                     <tr key={plant.id}>
                       <td>
                         {plant.name} ({plant.scientific})
                       </td>
-                      <td>{row.startWith}</td>
-                      <td>{row.others}</td>
-                      <td>{row.water}</td>
+                      <td>{answer.startWith}</td>
+                      <td>{answer.alsoWorks ?? "None"}</td>
+                      <td>{answer.waterRooting}</td>
                       <td>
                         <Link href={plant.guide}>{plant.name}</Link>
                       </td>
@@ -309,15 +276,20 @@ export default function PropagationMethodCalculatorPage() {
               </tbody>
             </table>
           </div>
-          {afterTable.map((text) => (
-            <p key={text}>
-              <InlineLinks text={text} />
-            </p>
-          ))}
+          <p>
+            &quot;No&quot; under water rooting means water isn&apos;t one of the options listed here for that plant.
+          </p>
+          <details className="sources-disclosure">
+            <summary>Where the university sources disagree</summary>
+            <p>{sourceDifferences}</p>
+          </details>
+          <p>
+            <InlineLinks text={methodGuides} />
+          </p>
 
           <figure className="guide-hero-figure">
             <Image
-              src="/images/propagation-method-calculator.jpg"
+              src="/images/propagation-method-finder.jpg"
               alt={ogImages.toolMethod.alt}
               width={1600}
               height={1000}
@@ -325,16 +297,6 @@ export default function PropagationMethodCalculatorPage() {
               sizes="(max-width: 800px) 100vw, 640px"
             />
           </figure>
-
-          <h2>How the tool chooses a method</h2>
-          <p>
-            Each plant has a set order of methods, and the first one is where the result starts. That order is our choice for this page. It isn&apos;t a ranking or a success rate from the universities.
-          </p>
-          <ol>
-            {howItChooses.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
 
           <h2>Water or potting mix?</h2>
           {waterOrMix.map((text) => (
@@ -364,7 +326,7 @@ export default function PropagationMethodCalculatorPage() {
             ))}
           </ul>
 
-          <h2>Sources</h2>
+          <h2 id="sources">Sources</h2>
           <p>Each quote is copied from the saved source.</p>
           <ul>
             {(Object.keys(SOURCES) as SourceId[]).map((id) => (
