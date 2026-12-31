@@ -5,10 +5,19 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import type { ComponentPropsWithoutRef } from "react";
+import { CopySnippet } from "@/components/CopySnippet";
 import rehypeUnwrapBlockParagraphs from "@/lib/rehype-unwrap-block-paragraphs";
 
 function A(props: ComponentPropsWithoutRef<"a">) {
   const href = props.href ?? "";
+  // Files, not routes: next/link would prefetch them.
+  if (href.startsWith("/downloads/")) {
+    return (
+      <a href={href} download>
+        {props.children}
+      </a>
+    );
+  }
   if (href.startsWith("/")) {
     return <Link href={href}>{props.children}</Link>;
   }
@@ -84,8 +93,11 @@ function Table(props: ComponentPropsWithoutRef<"table">) {
 const components = {
   a: A,
   img: Img,
+  /** For `<Img>` written as JSX: MDX only maps markdown images to `img`. */
+  Img,
   table: Table,
   Callout,
+  CopySnippet,
   SourceFact,
   Paa,
   StatGrid,

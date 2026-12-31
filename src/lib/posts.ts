@@ -145,7 +145,8 @@ export function getPostBySlug(slug: string): Post {
   const fullPath = path.join(postsDirectory, `${slug}.mdx`);
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);
-  const stats = readingTime(content);
+  // Copy-paste snippets are not reading matter.
+  const stats = readingTime(content.replace(/^```[^\n]*\n[\s\S]*?\n```$/gm, ""));
   const related = Array.isArray(data.related) ? data.related.map(String) : [];
   const relatedTools = assertRelatedTools(data.relatedTools);
 

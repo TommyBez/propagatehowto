@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Aerial root vs. node: labeled diagram of a pothos stem</title>
+  <desc id="d">One pothos stem with three nodes, each marked with a circle. At each node, a leaf stalk with a heart-shaped leaf joins the stem, an axillary bud sits in the leaf axil, and a brown aerial root grows out of the stem: a short nub at the top node, a medium root at the middle node and a long root at the lowest node. The middle node shows a leaf scar. A red dashed line just below the lowest node marks where to cut; the aerial root at that node is above the line, on the cutting side. Inset: a thick monstera stem with a long, cord-like aerial root.</desc>
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"><cc:Work rdf:about=""><dc:title>Aerial root vs. node</dc:title><dc:creator>Propagate How-To</dc:creator><dc:source>https://www.propagatehowto.com/plant-anatomy-diagrams#aerial-root-vs-node</dc:source><cc:attributionName>Propagate How-To</cc:attributionName><cc:attributionURL>https://www.propagatehowto.com/plant-anatomy-diagrams#aerial-root-vs-node</cc:attributionURL><cc:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/></cc:Work></rdf:RDF></metadata>
+  <defs>
+    <!-- Heart-shaped (cordate) pothos leaf in local coordinates: sinus at 0,0, tip at 340,0 -->
+    <path id="blade" d="M0 0 C-48 -25 -56 -108 40 -124 C136 -138 262 -70 340 0 C262 70 136 138 40 124 C-56 108 -48 25 0 0 Z"/>
+    <clipPath id="bladeClip"><use xlink:href="#blade" href="#blade"/></clipPath>
+    <g id="leaf">
+      <use xlink:href="#blade" href="#blade" fill="#4f8a3c" stroke="#2c5a22" stroke-width="3.5"/>
+      <g clip-path="url(#bladeClip)" fill="none" stroke-linecap="round">
+        <!-- golden variegation streaks -->
+        <path d="M30 -60 Q120 -88 210 -70" stroke="#e3d27a" stroke-width="9" opacity="0.75"/>
+        <path d="M90 30 Q170 52 250 30" stroke="#e3d27a" stroke-width="7" opacity="0.7"/>
+        <path d="M150 -30 Q210 -40 270 -22" stroke="#e3d27a" stroke-width="5" opacity="0.6"/>
+        <path d="M20 80 Q60 96 110 92" stroke="#e3d27a" stroke-width="6" opacity="0.6"/>
+        <!-- veins -->
+        <g stroke="#2c5a22" stroke-width="2.2" opacity="0.85">
+          <path d="M6 -2 Q-16 -52 18 -104"/>
+          <path d="M6 2 Q-16 52 18 104"/>
+          <path d="M44 -1 Q78 -60 150 -100"/>
+          <path d="M44 1 Q78 60 150 100"/>
+          <path d="M108 -2 Q152 -52 232 -72"/>
+          <path d="M108 2 Q152 52 232 72"/>
+          <path d="M176 -2 Q222 -36 290 -36"/>
+          <path d="M176 2 Q222 36 290 36"/>
+        </g>
+      </g>
+      <!-- midrib -->
+      <path d="M0 0 Q170 -4 334 0" fill="none" stroke="#2c5a22" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- One leaf attachment, node center at 0,0: petiole, sheath, axillary bud in the axil, leaf blade -->
+    <g id="attach">
+      <path d="M10 -2 C40 -8 66 -18 92 -40" stroke="#5c9440" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M18 -10 C13 -27 19 -45 34 -56 C43 -41 41 -23 30 -10 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="2.5"/>
+      <path d="M8 10 C12 -5 24 -13 44 -17 C33 -5 25 2 18 12 Z" fill="#78ad57" stroke="#2c5a22" stroke-width="2"/>
+      <use xlink:href="#leaf" href="#leaf" transform="translate(92 -40) rotate(4) scale(0.54)"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1f3326"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f7f5ef"/>
+  <text x="64" y="80" font-family="Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1f3326">Aerial root vs. node</text>
+
+  <g transform="translate(590 30)">
+  <!-- pothos stem; the part below the cut is faded -->
+  <!-- brown aerial roots, one per node: short nub, medium, long; they emerge from the side of the stem -->
+  <path d="M-4.4 245.0 L-12.3 245.9 L-20.0 247.2 L-27.7 248.7 L-35.2 250.7 L-42.6 253.1 L-49.7 255.8 L-56.5 259.1 L-62.9 262.8 A6.0 6.0 0 0 0 -57.1 273.2 L-51.2 270.6 L-45.0 268.5 L-38.5 266.7 L-31.8 265.3 L-24.9 264.2 L-17.9 263.5 L-10.7 263.1 L-3.6 263.0 Z" fill="#96632f" stroke="#5b3a18" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 254 C-24 255 -44 259 -60 268" fill="none" stroke="#c4935a" stroke-width="4.2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M5.6 472.5 L10.7 472.6 L15.9 472.8 L21.1 473.2 L26.2 473.7 L31.3 474.3 L36.4 475.1 L41.4 476.1 L46.4 477.4 L51.3 478.8 L56.1 480.5 L60.9 482.4 L65.6 484.6 L70.2 487.1 L74.7 489.8 L79.1 493.0 L83.4 496.4 L87.6 500.3 L91.6 504.5 L95.6 509.2 L99.4 514.2 L103.0 519.8 L106.4 525.8 A4.0 4.0 0 0 0 113.6 522.2 L110.3 515.6 L106.7 509.4 L103.0 503.7 L99.0 498.3 L94.9 493.3 L90.5 488.8 L86.0 484.5 L81.3 480.7 L76.4 477.2 L71.4 474.0 L66.3 471.1 L61.1 468.6 L55.8 466.3 L50.5 464.2 L45.0 462.5 L39.5 460.9 L34.0 459.6 L28.5 458.5 L23.0 457.5 L17.4 456.7 L11.9 456.1 L6.4 455.5 Z" fill="#96632f" stroke="#5b3a18" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 464 C45 466 86 476 110 524" fill="none" stroke="#c4935a" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M-0.7 665.6 L-12.9 661.4 L-25.1 658.0 L-37.1 655.4 L-49.0 653.4 L-60.8 652.1 L-72.4 651.5 L-83.9 651.5 L-95.2 652.0 L-106.4 653.1 L-117.4 654.8 L-128.2 656.9 L-138.8 659.4 L-149.3 662.4 L-159.5 665.8 L-169.5 669.5 L-179.4 673.6 L-189.0 677.9 L-198.4 682.5 L-207.6 687.4 L-216.6 692.4 L-225.3 697.6 L-233.8 703.0 A3.5 3.5 0 0 0 -230.2 709.0 L-221.6 704.1 L-212.7 699.4 L-203.7 694.9 L-194.5 690.6 L-185.2 686.6 L-175.6 682.8 L-165.9 679.4 L-156.1 676.2 L-146.1 673.5 L-136.0 671.1 L-125.8 669.1 L-115.5 667.6 L-105.0 666.6 L-94.5 666.0 L-83.9 666.0 L-73.2 666.5 L-62.4 667.5 L-51.5 669.2 L-40.5 671.5 L-29.5 674.4 L-18.5 678.0 L-7.3 682.4 Z" fill="#96632f" stroke="#5b3a18" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 674 C-90 640 -170 668 -232 706" fill="none" stroke="#c4935a" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M0 716 C0 750 -3 780 -8 812" stroke="#5c9440" stroke-width="32" fill="none" opacity="0.4"/>
+  <path d="M0 716 L0 670 C3 600 5 560 3 460 C1 380 -3 330 0 250 C1 215 5 190 12 160" stroke="#5c9440" stroke-width="32" fill="none"/>
+  <path d="M-8 716 L-8 670 C-5 600 -3 560 -5 460 C-7 380 -11 330 -8 250 C-7 215 -3 192 4 166" stroke="#86ba64" stroke-width="6" fill="none" opacity="0.8"/>
+  <path d="M12 170 C-4 138 4 104 26 86 C40 116 38 146 22 174 Z" fill="#9fd07a" stroke="#2c5a22" stroke-width="3"/>
+  <use xlink:href="#attach" href="#attach" transform="translate(0 250)"/>
+  <ellipse cx="0" cy="250" rx="22" ry="11" fill="#3f7a2f"/>
+  <ellipse cx="0" cy="250" rx="22" ry="4" fill="#2c5a22"/>
+  <use xlink:href="#attach" href="#attach" transform="translate(3 460) scale(-1 1)"/>
+  <ellipse cx="3" cy="460" rx="22" ry="11" fill="#3f7a2f"/>
+  <ellipse cx="3" cy="460" rx="22" ry="4" fill="#2c5a22"/>
+  <use xlink:href="#attach" href="#attach" transform="translate(0 670)"/>
+  <ellipse cx="0" cy="670" rx="22" ry="11" fill="#3f7a2f"/>
+  <ellipse cx="0" cy="670" rx="22" ry="4" fill="#2c5a22"/>
+  <!-- leaf scar at the middle node: a pale patch on the stem -->
+  <path d="M-10 428 C-4 435 10 435 16 428 C20 440 12 451 3 451 C-6 451 -14 440 -10 428 Z" fill="#ecd9ae" stroke="#7a5a2c" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- circles mark the node itself, separate from the aerial root -->
+  <circle cx="0" cy="250" r="34" fill="none" stroke="#1f3326" stroke-width="4"/>
+  <circle cx="3" cy="454" r="34" fill="none" stroke="#1f3326" stroke-width="4"/>
+  <circle cx="0" cy="670" r="34" fill="none" stroke="#1f3326" stroke-width="4"/>
+  <!-- cut line, just below the lowest node -->
+  <line x1="-56" y1="716" x2="56" y2="716" stroke="#c0392b" stroke-width="6" stroke-dasharray="13 7"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f3326">
+    <line x1="-108" y1="172" x2="-26" y2="228" stroke="#1f3326" stroke-width="3"/>
+    <text x="-118" y="176" text-anchor="end" font-weight="700" font-size="46">Node</text>
+    <text x="-118" y="214" text-anchor="end" font-size="31" fill="#4a5a4f">spot on the stem</text>
+    <text x="-118" y="250" text-anchor="end" font-size="31" fill="#4a5a4f">where the leaf attaches</text>
+    <line x1="34" y1="196" x2="72" y2="112" stroke="#1f3326" stroke-width="3"/>
+    <text x="70" y="100" font-weight="700" font-size="40">Axillary bud</text>
+    <line x1="150" y1="452" x2="96" y2="488" stroke="#1f3326" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="160" y="446" font-weight="700" font-size="46">Aerial root</text>
+    <text x="160" y="486" font-size="31" fill="#4a5a4f">root growing out of the stem</text>
+    <text x="160" y="522" font-size="31" fill="#4a5a4f">at the node (pothos)</text>
+    <line x1="11" y1="438" x2="92" y2="376" stroke="#1f3326" stroke-width="3"/>
+    <text x="100" y="384" font-weight="700" font-size="40">Leaf scar</text>
+    <line x1="-108" y1="612" x2="-27" y2="650" stroke="#1f3326" stroke-width="3"/>
+    <text x="-118" y="626" text-anchor="end" font-weight="700" font-size="46">Node</text>
+    <line x1="-190" y1="748" x2="-172" y2="686" stroke="#1f3326" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="-118" y="786" text-anchor="end" font-weight="700" font-size="46">Aerial root</text>
+    <line x1="58" y1="720" x2="92" y2="752" stroke="#c0392b" stroke-width="3"/>
+    <text x="100" y="776" font-weight="700" font-size="40" fill="#c0392b">Cut here, just below the node</text>
+  </g>
+  </g>
+
+  <!-- inset: monstera-style thick stem with a long cord-like aerial root; no node is drawn or labeled here -->
+  <g transform="translate(1184 60)">
+  <rect width="368" height="668" rx="18" fill="#fffdf8" stroke="#6b7a70" stroke-opacity="0.45" stroke-width="2"/>
+  <clipPath id="insetClip"><rect y="150" width="368" height="506"/></clipPath>
+  <g clip-path="url(#insetClip)">
+  <path d="M232.1 252.2 L217.0 249.7 L203.0 248.7 L190.1 249.0 L178.3 250.7 L167.4 253.8 L157.6 258.2 L148.9 263.9 L141.3 270.8 L134.8 278.7 L129.2 287.5 L124.5 297.1 L120.7 307.4 L117.4 318.3 L114.8 329.9 L112.7 342.0 L110.9 354.7 L109.5 368.0 L108.4 381.7 L107.5 395.8 L106.7 410.3 L105.9 425.2 L105.2 440.4 L104.4 455.8 L103.4 471.4 L102.3 487.2 L100.9 503.0 L99.2 519.0 L97.1 534.9 L94.5 550.8 L91.5 566.6 L87.9 582.2 L83.6 597.7 L78.6 612.9 L72.9 627.9 A5.5 5.5 0 0 0 83.1 632.1 L89.2 616.8 L94.6 601.1 L99.3 585.2 L103.3 569.2 L106.7 553.0 L109.5 536.8 L111.9 520.6 L113.9 504.4 L115.6 488.3 L117.0 472.4 L118.2 456.7 L119.3 441.2 L120.3 426.0 L121.3 411.2 L122.4 396.8 L123.6 382.9 L125.0 369.5 L126.6 356.8 L128.5 344.6 L130.8 333.2 L133.4 322.6 L136.6 312.8 L140.2 304.0 L144.3 296.1 L148.9 289.2 L154.1 283.3 L159.8 278.4 L166.3 274.4 L173.6 271.4 L182.0 269.2 L191.5 268.1 L202.2 268.1 L214.4 269.3 L227.9 271.8 Z" fill="#96632f" stroke="#5b3a18" stroke-width="2.5" stroke-linejoin="round"/><path d="M230 262 C60 226 150 460 78 630" fill="none" stroke="#c4935a" stroke-width="3.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M250 700 C254 560 240 420 246 150" stroke="#4d7f38" stroke-width="66" fill="none"/>
+  <path d="M232 700 C236 560 222 420 228 150" stroke="#7aa95c" stroke-width="9" fill="none" opacity="0.8"/>
+
+  </g>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f3326">
+    <text x="24" y="56" font-weight="700" font-size="40">Monstera:</text>
+    <text x="24" y="96" font-size="31" fill="#4a5a4f">long aerial roots grow</text>
+    <text x="24" y="132" font-size="31" fill="#4a5a4f">from the thick stem</text>
+  </g>
+  </g>
+
+  <text x="1536" y="878" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#6b7a70">Propagate How-To. Terms per Penn State Extension, NC State Extension and University of Minnesota Extension.</text>
+</svg>
