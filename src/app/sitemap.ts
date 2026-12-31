@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
+import { METHOD_TOOL_DATE } from "@/lib/propagation-method";
 import { absoluteUrl, isPreviewDeployment, urlMap } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,14 +16,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/affiliate",
     urlMap.tools.dli,
     urlMap.tools.water,
+    urlMap.tools.method,
   ].map((path) => ({
     url: absoluteUrl(path || "/"),
     lastModified:
-      path === urlMap.tools.water
-        ? new Date("2026-09-13")
-        : path === urlMap.tools.dli || path === urlMap.hub.path
-          ? new Date("2026-09-11")
-          : new Date("2026-08-26"),
+      path === urlMap.tools.method
+        ? new Date(METHOD_TOOL_DATE)
+        : path === urlMap.tools.water
+          ? new Date("2026-09-13")
+          : path === urlMap.tools.dli || path === urlMap.hub.path
+            ? new Date("2026-09-11")
+            : new Date("2026-08-26"),
     changeFrequency: "weekly" as const,
     priority: path === "" || path === urlMap.hub.path ? 1 : 0.6,
   }));

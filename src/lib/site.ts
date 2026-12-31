@@ -117,6 +117,7 @@ export const urlMap = {
   tools: {
     dli: "/tools/propagation-light-dli",
     water: "/tools/propagation-water",
+    method: "/tools/propagation-method-calculator",
   },
 } as const;
 
@@ -130,6 +131,10 @@ export const toolRegistry = {
     href: urlMap.tools.water,
     label: "Propagation water change calculator",
   },
+  method: {
+    href: urlMap.tools.method,
+    label: "Propagation method calculator",
+  },
 } as const;
 
 export type ToolKey = keyof typeof toolRegistry;
@@ -138,7 +143,7 @@ export function isToolKey(value: string): value is ToolKey {
   return Object.prototype.hasOwnProperty.call(toolRegistry, value);
 }
 
-/** Resolve a tool key (`dli`, `water`) or a tool path (`/tools/propagation-light-dli`). */
+/** Resolve a tool key (`dli`, `water`, `method`) or a tool path (`/tools/propagation-light-dli`). */
 export function resolveToolRef(ref: string) {
   const trimmed = ref.trim();
   if (isToolKey(trimmed)) return toolRegistry[trimmed];
