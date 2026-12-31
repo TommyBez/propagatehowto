@@ -3,12 +3,8 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import nextConfig from "../next.config.ts";
 import { PLANTS, SOURCES, plantAnswer } from "../src/lib/propagation-method.ts";
 import { isAllowedContentSlug, toolRegistry, urlMap } from "../src/lib/site.ts";
-
-const OLD_PATH = "/tools/propagation-method-calculator";
-const NEW_PATH = "/tools/propagation-method-finder";
 
 /** Per plant: start with, also works, water rooting listed, guide, and what its notes must cover. */
 const EXPECTED = {
@@ -78,20 +74,19 @@ test("every method has a source, and notes name exactly the sources they list", 
   }
 });
 
-test("the old URL returns a 301 straight to the renamed tool", async () => {
-  assert.equal(urlMap.tools.method, NEW_PATH);
+test("the tool lives at the new URL under its new name", () => {
+  assert.equal(urlMap.tools.method, "/tools/propagation-method-finder");
   assert.equal(toolRegistry.method.label, "Propagation Method Finder");
-  const redirects = await nextConfig.redirects();
-  assert.deepEqual(
-    redirects.filter(({ source }) => source === OLD_PATH),
-    [{ source: OLD_PATH, destination: NEW_PATH, statusCode: 301 }],
-  );
+  const page = (path) => existsSync(new URL(`../src/app${path}/page.tsx`, import.meta.url));
+  assert.ok(page(urlMap.tools.method));
+  assert.ok(!page("/tools/propagation-method-calculator"));
 });
 
-test("nothing else in the repository uses the old name", () => {
+// Covers links, llms.txt and redirects: the old URL is gone on purpose and returns 404.
+test("nothing in the repository uses the old name or URL", () => {
   const grep = spawnSync(
     "git",
-    ["grep", "-il", "propagation.method.calculator", "--", ".", ":!next.config.ts", ":!scripts"],
+    ["grep", "-il", "propagation.method.calculator", "--", ".", ":!scripts/test-propagation-method.mjs"],
     { cwd: new URL("..", import.meta.url), encoding: "utf8" },
   );
   assert.equal(grep.stdout, "");
