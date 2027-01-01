@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
   <title id="t">Node on a pothos stem: labeled diagram</title>
-  <desc id="d">A pothos (Epipremnum aureum) vine with two heart-shaped leaves on alternate sides of the stem. Each leaf stalk (petiole) joins the stem at a node. A short brown aerial root grows from each node. The bare stem between the two nodes is the internode. A red dashed line about a quarter inch (0.5 to 1 cm) below the lower node marks where to cut a stem cutting.</desc>
+  <desc id="d">A pothos (Epipremnum aureum) vine with two heart-shaped leaves on alternate sides of the stem. Each leaf stalk (petiole) joins the stem at a node. A short brown aerial root grows from each node. The bare stem between the two nodes is the internode. A red dashed line just below the lower node marks where to cut a stem cutting.</desc>
   <defs>
     <!-- Heart-shaped (cordate) pothos leaf in local coordinates: sinus at 0,0, tip at 340,0 -->
     <path id="blade" d="M0 0 C-48 -25 -56 -108 40 -124 C136 -138 262 -70 340 0 C262 70 136 138 40 124 C-56 108 -48 25 0 0 Z"/>
@@ -97,7 +97,6 @@
 
     <line x1="792" y1="632" x2="896" y2="694" stroke="#c0392b" stroke-width="2.5"/>
     <text x="906" y="710" fill="#c0392b" font-weight="700" font-size="40">Cut here, just below the node</text>
-    <text x="906" y="750" fill="#c0392b" font-size="31">about 1/4 in (0.5 to 1 cm) below it</text>
 
     <text x="764" y="812" font-size="28" fill="#6b7a70">Rest of the vine</text>
 
